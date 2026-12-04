@@ -103,6 +103,17 @@
         .extra-repay-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
         .extra-repay-input { width: 150px; text-align: right; }
 
+        /* カスタム通知トースト＆確認モーダル */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px); }
+        .toast-msg { pointer-events: auto; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-credit); padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow-custom); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; animation: fadeIn 0.2s ease-out; }
+        .toast-msg.error { border-left-color: var(--accent-revo); }
+        .toast-msg.success { border-left-color: var(--accent-repay); }
+        .confirm-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(2px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .confirm-backdrop.show { display: flex; }
+        .confirm-dialog { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px; max-width: 400px; width: 100%; box-shadow: var(--shadow-custom); animation: fadeIn 0.2s ease-out; }
+        .confirm-dialog-text { font-size: 14px; line-height: 1.6; white-space: pre-line; margin-bottom: 18px; }
+        .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
 /* ▼▼▼ タブレット向け (768px 〜 1023px) ▼▼▼ */
         @media (max-width: 1023px) {
             .menu-toggle { top: 12px; left: 12px; width: 44px; height: 44px; }
@@ -158,7 +169,7 @@
             <a href="credit-card-2.html" class="nav-item"><i class="fa-brands fa-cc-visa" style="color: var(--accent-credit);"></i>サブクレカ(リボ)</a>
             <a href="installment.html" class="nav-item"><i class="fa-solid fa-layer-group" style="color: var(--accent-bonus);"></i>分割・ボーナス管理</a>
         </ul>
-        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.4 (GAS Sync)</div>
+        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.5 (GAS Sync)</div>
     </div>
 
     <div class="main-wrapper">
@@ -416,8 +427,19 @@
         </div>
     </div>
 
+    <div id="toast-container" class="toast-container"></div>
+    <div id="confirm-backdrop" class="confirm-backdrop">
+        <div class="confirm-dialog">
+            <div id="confirm-dialog-text" class="confirm-dialog-text"></div>
+            <div class="confirm-dialog-actions">
+                <button type="button" id="confirm-cancel-btn" class="action-btn" style="border-color: var(--border-color); color: var(--text-main); background: transparent;">キャンセル</button>
+                <button type="button" id="confirm-ok-btn" class="action-btn danger-btn" style="padding: 8px 16px;">実行する</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbyZkHie9DWfQBbasNeBWYvojTpO_4SC4LAjSpOY58ETAXggt3-EpDP0XjQVKrIzC1PV/exec";
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbx0pOde3lF-vvaj8v4fvmr6QNmmMvbFEGZkOMZd70rQbp7dkXGuNEPJ8P47QuPUIbJw/exec";
         const EXTRA_REPAY_SHEET_NAME = "クレカ臨時返済DB";
         const EXTRA_REPAY_STORAGE_KEY = 'creditCardExtraRepaymentMap';
         let dbStatements = [];
@@ -425,6 +447,47 @@
         let currentSortKey = null;
         let currentSortOrder = 0; 
         let dailyChartInstance = null;
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast-msg ${type}`;
+            const icon = type === 'error' ? 'fa-circle-exclamation' : (type === 'success' ? 'fa-circle-check' : 'fa-circle-info');
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        function showConfirmModal(message) {
+            return new Promise((resolve) => {
+                const backdrop = document.getElementById('confirm-backdrop');
+                const textEl = document.getElementById('confirm-dialog-text');
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+                if (!backdrop || !textEl || !okBtn || !cancelBtn) {
+                    resolve(false);
+                    return;
+                }
+                textEl.textContent = message;
+                backdrop.classList.add('show');
+
+                const cleanup = (result) => {
+                    backdrop.classList.remove('show');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    backdrop.onclick = null;
+                    resolve(result);
+                };
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+                backdrop.onclick = (e) => { if (e.target === backdrop) cleanup(false); };
+            });
+        }
 
         // ★ テーマ切り替えロジック ★
         const themeSelector = document.getElementById('theme-selector');
@@ -451,11 +514,11 @@
             if (filterBtn) filterBtn.addEventListener('click', applyFilter);
         });
 
-        // ★ 直近の次回請求月（15日を境に切替）を取得する共通関数 ★
+        // ★ 直近の次回請求月（4日を境に切替）を取得する共通関数 ★
         function getNextBillingTarget() {
             const now = new Date();
             let targetYear = now.getFullYear();
-            let targetMonth = now.getDate() >= 15 ? now.getMonth() + 2 : now.getMonth() + 1;
+            let targetMonth = now.getDate() >= 4 ? now.getMonth() + 2 : now.getMonth() + 1;
             if (targetMonth > 12) { targetMonth -= 12; targetYear++; }
             return {
                 year: targetYear,
@@ -524,7 +587,7 @@
             }
         }
 
-        function submitExtraRepayment(mode, btn) {
+        async function submitExtraRepayment(mode, btn) {
             const target = getNextBillingTarget();
             const inputEl = document.getElementById('extra-repay-input');
             const currentVal = getExtraRepaymentTotal(target.key);
@@ -532,12 +595,13 @@
 
             if (mode === 'reset') {
                 if (currentVal === 0) return;
-                if (!confirm(`${target.month}月請求分の臨時返済額を ¥0 にリセットしますか？`)) return;
+                const ok = await showConfirmModal(`${target.month}月請求分の臨時返済額を ¥0 にリセットしますか？`);
+                if (!ok) return;
                 newAmount = 0;
             } else {
                 const inputVal = parseInt(inputEl.value, 10);
                 if (isNaN(inputVal) || inputVal < 0) {
-                    alert('0以上の金額を入力してください。');
+                    showToast('0以上の金額を入力してください。', 'error');
                     return;
                 }
                 if (mode === 'add') {
@@ -574,6 +638,7 @@
                     localStorage.setItem(EXTRA_REPAY_STORAGE_KEY, JSON.stringify(extraRepaymentMap));
                     inputEl.value = '';
                     calculateTotals(dbStatements);
+                    showToast('臨時返済額を保存しました', 'success');
 
                     btn.innerHTML = `<i class="fa-solid fa-check"></i>`;
                     setTimeout(() => {
@@ -585,7 +650,7 @@
                 }
             })
             .catch(err => {
-                alert('GAS送信エラー: ' + err.message);
+                showToast('GAS送信エラー: ' + err.message, 'error');
                 btn.innerHTML = originalHtml;
                 buttons.forEach(b => { if (b) b.disabled = false; });
             });
@@ -717,7 +782,7 @@
             }
 
             targetData.forEach(tx => {
-                const txId = tx.id || 'unknown';
+                const txId = (tx.id !== undefined && tx.id !== null && String(tx.id).trim() !== '') ? String(tx.id).trim() : 'unknown';
                 const currentType = tx.currentType || tx.type || tx.payType || '1回払い';
                 const isRegistered = !!tx.registered;
                 const months = parseInt(tx.months) || 3;
@@ -826,10 +891,11 @@
                     if (tx) { tx.registered = true; tx.currentType = selectedType; tx.months = String(targetMonths); tx.billingMonth = selectedBillingMonth; }
                     localStorage.setItem('creditCardData', JSON.stringify(dbStatements));
                     calculateTotals(); renderDailyTab();
+                    showToast('支払い方法を保存しました', 'success');
                 } else throw new Error(result.message);
             })
             .catch(err => {
-                alert('エラー: ' + err.message);
+                showToast('エラー: ' + err.message, 'error');
                 if (btn) { btn.disabled = false; btn.innerHTML = isUpdate ? `<i class="fa-solid fa-arrows-rotate"></i> 更新` : `DBへ登録`; }
             });
         }
@@ -892,37 +958,103 @@
             checkboxes.forEach(cb => cb.checked = source.checked);
         }
 
-        function deleteSelectedStatements(btn) {
+        async function deleteSelectedStatements(btn) {
             const checkboxes = document.querySelectorAll('.row-checkbox:checked');
-            const selectedIds = Array.from(checkboxes).map(cb => cb.value);
-            if (selectedIds.length === 0) return alert('削除する明細が選択されていません。');
-            if (!confirm(`選択した ${selectedIds.length} 件の明細を削除しますか？\n※スプレッドシートからも削除されます。`)) return;
+            const selectedIds = Array.from(checkboxes).map(cb => String(cb.value).trim());
+            if (selectedIds.length === 0) {
+                showToast('削除する明細が選択されていません。', 'error');
+                return;
+            }
+
+            const ok = await showConfirmModal(`選択した ${selectedIds.length} 件の明細を削除しますか？\n※スプレッドシートからも削除されます。`);
+            if (!ok) return;
 
             const originalHtml = btn.innerHTML;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 削除中...';
             btn.disabled = true;
 
             const sheetNameList = (typeof SHEET_NAME_LIST !== 'undefined') ? SHEET_NAME_LIST : "クレカ明細一覧";
+            const sheetNameSplit = (typeof SHEET_NAME_SPLIT !== 'undefined') ? SHEET_NAME_SPLIT : "クレカ分割DB";
 
-            fetch(GAS_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify({ action: "delete_statements", sheetName: sheetNameList, transactionIds: selectedIds })
-            })
-            .then(res => res.json())
-            .then(result => {
-                if (result.status === 'success') {
-                    dbStatements = dbStatements.filter(tx => !selectedIds.includes(String(tx.id)));
-                    const storageKey = (typeof SHEET_NAME_LIST !== 'undefined' && SHEET_NAME_LIST.includes('サブ')) ? 'subCreditCardData' : 'creditCardData';
-                    localStorage.setItem(storageKey, JSON.stringify(dbStatements));
-                    const ca = document.getElementById('check-all');
-                    if (ca) ca.checked = false;
-                    applyFilter();
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> 削除完了';
-                    setTimeout(() => { btn.innerHTML = originalHtml; btn.disabled = false; }, 2000);
-                } else throw new Error(result.message);
-            })
-            .catch(err => { alert('削除エラー: ' + err.message); btn.innerHTML = originalHtml; btn.disabled = false; });
+            const selectedItems = selectedIds.map(id => {
+                const tx = dbStatements.find(t => String(t.id).trim() === String(id));
+                if (!tx) return { id: String(id) };
+                const dInfo = parseJSTDateInfo(tx.date || tx.useDate || '');
+                return {
+                    id: String(id),
+                    date: dInfo ? dInfo.formatted : String(tx.date || ''),
+                    content: String(tx.content || '').trim(),
+                    amount: Number(tx.amount) || Number(tx.price) || 0
+                };
+            });
+
+            const sendDeleteRequest = async (idsToDelete) => {
+                const res = await fetch(GAS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({
+                        action: "delete_statements",
+                        sheetName: sheetNameList,
+                        splitSheetName: sheetNameSplit,
+                        transactionIds: idsToDelete,
+                        items: selectedItems
+                    })
+                });
+                return await res.json();
+            };
+
+            try {
+                let result = await sendDeleteRequest(selectedIds);
+                if (result.status !== 'success') {
+                    throw new Error(result.message || '削除に失敗しました');
+                }
+
+                // キャッシュのIDとシート上の最新IDがズレて0件削除になった場合、最新IDを再取得して自動リトライ
+                const isZeroDeleted = (result.deletedCount === 0 || String(result.message || '').startsWith('0件'));
+                if (isZeroDeleted) {
+                    const latestRes = await fetch(`${GAS_URL}?listSheet=${encodeURIComponent(sheetNameList)}&splitSheet=${encodeURIComponent(sheetNameSplit)}&_=${new Date().getTime()}`);
+                    const latestData = await latestRes.json();
+                    if (Array.isArray(latestData)) {
+                        const refreshedIds = new Set(selectedIds);
+                        selectedItems.forEach(target => {
+                            const matched = latestData.find(row => {
+                                const rDate = parseJSTDateInfo(row.date || row.useDate || '')?.formatted || String(row.date || '');
+                                const rContent = String(row.content || '').trim();
+                                const rAmount = Number(row.amount) || Number(row.price) || 0;
+                                return rDate === target.date && rContent === target.content && rAmount === target.amount;
+                            });
+                            if (matched && matched.id) {
+                                refreshedIds.add(String(matched.id).trim());
+                            }
+                        });
+                        const retryIds = Array.from(refreshedIds);
+                        result = await sendDeleteRequest(retryIds);
+                        if (result.status !== 'success') {
+                            throw new Error(result.message || '削除に失敗しました');
+                        }
+                        if (result.deletedCount === 0 || String(result.message || '').startsWith('0件')) {
+                            throw new Error('シートのA列(ID)が空欄のため一致しませんでした。A列を確認してください。');
+                        }
+                        dbStatements = latestData.filter(tx => !retryIds.includes(String(tx.id).trim()));
+                    }
+                } else {
+                    dbStatements = dbStatements.filter(tx => !selectedIds.includes(String(tx.id).trim()));
+                }
+
+                const storageKey = (typeof SHEET_NAME_LIST !== 'undefined' && SHEET_NAME_LIST.includes('サブ')) ? 'subCreditCardData' : 'creditCardData';
+                localStorage.setItem(storageKey, JSON.stringify(dbStatements));
+                const ca = document.getElementById('check-all');
+                if (ca) ca.checked = false;
+                applyFilter();
+                renderDailyTab();
+                showToast(result.message || `${selectedIds.length}件の明細を削除しました`, 'success');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> 削除完了';
+                setTimeout(() => { btn.innerHTML = originalHtml; btn.disabled = false; }, 2000);
+            } catch (err) {
+                showToast('削除エラー: ' + err.message, 'error');
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+            }
         }
 
         function applyFilter() {
@@ -1001,6 +1133,21 @@
             };
 
             const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+            // 指定した請求年月(y, m)の支払日(4日または翌営業日)が既に到来していれば「支払済み（枠回復済み）」と判定
+            const isBillingMonthPaid = (y, m) => {
+                if (!y || !m) return false;
+                const pd = getPaymentDate(y, m);
+                const pdStart = new Date(pd.getFullYear(), pd.getMonth(), pd.getDate());
+                return todayStart >= pdStart;
+            };
+
+            const addMonths = (y, m, offset) => {
+                const d = new Date(y, (m - 1) + offset, 1);
+                return { year: d.getFullYear(), month: d.getMonth() + 1 };
+            };
+
             const nextTarget = getNextBillingTarget();
             const targetYear = nextTarget.year;
             const targetMonth = nextTarget.month;
@@ -1033,7 +1180,6 @@
                 const amount = Number(tx.amount) || Number(tx.price) || 0;
                 
                 if (amount <= 0) {
-                    unconfirmedTotal += amount;
                     const ym = getBillingYearMonth(tx);
                     if (ym) {
                         if (ym.year === targetYear && ym.month === targetMonth) {
@@ -1042,8 +1188,12 @@
                         if (ym.year === viewcardTargetYear && ym.month === viewcardTargetMonth) {
                             viewcardSingleBonus += amount;
                         }
+                        if (!isBillingMonthPaid(ym.year, ym.month)) {
+                            unconfirmedTotal += amount;
+                        }
                     } else {
                         nextBillingSingleBonus += amount;
+                        unconfirmedTotal += amount;
                     }
                     return;
                 }
@@ -1095,17 +1245,20 @@
                         if (targetDiff >= 0 && targetDiff < effectiveMonthsCount) {
                             nextBillingInstallment += (targetDiff === 0) ? calcVn.first : calcVn.second;
                         }
-                    }
-                    
-                    if (effectiveYm) {
-                        const diff = (currentBaseDate.getFullYear() - effectiveYm.year) * 12 + (currentBaseDate.getMonth() + 1 - effectiveYm.month);
-                        const paidCount = Math.max(0, diff); 
-                        const remainingCount = Math.max(0, effectiveMonthsCount - paidCount);
-                        if (remainingCount > 0) {
-                            unconfirmedTotal += (paidCount === 0) ? (calcVn.first + calcVn.second * (remainingCount - 1)) : (calcVn.second * remainingCount);
+
+                        // 支払日（4日または翌営業日）基準で未払い回数をカウントし、利用元金ベースの残高を利用枠消費額に加算
+                        let unpaidCount = 0;
+                        for (let k = 0; k < effectiveMonthsCount; k++) {
+                            const instYm = addMonths(effectiveYm.year, effectiveYm.month, k);
+                            if (!isBillingMonthPaid(instYm.year, instYm.month)) {
+                                unpaidCount++;
+                            }
+                        }
+                        if (unpaidCount > 0) {
+                            unconfirmedTotal += Math.round(amount * (unpaidCount / effectiveMonthsCount));
                         }
                     } else {
-                        unconfirmedTotal += calcVn.total;
+                        unconfirmedTotal += amount;
                     }
                 } else {
                     let bMonth = 0;
@@ -1127,31 +1280,49 @@
                         viewcardSingleBonus += amount;
                     }
 
-                    unconfirmedTotal += amount;
+                    // 1回払い・ボーナス払いも支払日（4日または翌営業日）を過ぎていない未決済分のみ利用枠消費額に加算
+                    if (!bYear || !bMonth || !isBillingMonthPaid(bYear, bMonth)) {
+                        unconfirmedTotal += amount;
+                    }
                 }
             });
 
-            // ▼ 臨時返済の合計（直近の次回請求月分）を取得して差し引く ▼
-            const extraRepayTotal = getExtraRepaymentTotal(nextTarget.key);
-
-            // 次回ご請求額から臨時返済合計を差し引く
-            const nextTotal = Math.max(0, nextBillingSingleBonus + nextBillingInstallment - extraRepayTotal);
+            // ▼ 臨時返済の合計を取得して差し引く ▼
+            // 次回ご請求額からは「次回請求月分」を差し引く
+            const nextMonthExtraRepay = getExtraRepaymentTotal(nextTarget.key);
+            const nextTotal = Math.max(0, nextBillingSingleBonus + nextBillingInstallment - nextMonthExtraRepay);
             if (document.getElementById('next-billing-total')) document.getElementById('next-billing-total').innerText = `¥${nextTotal.toLocaleString()}`;
             if (document.getElementById('next-billing-single')) document.getElementById('next-billing-single').innerText = `¥${nextBillingSingleBonus.toLocaleString()}`;
             if (document.getElementById('next-billing-split')) document.getElementById('next-billing-split').innerText = `¥${nextBillingInstallment.toLocaleString()}`;
-            if (document.getElementById('next-billing-extra-repay')) document.getElementById('next-billing-extra-repay').innerText = `¥${extraRepayTotal.toLocaleString()}`;
+            if (document.getElementById('next-billing-extra-repay')) document.getElementById('next-billing-extra-repay').innerText = `¥${nextMonthExtraRepay.toLocaleString()}`;
 
-            // ご利用可能額（枠使用残高からも臨時返済合計を差し引く → 利用可能額が空く）
-            const effectiveUnconfirmedTotal = Math.max(0, unconfirmedTotal - extraRepayTotal);
+            // ご利用可能額からは「まだ支払日が来ていない全請求月の臨時返済合計」を差し引く
+            let unsettledExtraRepayTotal = 0;
+            Object.keys(extraRepaymentMap).forEach(ymKey => {
+                const amt = Number(extraRepaymentMap[ymKey]) || 0;
+                if (amt <= 0) return;
+                const parts = ymKey.split('-');
+                if (parts.length >= 2) {
+                    const y = parseInt(parts[0], 10);
+                    const m = parseInt(parts[1], 10);
+                    if (!isBillingMonthPaid(y, m)) {
+                        unsettledExtraRepayTotal += amt;
+                    }
+                } else {
+                    unsettledExtraRepayTotal += amt;
+                }
+            });
+
+            const effectiveUnconfirmedTotal = Math.max(0, unconfirmedTotal - unsettledExtraRepayTotal);
             const availableLimit = Math.min(800000, Math.max(800000 - effectiveUnconfirmedTotal, 0));
             if (document.getElementById('unconfirmed-total')) document.getElementById('unconfirmed-total').innerText = `¥${availableLimit.toLocaleString()}`;
 
             const extraNoteEl = document.getElementById('available-extra-repay-note');
             const extraValEl = document.getElementById('available-extra-repay-val');
             if (extraNoteEl && extraValEl) {
-                if (extraRepayTotal > 0) {
+                if (unsettledExtraRepayTotal > 0) {
                     extraNoteEl.style.display = 'block';
-                    extraValEl.innerText = `¥${extraRepayTotal.toLocaleString()}`;
+                    extraValEl.innerText = `¥${unsettledExtraRepayTotal.toLocaleString()}`;
                 } else {
                     extraNoteEl.style.display = 'none';
                 }
@@ -1184,7 +1355,10 @@
         function resetSort() { currentSortKey = null; currentSortOrder = 0; ['date','amount'].forEach(k => { const el = document.getElementById(`sort-icon-${k}`); if(el) el.className = "fa-solid fa-sort"; }); renderSortedAndFiltered(); }
         function exportToCSV() {
             let data = getFilteredDataArray(); 
-            if(!data.length) return alert('データがありません。');
+            if(!data.length) {
+                showToast('データがありません。', 'error');
+                return;
+            }
 
             if (currentSortKey) {
                 data.sort((a, b) => {
@@ -1413,7 +1587,7 @@
             }
 
             if (!GAS_URL || GAS_URL.includes('XXXXX')) {
-                alert('GAS_URLが設定されていません');
+                showToast('GAS_URLが設定されていません', 'error');
                 btn.innerHTML = originalHtml;
                 btn.disabled = false;
                 return;
@@ -1545,7 +1719,7 @@
                 }
             })
             .catch(err => {
-                alert('通信エラー: ' + err.message);
+                showToast('通信エラー: ' + err.message, 'error');
                 btn.disabled = false;
                 btn.innerHTML = '保存';
             });
