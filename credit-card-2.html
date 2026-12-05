@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Finance Dashboard | サブクレカ明細</title>
+    <title>Finance Dashboard | サブクレカ明細 (リボ管理)</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -12,109 +12,62 @@
             --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-sub: #94a3b8;
             --accent-credit: #38bdf8; --border-color: #334155; --sidebar-width: 260px; --grid-gap: 24px;
             --accent-loan: #fb923c; --accent-repay: #4ade80; --accent-bonus: #c084fc; 
-            --accent-revo: #f43f5e;
+            --accent-revo: #f43f5e; --shadow-custom: 0 4px 12px rgba(0,0,0,0.3); --card-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
-        /* =========================================
-           テーマ1: クリーン＆トラスト (ライト)
-        ========================================= */
+        /* テーマ1: クリーン＆トラスト (ライト) */
         body.theme-light {
-            --bg-main: #f8fafc; 
-            --bg-card: #ffffff; 
-            --text-main: #0f172a; 
-            --text-sub: #64748b;
-            --accent-credit: #0284c7; 
-            --border-color: #e2e8f0; 
-            --accent-loan: #ea580c;
+            --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-sub: #64748b;
+            --accent-credit: #0284c7; --border-color: #e2e8f0; --accent-loan: #ea580c;
+            --shadow-custom: 0 4px 6px rgba(0,0,0,0.05); --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
-        body.theme-light .credit-card {
-            background: linear-gradient(135deg, #475569 0%, #1e293b 100%);
-            border: none;
-        }
+        body.theme-light .credit-card { background: linear-gradient(135deg, #475569 0%, #1e293b 100%); border: none; }
 
-        /* =========================================
-           テーマ2: ラグジュアリー (漆黒×金)
-        ========================================= */
+        /* テーマ2: ラグジュアリー (漆黒×金) */
         body.theme-luxury {
-            --bg-main: #0a0a0a; 
-            --bg-card: #171717; 
-            --text-main: #f5f5f5; 
-            --text-sub: #a3a3a3;
-            --accent-credit: #d4af37; 
-            --border-color: #333333; 
-            --accent-loan: #c0c0c0; 
-            --accent-repay: #b8860b;
+            --bg-main: #0a0a0a; --bg-card: #171717; --text-main: #f5f5f5; --text-sub: #a3a3a3;
+            --accent-credit: #d4af37; --border-color: #333333; --accent-loan: #c0c0c0; --accent-repay: #b8860b;
         }
-        body.theme-luxury .credit-card {
-            background: linear-gradient(135deg, #262626 0%, #000000 100%);
-            border: 1px solid #d4af37;
-        }
-        body.theme-luxury .card-logo-txt, body.theme-luxury .card-number, body.theme-luxury .card-holder div, body.theme-luxury .visa-logo {
-            color: #d4af37 !important;
-        }
+        body.theme-luxury .credit-card { background: linear-gradient(135deg, #262626 0%, #000000 100%); border: 1px solid #d4af37; }
+        body.theme-luxury .card-logo-txt, body.theme-luxury .card-number, body.theme-luxury .card-holder div, body.theme-luxury .visa-logo { color: #d4af37 !important; }
 
-        /* =========================================
-           テーマ3: グラスモーフィズム
-        ========================================= */
+        /* テーマ3: グラスモーフィズム */
         body.theme-glass {
             background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
             background-attachment: fixed;
-            --bg-main: transparent; 
-            --bg-card: rgba(255, 255, 255, 0.05);
-            --text-main: #ffffff; 
-            --text-sub: #cbd5e1; 
-            --border-color: rgba(255, 255, 255, 0.15);
+            --bg-main: transparent; --bg-card: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff; --text-sub: #cbd5e1; --border-color: rgba(255, 255, 255, 0.15);
+            --shadow-custom: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
         }
         body.theme-glass .section-box, body.theme-glass .sidebar, body.theme-glass .mini-card, body.theme-glass .menu-toggle, body.theme-glass .revo-input-group {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1);
         }
         body.theme-glass .credit-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
         }
 
-        /* =========================================
-           テーマ4: ニューモーフィズム (ソフトUI)
-        ========================================= */
+        /* テーマ4: ニューモーフィズム (ソフトUI) */
         body.theme-neumorphism {
             background: #e0e5ec;
-            --bg-main: #e0e5ec; 
-            --bg-card: #e0e5ec; 
-            --text-main: #2d3748; 
-            --text-sub: #718096;
-            --accent-credit: #3182ce; 
-            --border-color: transparent;
+            --bg-main: #e0e5ec; --bg-card: #e0e5ec; --text-main: #2d3748; --text-sub: #718096;
+            --accent-credit: #3182ce; --border-color: transparent;
+            --shadow-custom: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
         }
         body.theme-neumorphism .section-box, body.theme-neumorphism .sidebar, body.theme-neumorphism .mini-card, body.theme-neumorphism .menu-toggle, body.theme-neumorphism .revo-input-group {
-            background: #e0e5ec;
-            box-shadow: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
-            border: none;
+            background: #e0e5ec; box-shadow: var(--shadow-custom); border: none;
         }
         body.theme-neumorphism .credit-card {
-            background: #e0e5ec;
-            box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff;
-            border: none;
+            background: #e0e5ec; box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff; border: none;
         }
-        body.theme-neumorphism .card-number, body.theme-neumorphism .card-logo-txt, body.theme-neumorphism .card-holder div, body.theme-neumorphism .visa-logo {
-            color: #2d3748 !important;
-        }
-        body.theme-neumorphism .statement-table th, body.theme-neumorphism .statement-table td {
-            border-bottom: 1px solid #d1d9e6;
-        }
-        body.theme-neumorphism .select-custom {
-            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
-            border: none;
-            background: transparent;
-        }
+        body.theme-neumorphism .card-number, body.theme-neumorphism .card-logo-txt, body.theme-neumorphism .card-holder div, body.theme-neumorphism .visa-logo { color: #2d3748 !important; }
+        body.theme-neumorphism .statement-table th, body.theme-neumorphism .statement-table td { border-bottom: 1px solid #d1d9e6; }
+        body.theme-neumorphism .select-custom, body.theme-neumorphism .input-custom { box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff; border: none; background: transparent; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); }
+        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); transition: background 0.3s, color 0.3s; }
         
-        .menu-toggle { position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: all 0.2s; }
-        .sidebar { position: fixed; top: 0; left: calc(-1 * var(--sidebar-width)); width: var(--sidebar-width); height: 100vh; background: #090d16; border-right: 1px solid var(--border-color); z-index: 1000; padding: 80px 16px 20px 16px; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+        .menu-toggle { position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: var(--shadow-custom); transition: all 0.2s; }
+        .sidebar { position: fixed; top: 0; left: calc(-1 * var(--sidebar-width)); width: var(--sidebar-width); height: 100vh; background: var(--bg-card); border-right: 1px solid var(--border-color); z-index: 1000; padding: 80px 16px 20px 16px; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
         .sidebar.open { left: 0; }
         
         .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s; backdrop-filter: blur(2px); }
@@ -122,8 +75,8 @@
 
         .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
         .nav-item { display: flex; align-items: center; gap: 12px; color: var(--text-sub); padding: 14px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; transition: all 0.2s; }
-        .nav-item:hover { color: var(--text-main); background: var(--bg-card); }
-        .nav-item.active { background: var(--bg-card); color: var(--text-main); border-left: 4px solid var(--accent-credit); }
+        .nav-item:hover { color: var(--text-main); background: rgba(150,150,150,0.1); }
+        .nav-item.active { background: rgba(150,150,150,0.1); color: var(--text-main); border-left: 4px solid var(--accent-revo); }
 
         .main-wrapper { flex: 1; width: 100%; padding: 40px 20px 40px 20px; margin-left: 0; transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         @media (min-width: 1024px) { body.sidebar-open .main-wrapper { margin-left: var(--sidebar-width); } .sidebar-overlay { display: none !important; } }
@@ -134,10 +87,11 @@
         h1 span { color: var(--text-sub); font-size: 14px; display: block; margin-top: 6px; font-weight: 400; }
 
         .top-flex { display: flex; gap: var(--grid-gap); flex-wrap: wrap; margin-bottom: 24px; }
-        .credit-card { background: linear-gradient(135deg, #475569 0%, #1e293b 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px 30px; position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); width: 100%; max-width: 400px; aspect-ratio: 1.586; display: flex; flex-direction: column; justify-content: space-between; }
-        .credit-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); pointer-events: none; }
-        .card-brand { display: flex; justify-content: space-between; z-index: 1; }
+        .credit-card { background: linear-gradient(135deg, #475569 0%, #1e293b 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px 30px; position: relative; overflow: hidden; box-shadow: var(--card-shadow); width: 100%; max-width: 400px; aspect-ratio: 1.586; display: flex; flex-direction: column; justify-content: space-between; }
+        .credit-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(244, 63, 94, 0.14) 0%, transparent 70%); pointer-events: none; }
+        .card-brand { display: flex; justify-content: space-between; align-items: center; z-index: 1; }
         .card-logo-txt { font-style: italic; font-weight: 700; color: #e2e8f0; letter-spacing: 1px; }
+        .revo-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(244, 63, 94, 0.25); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.5); font-style: normal; margin-left: 6px; }
         .visa-logo { font-size: 16px; font-weight: 800; font-style: italic; color: #f8fafc; letter-spacing: 1px; }
         .card-number { font-size: 18px; letter-spacing: 3px; font-weight: 500; color: #f1f5f9; font-family: monospace; margin-top: 16px; z-index: 1; }
         .card-holder { display: flex; justify-content: space-between; align-items: flex-end; z-index: 1; }
@@ -145,8 +99,8 @@
         .status-block-group { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: var(--grid-gap); }
         .section-box { background: var(--bg-card); border-radius: 16px; padding: 24px; border: 1px solid var(--border-color); }
         .progress-info { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-        .meter-container { background: #334155; border-radius: 6px; height: 12px; overflow: hidden; }
-        .meter-bar { height: 100%; background: linear-gradient(90deg, var(--accent-credit) 0%, #3b82f6 100%); width: 0%; transition: width 0.5s ease-out; }
+        .meter-container { background: rgba(150,150,150,0.2); border-radius: 6px; height: 12px; overflow: hidden; }
+        .meter-bar { height: 100%; background: linear-gradient(90deg, var(--accent-revo) 0%, #fb923c 100%); width: 0%; transition: width 0.5s ease-out; }
         
         .summary-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
         .mini-card { background: var(--bg-main); border: 1px solid var(--border-color); padding: 16px; border-radius: 12px; }
@@ -156,18 +110,19 @@
         .tabs-container { display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .tab-btn { background: none; border: none; color: var(--text-sub); font-size: 14px; font-weight: 600; padding: 12px 16px; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
         .tab-btn:hover { color: var(--text-main); }
-        .tab-btn.active { color: var(--accent-credit); border-bottom: 2px solid var(--accent-credit); }
+        .tab-btn.active { color: var(--accent-revo); border-bottom: 2px solid var(--accent-revo); }
         .tab-content { display: none; animation: fadeIn 0.3s ease-out; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
         .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; margin-top: 10px; }
-        .statement-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 800px; } 
+        .statement-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; } 
         .statement-table th, .statement-table td { padding: 14px 12px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: middle; white-space: nowrap; }
         .amount-col { text-align: right; font-weight: 600; }
         
-        .select-custom { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 13px; outline: none; cursor: pointer; }
-        .select-custom:focus { border-color: var(--accent-credit); }
+        .select-custom, .input-custom { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; }
+        .select-custom { cursor: pointer; }
+        .select-custom:focus, .input-custom:focus { border-color: var(--accent-credit); }
         .div-months-wrap { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; }
         .billing-month-select { padding: 4px 6px; font-size: 11px; margin-top: 6px; border-color: #475569; color: var(--accent-loan); background: rgba(15, 23, 42, 0.5); }
         
@@ -176,33 +131,66 @@
         .action-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: var(--border-color) !important; color: var(--text-sub) !important; background: transparent !important; }
         .action-btn.update-btn { border-color: var(--accent-repay); color: var(--accent-repay); background: rgba(74, 222, 128, 0.1); }
         .action-btn.update-btn:hover { background: var(--accent-repay); color: #000; }
+        .action-btn.revo-btn { border-color: var(--accent-revo); color: var(--accent-revo); background: rgba(244, 63, 94, 0.1); }
+        .action-btn.revo-btn:hover { background: var(--accent-revo); color: #fff; }
+        .action-btn.danger-btn { border-color: var(--accent-revo); color: var(--accent-revo); background: rgba(244, 63, 94, 0.1); min-width: auto; padding: 8px 12px; font-size: 12px; }
+        .action-btn.danger-btn:hover { background: var(--accent-revo); color: #fff; }
 
-        .badge-payment { padding: 4px 6px; border-radius: 4px; font-size: 11px; font-weight: 500; background: #334155; color: var(--text-main); transition: all 0.3s; }
+        .badge-payment { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: rgba(150,150,150,0.2); color: var(--text-main); transition: all 0.3s; }
         .badge-payment.changed { background: rgba(251, 146, 60, 0.15); color: var(--accent-loan); border: 1px solid rgba(251, 146, 60, 0.3); }
-        .badge-payment.revo { background: rgba(244, 63, 94, 0.15); color: var(--accent-revo); border: 1px solid rgba(244, 63, 94, 0.3); }
+        .badge-payment.revo { background: rgba(244, 63, 94, 0.15); color: var(--accent-revo); border: 1px solid rgba(244, 63, 94, 0.35); }
+        .badge-payment.revo-auto { background: rgba(244, 63, 94, 0.08); color: #fda4af; border: 1px dashed rgba(244, 63, 94, 0.4); }
         .badge-bonus { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; background: rgba(192, 132, 252, 0.18); color: var(--accent-bonus); border: 1px solid rgba(192, 132, 252, 0.4); margin-left: 6px; }
         .bonus-row { background: rgba(192, 132, 252, 0.08); }
 
-        .controls-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+        .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
         .chart-scroll-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-        .revo-input-group { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; background: var(--bg-main); padding: 16px; border-radius: 12px; border: 1px dashed var(--border-color); margin-bottom: 24px; }
+        .revo-input-group { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; background: var(--bg-main); padding: 16px; border-radius: 12px; border: 1px dashed var(--border-color); margin-bottom: 20px; }
         .revo-input-item { display: flex; align-items: center; gap: 8px; }
+        .revo-balance-banner { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
         .revo-warning { display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: rgba(244, 63, 94, 0.12); border: 1px solid var(--accent-revo); color: var(--accent-revo); font-size: 13px; font-weight: 600; }
         .empty-state { text-align: center; padding: 40px; color: var(--text-sub); background: var(--bg-main); border-radius: 12px; border: 1px dashed var(--border-color); }
 
+        /* 臨時返済 シンプル入力パネル */
+        .extra-repay-panel { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-color); animation: fadeIn 0.2s ease-out; }
+        .extra-repay-panel.open { display: block; }
+        .extra-repay-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+        .extra-repay-input { width: 150px; text-align: right; }
+
+        /* カスタム通知トースト＆確認モーダル */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px); }
+        .toast-msg { pointer-events: auto; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-credit); padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow-custom); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; animation: fadeIn 0.2s ease-out; }
+        .toast-msg.error { border-left-color: var(--accent-revo); }
+        .toast-msg.success { border-left-color: var(--accent-repay); }
+        .confirm-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(2px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .confirm-backdrop.show { display: flex; }
+        .confirm-dialog { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px; max-width: 420px; width: 100%; box-shadow: var(--shadow-custom); animation: fadeIn 0.2s ease-out; }
+        .confirm-dialog-text { font-size: 14px; line-height: 1.6; white-space: pre-line; margin-bottom: 18px; }
+        .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
         @media (max-width: 1023px) {
-            .menu-toggle { top: 12px; left: 12px; width: 40px; height: 40px; }
+            .menu-toggle { top: 12px; left: 12px; width: 44px; height: 44px; }
             .main-wrapper { padding: 70px 16px 30px; }
             .container { padding-top: 10px; }
             h1 { font-size: 20px; }
             .top-flex { flex-direction: column; gap: 20px; }
-            .credit-card { height: 210px; aspect-ratio: unset; margin: 0 auto; }
+            .credit-card { max-width: 100%; aspect-ratio: 1.586; margin: 0 auto; padding: 20px; }
             .status-block-group { min-width: 100%; }
             .section-box { padding: 16px; }
             .summary-mini-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .statement-table { font-size: 12px; min-width: 500px;}
+            .statement-table { font-size: 12px; min-width: 820px; }
             .statement-table th, .statement-table td { padding: 12px 10px; }
+        }
+        @media (max-width: 767px) {
+            .controls-row { flex-direction: column; align-items: stretch; gap: 10px; background: rgba(150,150,150,0.05); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); }
+            .controls-row > div { display: flex; flex-direction: column; gap: 4px; }
+            .controls-row label { margin: 0 !important; }
+            .controls-row button { width: 100%; justify-content: center; margin-left: 0 !important; }
+            .extra-repay-row { flex-direction: column; align-items: stretch; }
+            .extra-repay-input { width: 100%; }
+            .extra-repay-btns { display: flex; gap: 6px; }
+            .extra-repay-btns button { flex: 1; }
         }
     </style>
 </head>
@@ -216,29 +204,29 @@
             <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie" style="color: var(--accent-credit);"></i>実績管理ダッシュボード</a>
             <a href="simulation.html" class="nav-item"><i class="fa-solid fa-building-columns" style="color: var(--accent-loan);"></i>カードローン実績・計画</a>
             <a href="credit-card.html" class="nav-item"><i class="fa-solid fa-credit-card" style="color: var(--accent-credit);"></i>メインクレカ</a>
-            <a href="credit-card-2.html" class="nav-item active"><i class="fa-brands fa-cc-visa" style="color: var(--accent-credit);"></i>サブクレカ(リボ)</a>
+            <a href="credit-card-2.html" class="nav-item active"><i class="fa-brands fa-cc-visa" style="color: var(--accent-revo);"></i>サブクレカ(リボ)</a>
             <a href="installment.html" class="nav-item"><i class="fa-solid fa-layer-group" style="color: var(--accent-bonus);"></i>分割・ボーナス管理</a>
         </ul>
-        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.1</div>
+        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.8 (Revo)</div>
     </div>
 
     <div class="main-wrapper">
         <div class="container">
             <header style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
                 <div>
-                    <h1>Sub Credit Card Statement 
-                        <span>サブクレジットカード利用実績と支払いシミュレーション</span>
+                    <h1>Sub Credit Card (Revolving)
+                        <span>リボ払い専用 サブクレジットカード管理・返済シミュレーション</span>
                     </h1>
                 </div>
-                <!-- ★ テーマスイッチャー ★ -->
+                <!-- テーマスイッチャー -->
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
                     <select id="theme-selector" class="select-custom" style="padding: 8px 12px; font-weight: 600;">
                         <option value="default">ダークテーマ (標準)</option>
                         <option value="theme-light">クリーン＆トラスト (ライト)</option>
-                        <option value="theme-luxury">プレミアム・ラグジュアリー (漆黒×金)</option>
-                        <option value="theme-glass">グラスモーフィズム (半透明)</option>
-                        <option value="theme-neumorphism">ニューモーフィズム (凹凸UI)</option>
+                        <option value="theme-luxury">プレミアム (漆黒×金)</option>
+                        <option value="theme-glass">グラスモーフィズム</option>
+                        <option value="theme-neumorphism">ニューモーフィズム</option>
                     </select>
                 </div>
             </header>
@@ -246,7 +234,7 @@
             <div class="top-flex">
                 <div class="credit-card">
                     <div class="card-brand">
-                        <div class="card-logo-txt">SUB CARD <span style="font-size: 10px; font-weight:400;">(VISA)</span></div>
+                        <div class="card-logo-txt">SUB CARD <span style="font-size: 10px; font-weight:400;">(VISA)</span><span class="revo-pill">REVO BASE</span></div>
                         <div class="visa-logo">VISA</div>
                     </div>
                     <div class="card-number">••••  ••••  ••••  9876</div>
@@ -257,82 +245,236 @@
                 </div>
 
                 <div class="status-block-group">
-                    <div class="section-box">
-                        <div class="progress-info">
-                            <div id="usage-rate-txt" style="font-size: 13px;">ご利用可能額（枠使用率: 0.0%）</div>
-                            <div style="font-size:22px; font-weight:700;"><span id="unconfirmed-total">¥0</span> <span style="font-size:13px; font-weight:400; color:var(--text-sub)">/ ¥500,000</span></div>
-                        </div>
-                        <div class="meter-container"><div class="meter-bar"></div></div>
-                    </div>
-                    <div class="section-box">
-                        <div class="progress-info" style="margin-bottom: 0;">
-                            <div id="filtered-month-title" style="color: var(--text-sub); font-size: 14px;">未決済明細の総残高</div>
+                    <!-- 次回引落予定額カード（元金定額リボ＋1回払い分＋臨時返済） -->
+                    <div class="section-box" style="border: 1px solid var(--accent-revo); background: rgba(244, 63, 94, 0.05);">
+                        <div class="progress-info" style="margin-bottom: 0; align-items: center;">
+                            <div style="font-size: 14px; font-weight: 600; color: var(--accent-revo); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <span><i class="fa-solid fa-calendar-check"></i> 次回ご請求予定額 (<span id="next-billing-month-txt">--月10日</span> 支払分)</span>
+                                <button type="button" class="action-btn update-btn" style="padding: 4px 10px; font-size: 11px; min-width: auto;" onclick="toggleExtraRepayPanel()">
+                                    <i class="fa-solid fa-hand-holding-dollar"></i> 臨時返済を登録
+                                </button>
+                            </div>
                             <div style="font-size:24px; font-weight:700; color: var(--text-main);">
-                                <span id="filtered-month-total">¥0</span>
+                                <span id="next-billing-total">¥0</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-sub); text-align: right; margin-top: 8px; border-top: 1px dashed var(--border-color); padding-top: 8px; line-height: 1.6;">
+                            内訳: 固定元金 <span id="next-billing-revo-principal" style="font-weight:700; color:var(--accent-credit);">¥0</span>
+                            ＋ 当月手数料 <span id="next-billing-revo-fee" style="font-weight:700; color:var(--accent-revo);">¥0</span>
+                            ＋ 1回/分割 <span id="next-billing-other" style="font-weight:600; color:var(--text-main);">¥0</span>
+                            － 臨時返済 <span id="next-billing-extra-repay" style="font-weight:700; color:var(--accent-repay);">¥0</span>
+                        </div>
+
+                        <!-- 臨時返済インライン登録パネル -->
+                        <div id="extra-repay-panel" class="extra-repay-panel">
+                            <div class="extra-repay-row">
+                                <span style="font-size: 12px; color: var(--text-sub); margin-right: auto;">
+                                    <span id="extra-repay-target-label">--月請求分</span> の臨時返済額 (現在登録済: <strong id="extra-repay-current-display" style="color: var(--accent-repay);">¥0</strong>):
+                                </span>
+                                <input type="number" id="extra-repay-input" class="input-custom extra-repay-input" min="0" step="1" placeholder="金額を入力 (円)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitExtraRepayment('add', document.getElementById('btn-repay-add')); }">
+                                <div class="extra-repay-btns" style="display: flex; gap: 6px;">
+                                    <button type="button" id="btn-repay-add" class="action-btn update-btn" style="padding: 7px 12px; font-size: 12px; min-width: auto;" onclick="submitExtraRepayment('add', this)">
+                                        <i class="fa-solid fa-plus"></i> 加算
+                                    </button>
+                                    <button type="button" id="btn-repay-set" class="action-btn" style="padding: 7px 12px; font-size: 12px; min-width: auto;" onclick="submitExtraRepayment('set', this)">
+                                        <i class="fa-solid fa-pen"></i> 上書き
+                                    </button>
+                                    <button type="button" id="btn-repay-reset" class="action-btn danger-btn" style="padding: 7px 10px; font-size: 12px;" onclick="submitExtraRepayment('reset', this)" title="0円にリセット">
+                                        0円
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- ご利用可能枠ゲージ -->
+                    <div class="section-box">
+                        <div class="progress-info">
+                            <div id="usage-rate-txt" style="font-size: 13px;">ご利用可能額（枠使用率: 0.0%）</div>
+                            <div style="font-size:22px; font-weight:700;"><span id="unconfirmed-total">¥0</span> <span style="font-size:13px; font-weight:400; color:var(--text-sub)">/ ¥1,000,000</span></div>
+                        </div>
+                        <div class="meter-container"><div class="meter-bar" id="meter-bar-total"></div></div>
+                    </div>
+
+                    <!-- リボ中心の4サマリーカード -->
                     <div class="summary-mini-grid">
-                        <div class="mini-card" style="border: 1px solid var(--accent-loan);">
-                            <div class="mini-label"><i class="fa-solid fa-gift"></i> ボーナス一括</div>
-                            <div class="mini-val" id="bonus-total-val" style="color: var(--accent-loan)">¥0</div>
+                        <div class="mini-card" style="border: 1px solid var(--accent-revo);">
+                            <div class="mini-label"><i class="fa-solid fa-sync"></i> 総リボ元金残高</div>
+                            <div class="mini-val" id="top-revo-balance" style="color: var(--accent-revo)">¥0</div>
                         </div>
                         <div class="mini-card">
-                            <div class="mini-label" id="label-1">---</div>
-                            <div class="mini-val" id="split-1">¥0</div>
+                            <div class="mini-label"><i class="fa-solid fa-coins"></i> 毎月固定元金</div>
+                            <div class="mini-val" id="top-revo-fixed-principal" style="color: var(--accent-credit)">¥0</div>
                         </div>
                         <div class="mini-card">
-                            <div class="mini-label" id="label-2">---</div>
-                            <div class="mini-val" id="split-2">¥0</div>
+                            <div class="mini-label"><i class="fa-solid fa-flag-checkered"></i> 完済予定月</div>
+                            <div class="mini-val" id="top-revo-payoff" style="color: var(--accent-repay)">---</div>
                         </div>
                         <div class="mini-card">
-                            <div class="mini-label" id="label-3">---</div>
-                            <div class="mini-val" id="split-3">¥0</div>
+                            <div class="mini-label"><i class="fa-solid fa-percent"></i> 支払総利息見込み</div>
+                            <div class="mini-val" id="top-revo-total-interest">¥0</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- タブメニュー -->
+            <!-- タブメニュー（リボ返済管理をデフォルト表示） -->
             <div class="tabs-container">
-                <button class="tab-btn active" onclick="switchTab('tab-statement', this)"><i class="fa-solid fa-list-check"></i> 利用明細・支払変更</button>
-                <button class="tab-btn" onclick="switchTab('tab-daily', this)"><i class="fa-solid fa-chart-area"></i> 日別集計・予想</button>
-                <button class="tab-btn" onclick="switchTab('tab-revo', this)"><i class="fa-solid fa-sync"></i> リボ払い予定</button>
+                <button class="tab-btn active" onclick="switchTab('tab-revo', this)"><i class="fa-solid fa-sync"></i> リボ残高管理・返済予定</button>
+                <button class="tab-btn" onclick="switchTab('tab-statement', this)"><i class="fa-solid fa-list-check"></i> 今月の利用明細 (自動合算対象)</button>
+                <button class="tab-btn" onclick="switchTab('tab-daily', this)"><i class="fa-solid fa-chart-area"></i> 日別利用ペース</button>
             </div>
 
-            <!-- タブ1: 明細一覧 -->
-            <div id="tab-statement" class="tab-content active">
+            <!-- タブ1: リボ残高一括管理・返済予定（元金定額方式） -->
+            <div id="tab-revo" class="tab-content active">
+                <div class="section-box" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                        <div style="font-size: 16px; font-weight: 600;">
+                            <i class="fa-solid fa-wallet" style="color: var(--accent-revo)"></i> リボ元金残高の一括管理（既存リボ残高 ＋ 未精算明細の自動合算）
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-sub);">※15日締め・翌月10日払い（前々月16日〜前月9日 ＋ 前月10日〜15日の2段階日割り金利計算）</span>
+                    </div>
+
+                    <!-- リボ残高直接管理バー -->
+                    <div class="revo-balance-banner">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="font-size: 12px; color: var(--text-sub);">
+                                現在の総リボ残高 ＝ 確定ベース残高 <strong id="breakdown-base-bal" style="color: var(--text-main);">¥0</strong> ＋ 利用明細リボ分 <strong id="breakdown-tx-bal" style="color: var(--accent-loan);">¥0</strong> － 臨時返済 <strong id="breakdown-extra-repay" style="color: var(--accent-repay);">¥0</strong>
+                            </div>
+                            <div style="font-size: 22px; font-weight: 700; color: var(--accent-revo);">
+                                合計リボ元金残高: <span id="revo-total-balance">¥0</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <label style="font-size: 12px; color: var(--text-sub);">確定ベース残高:</label>
+                                <input type="number" id="revo-base-balance-input" value="0" min="0" step="1000" class="input-custom" style="width: 130px; text-align: right;" onchange="onRevoSettingsChange()"> 円
+                            </div>
+                            <button type="button" class="action-btn update-btn" style="padding: 8px 12px; font-size: 12px;" onclick="mergeStatementsIntoBaseBalance()" title="現在の利用明細リボ分を確定ベース残高へ合算して明細を整理します">
+                                <i class="fa-solid fa-compress"></i> 明細を残高へ合算
+                            </button>
+                            <button type="button" class="action-btn" style="padding: 8px 12px; font-size: 12px;" onclick="applyExtraPrincipalPayment()" title="臨時返済（増額払い）した元金をリボ元金残高から直接差し引きます">
+                                <i class="fa-solid fa-minus-circle"></i> ベース残高から減額
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 元金定額リボ設定 -->
+                    <div class="revo-input-group">
+                        <div class="revo-input-item">
+                            <label style="color:var(--accent-credit); font-size:12px; font-weight:700;">毎月固定元金:</label>
+                            <input type="number" id="revo-principal-input" value="15000" min="1000" step="1000" class="input-custom" style="width: 110px; text-align: right;" onchange="onRevoSettingsChange()"> 円 <span style="font-size:11px; color:var(--text-sub);">（＋当月手数料が請求額）</span>
+                        </div>
+                        <div class="revo-input-item">
+                            <label style="color:var(--accent-bonus); font-size:12px; font-weight:600;"><i class="fa-solid fa-gift"></i> 7月ボーナス加算元金:</label>
+                            <input type="number" id="revo-bonus-july" value="0" min="0" step="10000" class="input-custom" style="width: 110px; text-align: right;" onchange="onRevoSettingsChange()"> 円
+                        </div>
+                        <div class="revo-input-item">
+                            <label style="color:var(--accent-bonus); font-size:12px; font-weight:600;"><i class="fa-solid fa-gift"></i> 12月ボーナス加算元金:</label>
+                            <input type="number" id="revo-bonus-dec" value="0" min="0" step="10000" class="input-custom" style="width: 110px; text-align: right;" onchange="onRevoSettingsChange()"> 円
+                        </div>
+                        <div class="revo-input-item">
+                            <label style="color:var(--text-sub); font-size:12px;">実質年率:</label>
+                            <input type="number" id="revo-apr-input" value="19.80" step="0.1" class="input-custom" style="width: 80px; text-align: right;" onchange="onRevoSettingsChange()"> %
+                        </div>
+                        <button type="button" onclick="saveRevoConfigToSheet(this)" class="action-btn revo-btn">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> 残高・設定をDB保存
+                        </button>
+                    </div>
+
+                    <div id="revo-warning-box" class="revo-warning"></div>
+
+                    <div class="summary-mini-grid" style="margin-bottom: 24px;">
+                        <div class="mini-card" style="border-color: var(--accent-credit);">
+                            <div class="mini-label">次回請求合計 (固定元金＋手数料)</div>
+                            <div class="mini-val" id="revo-next-total-pay" style="color: var(--accent-revo)">¥0</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-label">支払総利息 (見込み)</div>
+                            <div class="mini-val" id="revo-total-interest" style="color: var(--accent-loan)">¥0</div>
+                        </div>
+                        <div class="mini-card">
+                            <div class="mini-label">完済予定月</div>
+                            <div class="mini-val" id="revo-payoff-date" style="color: var(--accent-repay)">---</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-scroll-wrapper">
+                        <div style="position: relative; height: 350px; width: 100%; min-width: 600px;">
+                            <canvas id="revoChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-box">
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;"><i class="fa-solid fa-list"></i> 月々のリボ支払い予定表（元金定額 ＋ 手数料）</div>
+                    <div class="table-responsive">
+                        <table class="statement-table" style="min-width: 550px;">
+                            <thead>
+                                <tr>
+                                    <th>支払月</th>
+                                    <th style="text-align: right; color: var(--accent-credit);">元金返済分 (固定)</th>
+                                    <th style="text-align: right;">手数料(利息)</th>
+                                    <th style="text-align: right; color: var(--accent-revo);">当月請求合計</th>
+                                    <th style="text-align: right;">支払後残高</th>
+                                </tr>
+                            </thead>
+                            <tbody id="revo-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- タブ2: 利用明細（リボ残高への自動合算対象の確認・除外用） -->
+            <div id="tab-statement" class="tab-content">
                 <div class="controls-row">
                     <div>
-                        <label style="color: #94a3b8; font-size: 12px; margin-right: 4px;">支払月で絞込:</label>
+                        <label style="color: var(--text-sub); font-size: 12px; margin-right: 4px;">支払月で絞込:</label>
                         <select id="filter-month" class="select-custom">
                             <option value="">すべて</option>
                         </select>
                     </div>
                     <div>
-                        <label style="color: #94a3b8; font-size: 12px; margin-right: 4px; margin-left: 8px;">支払方法:</label>
+                        <label style="color: var(--text-sub); font-size: 12px; margin-right: 4px; margin-left: 4px;">対象区分:</label>
                         <select id="filter-type" class="select-custom">
                             <option value="">すべて</option>
-                            <option value="single">1回払い</option>
+                            <option value="revo">リボ残高合算対象</option>
+                            <option value="single">1回払い (リボ除外)</option>
                             <option value="installment">分割・ボーナス</option>
                         </select>
                     </div>
                     <button id="filter-btn" class="action-btn">絞り込み</button>
+                    <button type="button" onclick="resetSort()" style="padding: 8px 12px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> ソート解除
+                    </button>
+                    <button type="button" onclick="forceRefreshData(this)" style="padding: 8px 12px; background-color: var(--accent-credit); color: #000; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700;">
+                        <i class="fa-solid fa-rotate-right"></i> 最新データを取得
+                    </button>
+                    <button type="button" onclick="deleteSelectedStatements(this)" class="action-btn danger-btn" style="margin-left: auto; font-weight: 700;">
+                        <i class="fa-solid fa-trash-can"></i> 選択した明細を削除
+                    </button>
                 </div>
 
                 <div class="section-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                        <div style="font-size: 16px; font-weight: 600;">利用明細一覧（原則すべてリボ残高へ自動合算）</div>
+                        <div style="font-size: 12px; color: var(--text-sub);">
+                            表示中明細合計: <strong id="filtered-month-total" style="color: var(--text-main); font-size: 15px;">¥0</strong>
+                            <span style="margin-left: 8px;">（※1回払い・分割にしたい明細のみ個別に変更できます）</span>
+                        </div>
+                    </div>
                     <div class="table-responsive" id="table-wrap">
                         <table class="statement-table">
                             <thead>
                                 <tr>
-                                    <th style="cursor: pointer; user-select: none;" onclick="toggleSort('date')">利用日 / 支払月 <i class="fa-solid fa-sort" id="sort-icon-date" style="margin-left: 4px; color: var(--text-sub);"></i></th>
+                                    <th style="width: 40px; text-align: center;"><input type="checkbox" id="check-all" onclick="toggleAllChecks(this)" style="cursor: pointer;"></th>
+                                    <th style="cursor: pointer; user-select: none;" onclick="toggleSort('date')">利用日 / 対象月 <i class="fa-solid fa-sort" id="sort-icon-date" style="margin-left: 4px; color: var(--text-sub);"></i></th>
                                     <th>ご利用店名・内容</th>
-                                    <th style="text-align: right; cursor: pointer; user-select: none;" onclick="toggleSort('amount')">金額 <i class="fa-solid fa-sort" id="sort-icon-amount" style="margin-left: 4px; color: var(--text-sub);"></i></th>
-                                    <th>現在の設定</th>
-                                    <th>支払い期間（予定）</th>
-                                    <th>支払い方法変更</th>
-                                    <th style="text-align: center;">アクション</th>
+                                    <th style="text-align: right; cursor: pointer; user-select: none;" onclick="toggleSort('amount')">利用金額 <i class="fa-solid fa-sort" id="sort-icon-amount" style="margin-left: 4px; color: var(--text-sub);"></i></th>
+                                    <th>リボ合算状態</th>
+                                    <th>支払い区分変更</th>
+                                    <th style="text-align: center;">個別設定保存</th>
                                 </tr>
                             </thead>
                             <tbody id="statement-tbody"></tbody>
@@ -341,10 +483,10 @@
                 </div>
             </div>
 
-            <!-- タブ2: 日別推移 -->
+            <!-- タブ3: 日別推移 -->
             <div id="tab-daily" class="tab-content">
                 <div class="section-box" style="margin-bottom: 24px;">
-                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;"><i class="fa-solid fa-chart-line" style="color: var(--accent-credit)"></i> 2か月間の日別利用額と翌月5日までの着地予想</div>
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;"><i class="fa-solid fa-chart-line" style="color: var(--accent-credit)"></i> 2か月間の日別利用額と翌月15日締めまでの着地予想</div>
                     <div class="chart-scroll-wrapper">
                         <div style="position: relative; height: 350px; width: 100%; min-width: 600px;">
                             <canvas id="dailyTrendChart"></canvas>
@@ -369,115 +511,130 @@
                 </div>
             </div>
 
-            <!-- タブ3: リボ払い予定 -->
-            <div id="tab-revo" class="tab-content">
-                <div class="section-box" style="margin-bottom: 24px;">
-                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;"><i class="fa-solid fa-sync" style="color: var(--accent-revo)"></i> リボ払い 残高推移・利息シミュレーション（元利定額＋ボーナス臨時返済）</div>
-                    
-                    <div class="revo-input-group">
-                        <div class="revo-input-item">
-                            <label style="color:var(--text-sub); font-size:12px;">月々の支払合計額:</label>
-                            <input type="number" id="revo-payment-input" value="19000" min="1000" step="1000" class="select-custom" style="width: 110px; text-align: right;"> 円
-                        </div>
-                        <div class="revo-input-item">
-                            <label style="color:var(--accent-bonus); font-size:12px; font-weight:600;"><i class="fa-solid fa-gift"></i> 7月ボーナス加算:</label>
-                            <input type="number" id="revo-bonus-july" value="0" min="0" step="10000" class="select-custom" style="width: 110px; text-align: right;"> 円
-                        </div>
-                        <div class="revo-input-item">
-                            <label style="color:var(--accent-bonus); font-size:12px; font-weight:600;"><i class="fa-solid fa-gift"></i> 12月ボーナス加算:</label>
-                            <input type="number" id="revo-bonus-dec" value="0" min="0" step="10000" class="select-custom" style="width: 110px; text-align: right;"> 円
-                        </div>
-                        <div class="revo-input-item">
-                            <label style="color:var(--text-sub); font-size:12px;">実質年率 (DC基準):</label>
-                            <input type="number" id="revo-apr-input" value="19.80" step="0.1" class="select-custom" style="width: 80px; text-align: right;"> %
-                        </div>
-                        <button onclick="renderRevoTab()" class="action-btn" style="background: rgba(244,63,94,0.1); border-color: var(--accent-revo); color: var(--accent-revo);">
-                            <i class="fa-solid fa-calculator"></i> 計算を更新
-                        </button>
-                    </div>
+        </div>
+    </div>
 
-                    <div id="revo-warning-box" class="revo-warning"></div>
-
-                    <div class="summary-mini-grid" style="margin-bottom: 24px;">
-                        <div class="mini-card" style="border-color: var(--accent-revo);">
-                            <div class="mini-label">現在のリボ残高合計</div>
-                            <div class="mini-val" id="revo-total-balance">¥0</div>
-                        </div>
-                        <div class="mini-card">
-                            <div class="mini-label">支払総利息 (見込み)</div>
-                            <div class="mini-val" id="revo-total-interest" style="color: var(--accent-loan)">¥0</div>
-                        </div>
-                        <div class="mini-card">
-                            <div class="mini-label">完済予定月</div>
-                            <div class="mini-val" id="revo-payoff-date">---</div>
-                        </div>
-                    </div>
-
-                    <div class="chart-scroll-wrapper">
-                        <div style="position: relative; height: 350px; width: 100%; min-width: 600px;">
-                            <canvas id="revoChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="section-box">
-                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;"><i class="fa-solid fa-list"></i> 月々のリボ支払い予定表</div>
-                    <div class="table-responsive">
-                        <table class="statement-table" style="min-width: 550px;">
-                            <thead>
-                                <tr>
-                                    <th>支払月</th>
-                                    <th style="text-align: right;">元金返済分</th>
-                                    <th style="text-align: right;">手数料(利息)</th>
-                                    <th style="text-align: right; color: var(--accent-revo);">当月支払合計</th>
-                                    <th style="text-align: right;">支払後残高</th>
-                                </tr>
-                            </thead>
-                            <tbody id="revo-tbody"></tbody>
-                        </table>
-                    </div>
-                </div>
+    <div id="toast-container" class="toast-container"></div>
+    <div id="confirm-backdrop" class="confirm-backdrop">
+        <div class="confirm-dialog">
+            <div id="confirm-dialog-text" class="confirm-dialog-text"></div>
+            <div id="confirm-dialog-input-wrap" style="display: none; margin-bottom: 16px;">
+                <input type="number" id="confirm-dialog-input" class="input-custom" style="width: 100%; text-align: right; font-size: 16px;" min="0" step="1000" placeholder="金額を入力 (円)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('confirm-ok-btn')?.click(); }">
             </div>
-
+            <div class="confirm-dialog-actions">
+                <button type="button" id="confirm-cancel-btn" class="action-btn" style="border-color: var(--border-color); color: var(--text-main); background: transparent;">キャンセル</button>
+                <button type="button" id="confirm-ok-btn" class="action-btn danger-btn" style="padding: 8px 16px;">実行する</button>
+            </div>
         </div>
     </div>
 
     <script>
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbyZkHie9DWfQBbasNeBWYvojTpO_4SC4LAjSpOY58ETAXggt3-EpDP0XjQVKrIzC1PV/exec";
-        const SHEET_NAME_LIST = "サブクレカ明細"; 
-        const SHEET_NAME_SPLIT = "サブクレカ分割DB";  
-        
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxnBKI3WUF16iPQiYAdbqH4_qh-4bzCp1BWpBI-9lMGp63a4o6lRJ1Rwp4XM9FDsIAc/exec";
+        const SHEET_NAME_LIST = "サブクレカ明細";
+        const SHEET_NAME_SPLIT = "サブクレカ分割DB";
+        const SHEET_NAME_CONFIG = "サブクレカ設定DB";
+        const EXTRA_REPAY_SHEET_NAME = "サブクレカ臨時返済DB";
+
+        const STORAGE_KEY_REVO_CFG = "subCardRevoConfig_v2";
+        const STORAGE_KEY_EXTRA_REPAY = "subCardExtraRepayMap_v2";
+
         let dbStatements = [];
+        let revoConfig = {
+            baseBalance: 0,
+            fixedPrincipal: 15000,
+            apr: 19.8,
+            bonusJuly: 0,
+            bonusDec: 0,
+            updatedAt: ""
+        };
+        let extraRepaymentMap = {};
         let currentSortKey = null;
-        let currentSortOrder = 0; 
+        let currentSortOrder = 0;
         let dailyChartInstance = null;
         let revoChartInstance = null;
 
-        // ★ テーマ切り替えロジック ★
+        // トースト通知
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            el.className = `toast-msg ${type}`;
+            const icon = type === 'error' ? 'fa-circle-exclamation' : (type === 'success' ? 'fa-circle-check' : 'fa-circle-info');
+            el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        // カスタム確認モーダル（alert/confirm不使用）
+        function showConfirmDialog(text, options = {}) {
+            return new Promise((resolve) => {
+                const backdrop = document.getElementById('confirm-backdrop');
+                const textEl = document.getElementById('confirm-dialog-text');
+                const inputWrap = document.getElementById('confirm-dialog-input-wrap');
+                const inputEl = document.getElementById('confirm-dialog-input');
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+                textEl.innerText = text;
+                if (options.withInput) {
+                    inputWrap.style.display = 'block';
+                    inputEl.value = options.defaultValue || '';
+                } else {
+                    inputWrap.style.display = 'none';
+                    inputEl.value = '';
+                }
+                okBtn.innerText = options.okText || '実行する';
+                okBtn.className = `action-btn ${options.okClass || 'danger-btn'}`;
+
+                backdrop.classList.add('show');
+                if (options.withInput) setTimeout(() => inputEl.focus(), 50);
+
+                const cleanup = (result) => {
+                    backdrop.classList.remove('show');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(result);
+                };
+
+                okBtn.onclick = () => {
+                    if (options.withInput) {
+                        cleanup({ confirmed: true, value: Number(inputEl.value) || 0 });
+                    } else {
+                        cleanup(true);
+                    }
+                };
+                cancelBtn.onclick = () => cleanup(options.withInput ? { confirmed: false, value: 0 } : false);
+            });
+        }
+
+        // テーマ適用
         const applyTheme = (themeName) => {
             const themes = ['theme-light', 'theme-luxury', 'theme-glass', 'theme-neumorphism'];
             themes.forEach(t => document.body.classList.remove(t));
-            if (themeName !== 'default') {
+            if (themeName && themeName !== 'default') {
                 document.body.classList.add(themeName);
             }
-            localStorage.setItem('selectedTheme', themeName);
-            
+            localStorage.setItem('selectedTheme', themeName || 'default');
             const themeSelector = document.getElementById('theme-selector');
-            if(themeSelector) themeSelector.value = themeName;
-            
-            if (dailyChartInstance) renderDailyTab(); 
-            if (revoChartInstance) renderRevoTab();
+            if (themeSelector) themeSelector.value = themeName || 'default';
+            if (dailyChartInstance) renderDailyTab();
+            if (revoChartInstance) renderAllRevoAndSummary();
         };
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('selectedTheme');
             if (savedTheme) applyTheme(savedTheme);
-
             const themeSelector = document.getElementById('theme-selector');
-            if(themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
+            if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
 
+            loadCachedLocalState();
             initMonthFilter();
-            loadStatementsFromSheet();
+            loadAllSubcardData();
+
             const filterBtn = document.getElementById('filter-btn');
             if (filterBtn) filterBtn.addEventListener('click', applyFilter);
         });
@@ -493,58 +650,170 @@
 
         const menuBtn = document.getElementById('menu-btn'), sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
         if (window.innerWidth < 1024) document.body.classList.remove('sidebar-open');
-        else if(document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
+        else if (document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
         menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); document.body.classList.toggle('sidebar-open'); if (window.innerWidth < 1024) overlay.classList.toggle('show'); });
         overlay.addEventListener('click', () => { sidebar.classList.remove('open'); document.body.classList.remove('sidebar-open'); overlay.classList.remove('show'); });
 
+        function normalizeYearMonth(ym) {
+            if (!ym) return '';
+            const s = String(ym).replace(/^'+/, '').trim().replace(/\//g, '-');
+            const m = s.match(/^(\d{4})-(\d{1,2})/);
+            if (m) return `${m[1]}-${String(parseInt(m[2], 10)).padStart(2, '0')}`;
+            return s;
+        }
+
+        // 次回支払対象年月（毎月10日支払・10日までは当月分を表示）
+        function getNextBillingTarget() {
+            const now = new Date();
+            let y = now.getFullYear();
+            let m = now.getMonth() + 1;
+            if (now.getDate() > 10) {
+                m += 1;
+                if (m > 12) { m -= 12; y++; }
+            }
+            return {
+                year: y,
+                month: m,
+                ymKey: `${y}-${String(m).padStart(2, '0')}`
+            };
+        }
+
+        function loadCachedLocalState() {
+            try {
+                const rawCfg = localStorage.getItem(STORAGE_KEY_REVO_CFG);
+                if (rawCfg) {
+                    const parsed = JSON.parse(rawCfg);
+                    revoConfig = { ...revoConfig, ...parsed };
+                }
+                const rawRepay = localStorage.getItem(STORAGE_KEY_EXTRA_REPAY);
+                if (rawRepay) {
+                    const parsedMap = JSON.parse(rawRepay);
+                    const normalized = {};
+                    Object.keys(parsedMap).forEach(k => {
+                        normalized[normalizeYearMonth(k)] = Number(parsedMap[k]) || 0;
+                    });
+                    extraRepaymentMap = normalized;
+                }
+                syncInputsFromRevoConfig();
+            } catch (e) {}
+        }
+
+        function syncInputsFromRevoConfig() {
+            const baseEl = document.getElementById('revo-base-balance-input');
+            const prinEl = document.getElementById('revo-principal-input');
+            const julyEl = document.getElementById('revo-bonus-july');
+            const decEl = document.getElementById('revo-bonus-dec');
+            const aprEl = document.getElementById('revo-apr-input');
+            if (baseEl) baseEl.value = revoConfig.baseBalance;
+            if (prinEl) prinEl.value = revoConfig.fixedPrincipal;
+            if (julyEl) julyEl.value = revoConfig.bonusJuly;
+            if (decEl) decEl.value = revoConfig.bonusDec;
+            if (aprEl) aprEl.value = revoConfig.apr;
+        }
+
         function initMonthFilter() {
             const select = document.getElementById('filter-month');
+            if (!select) return;
             select.innerHTML = '<option value="">すべて</option>';
-            const now = new Date(), currentMonth = now.getMonth() + 1;
-            for (let i = -1; i <= 3; i++) {
-                let m = currentMonth + i, displayMonth = (((m + 1) % 12) + 12) % 12 || 12;
+            const target = getNextBillingTarget();
+            for (let i = -1; i <= 4; i++) {
+                let m = target.month + i;
+                let displayMonth = (((m - 1) % 12) + 12) % 12 + 1;
                 select.insertAdjacentHTML('beforeend', `<option value="${displayMonth}">${displayMonth}月 支払分</option>`);
             }
         }
 
-        function loadStatementsFromSheet() {
+        function loadAllSubcardData(force = false) {
             const tbody = document.getElementById('statement-tbody');
-            localStorage.removeItem('subCreditCardData');
+            if (tbody && dbStatements.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px;"><i class="fa-solid fa-spinner fa-spin"></i> データを読み込み中...</td></tr>`;
+            }
 
-            if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px;"><i class="fa-solid fa-spinner fa-spin"></i> データを読み込み中...</td></tr>`;
+            const bundleUrl = `${GAS_URL}?action=get_subcard_bundle&listSheet=${encodeURIComponent(SHEET_NAME_LIST)}&splitSheet=${encodeURIComponent(SHEET_NAME_SPLIT)}&configSheet=${encodeURIComponent(SHEET_NAME_CONFIG)}&repaySheet=${encodeURIComponent(EXTRA_REPAY_SHEET_NAME)}&_=${Date.now()}`;
 
-            if (!GAS_URL || GAS_URL.includes('XXXXX')) return;
-
-            const fetchUrl = `${GAS_URL}?listSheet=${encodeURIComponent(SHEET_NAME_LIST)}&splitSheet=${encodeURIComponent(SHEET_NAME_SPLIT)}&_=${new Date().getTime()}`;
-
-            fetch(fetchUrl)
-                .then(res => { 
-                    if(!res.ok) throw new Error(`HTTPエラー ${res.status}`); 
+            fetch(bundleUrl)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTPエラー ${res.status}`);
                     return res.text();
                 })
-                .then(textData => {
-                    let data;
-                    try {
-                        data = JSON.parse(textData);
-                    } catch (e) {
-                        throw new Error(`JSONパースエラー: ${e.message}`);
-                    }
+                .then(txt => {
+                    const data = JSON.parse(txt);
+                    if (data && data.status === 'error') throw new Error(data.message);
 
-                    if (data && data.status === 'error') {
-                        throw new Error(`GASエラー: ${data.message}`);
+                    if (data && data.status === 'success' && Array.isArray(data.statements)) {
+                        dbStatements = data.statements;
+                        if (data.revoConfig) {
+                            revoConfig = { ...revoConfig, ...data.revoConfig };
+                            localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+                            syncInputsFromRevoConfig();
+                        }
+                        if (data.extraRepayments) {
+                            const normalized = {};
+                            Object.keys(data.extraRepayments).forEach(k => {
+                                normalized[normalizeYearMonth(k)] = Number(data.extraRepayments[k]) || 0;
+                            });
+                            extraRepaymentMap = normalized;
+                            localStorage.setItem(STORAGE_KEY_EXTRA_REPAY, JSON.stringify(extraRepaymentMap));
+                        }
+                        refreshWholeUI();
+                        if (force) showToast('最新データを取得しました', 'success');
+                        return;
                     }
-
-                    dbStatements = Array.isArray(data) ? data : [];
-                    renderStatements();
-                    calculateTotals();
-                    applyFilter();
-                    renderDailyTab();
-                    renderRevoTab();
+                    throw new Error('bundle_fallback');
                 })
                 .catch(err => {
-                    console.error(err);
-                    if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color: var(--accent-loan); padding: 40px;"><i class="fa-solid fa-circle-exclamation"></i> 読み込み失敗: ${err.message}</td></tr>`;
+                    if (err.message === 'bundle_fallback') {
+                        loadSubcardDataFallback(force);
+                    } else {
+                        console.error(err);
+                        if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color: var(--accent-loan); padding: 40px;"><i class="fa-solid fa-circle-exclamation"></i> 読み込み失敗: ${err.message}</td></tr>`;
+                    }
                 });
+        }
+
+        function loadSubcardDataFallback(force = false) {
+            const pList = fetch(`${GAS_URL}?listSheet=${encodeURIComponent(SHEET_NAME_LIST)}&splitSheet=${encodeURIComponent(SHEET_NAME_SPLIT)}&_=${Date.now()}`).then(r => r.json());
+            const pCfg = fetch(`${GAS_URL}?action=get_revo_config&sheetName=${encodeURIComponent(SHEET_NAME_CONFIG)}&_=${Date.now()}`).then(r => r.json()).catch(() => null);
+            const pRepay = fetch(`${GAS_URL}?action=get_extra_repayments&sheetName=${encodeURIComponent(EXTRA_REPAY_SHEET_NAME)}&_=${Date.now()}`).then(r => r.json()).catch(() => null);
+
+            Promise.all([pList, pCfg, pRepay]).then(([listData, cfgData, repayData]) => {
+                dbStatements = Array.isArray(listData) ? listData : [];
+                if (cfgData && typeof cfgData === 'object' && !cfgData.status) {
+                    revoConfig = { ...revoConfig, ...cfgData };
+                    localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+                    syncInputsFromRevoConfig();
+                }
+                if (repayData && typeof repayData === 'object' && !repayData.status) {
+                    const normalized = {};
+                    Object.keys(repayData).forEach(k => {
+                        normalized[normalizeYearMonth(k)] = Number(repayData[k]) || 0;
+                    });
+                    extraRepaymentMap = normalized;
+                    localStorage.setItem(STORAGE_KEY_EXTRA_REPAY, JSON.stringify(extraRepaymentMap));
+                }
+                refreshWholeUI();
+                if (force) showToast('最新データを取得しました', 'success');
+            });
+        }
+
+        function forceRefreshData(btn) {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 取得中...`;
+            }
+            loadAllSubcardData(true);
+            setTimeout(() => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> 最新データを取得`;
+                }
+            }, 1000);
+        }
+
+        function refreshWholeUI() {
+            applyFilter();
+            renderAllRevoAndSummary();
+            renderDailyTab();
         }
 
         function parseJSTDateInfo(dateStr) {
@@ -552,116 +821,642 @@
             let d = new Date(dateStr);
             if (isNaN(d.getTime())) d = new Date(String(dateStr).split('T')[0].replace(/-/g, '/'));
             if (isNaN(d.getTime())) return null;
-            return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), formatted: `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}` };
+            return {
+                year: d.getFullYear(),
+                month: d.getMonth() + 1,
+                day: d.getDate(),
+                formatted: `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`
+            };
         }
 
+        // サブクレカは毎月15日締め・翌月10日払い
         function getBillingYearMonth(tx) {
             if (tx.simulationBillingMonth) {
-                const parts = tx.simulationBillingMonth.split('-');
+                const parts = normalizeYearMonth(tx.simulationBillingMonth).split('-');
                 return { year: parseInt(parts[0], 10), month: parseInt(parts[1], 10) };
             }
             if (tx.registered && (tx.billingMonth || tx.payMonth)) {
-                const bMonth = String(tx.billingMonth || tx.payMonth).replace(/\//g, '-');
-                if (bMonth.includes('-')) return { year: parseInt(bMonth.split('-')[0], 10), month: parseInt(bMonth.split('-')[1], 10) };
+                const bMonth = normalizeYearMonth(tx.billingMonth || tx.payMonth);
+                if (bMonth.includes('-')) {
+                    return { year: parseInt(bMonth.split('-')[0], 10), month: parseInt(bMonth.split('-')[1], 10) };
+                }
             }
             const dInfo = parseJSTDateInfo(tx.date || tx.useDate || '');
             if (dInfo) {
-                let y = dInfo.year, m = (dInfo.day <= 5) ? dInfo.month + 1 : dInfo.month + 2;
+                let y = dInfo.year;
+                let m = (dInfo.day <= 15) ? dInfo.month + 1 : dInfo.month + 2;
                 while (m > 12) { m -= 12; y++; }
                 return { year: y, month: m };
             }
             return null;
         }
 
-        function getInstallmentPeriodText(tx) {
-            const currentType = tx.currentType || '1回払い', isSplit = (currentType === '分割払い'), isRevo = (currentType === 'リボ払い'), months = parseInt(tx.months) || 3, ym = getBillingYearMonth(tx);
-            if (isRevo) return '<span style="color:var(--accent-revo); font-size:11px; font-weight:600;"><i class="fa-solid fa-sync"></i> リボ設定中</span><br><span style="font-size:10px; color:var(--text-sub);">詳細はリボ予定タブへ</span>';
-            if (!isSplit) {
-                if (currentType === 'ボーナス一括払い') return '<span style="color:var(--text-sub); font-size:11px;">ボーナス月請求</span>';
-                if (!ym) return '<span style="color:var(--text-sub); font-size:11px;">一括請求</span>';
-                return `<span style="font-size:12px; font-weight:600; color:var(--accent-credit);">${ym.month}月4日 <span style="font-size:10px; font-weight:normal;">(支払日)</span></span><br><span style="font-size:10px; color:var(--text-sub);">(${ym.year}/${String(ym.month).padStart(2, '0')}/04)</span>`;
+        // 明細がリボ残高合算対象か判定（未登録明細は原則リボ扱い）
+        function isStatementRevo(tx) {
+            if (!tx) return false;
+            if (!tx.registered) return true;
+            const t = String(tx.currentType || '');
+            return t.includes('リボ');
+        }
+
+        // 2段階日割り金利計算（前々月16日〜前月9日: 支払前残高 / 前月10日〜前月15日: 支払後残高）
+        function calcRevoPrincipalFixedStep(balance, fixedPrincipal, aprSetting, yearNum, monthNum, bonusJuly, bonusDec) {
+            const bonusExtra = (monthNum === 7 ? bonusJuly : 0) + (monthNum === 12 ? bonusDec : 0);
+            const targetPrincipal = fixedPrincipal + bonusExtra;
+            const principalPay = Math.min(balance, targetPrincipal);
+            const nextBalance = Math.max(0, balance - principalPay);
+
+            // 前々月16日 〜 前月9日
+            const p1Start = new Date(yearNum, monthNum - 3, 16);
+            const p1End = new Date(yearNum, monthNum - 2, 9);
+            const daysBefore = Math.max(0, Math.round((p1End - p1Start) / 86400000) + 1);
+
+            // 前月10日 〜 前月15日
+            const p2Start = new Date(yearNum, monthNum - 2, 10);
+            const p2End = new Date(yearNum, monthNum - 2, 15);
+            const daysAfter = Math.max(0, Math.round((p2End - p2Start) / 86400000) + 1);
+
+            const ratePerDay = (aprSetting / 100) / 365;
+            const interestBefore = balance * ratePerDay * daysBefore;
+            const interestAfter = nextBalance * ratePerDay * daysAfter;
+            const interest = Math.floor(interestBefore + interestAfter);
+            const totalPay = principalPay + interest;
+
+            const periodLabel = `${p1Start.getMonth() + 1}/${p1Start.getDate()}〜${p1End.getMonth() + 1}/${p1End.getDate()}(${daysBefore}日) + ${p2Start.getMonth() + 1}/${p2Start.getDate()}〜${p2End.getMonth() + 1}/${p2End.getDate()}(${daysAfter}日)`;
+
+            return {
+                interest,
+                principalPay,
+                totalPay,
+                nextBalance,
+                bonusExtra,
+                daysBefore,
+                daysAfter,
+                periodLabel
+            };
+        }
+
+        function onRevoSettingsChange() {
+            revoConfig.baseBalance = Math.max(0, Number(document.getElementById('revo-base-balance-input')?.value) || 0);
+            revoConfig.fixedPrincipal = Math.max(1000, Number(document.getElementById('revo-principal-input')?.value) || 15000);
+            revoConfig.bonusJuly = Math.max(0, Number(document.getElementById('revo-bonus-july')?.value) || 0);
+            revoConfig.bonusDec = Math.max(0, Number(document.getElementById('revo-bonus-dec')?.value) || 0);
+            revoConfig.apr = Math.max(0, Number(document.getElementById('revo-apr-input')?.value) || 0);
+            localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+            renderAllRevoAndSummary();
+        }
+
+        function saveRevoConfigToSheet(btn) {
+            onRevoSettingsChange();
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 保存中...`;
             }
-            if (!ym) return `<span style="font-size:11px;">全 ${months} 回</span>`;
-            let endDateObj = new Date(ym.year, (ym.month - 1) + (months - 1), 4);
-            return `<span style="font-size:12px; font-weight:600; color:var(--accent-credit);">${ym.month}月4日 <span style="font-size:10px; font-weight:normal;">(支払日)</span> 〜 ${endDateObj.getMonth() + 1}月4日</span><br><span style="font-size:10px; color:var(--text-sub);">(${ym.year}/${String(ym.month).padStart(2, '0')}/04 〜 ${endDateObj.getFullYear()}/${String(endDateObj.getMonth() + 1).padStart(2, '0')}/04)</span>`;
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: 'save_revo_config',
+                    sheetName: SHEET_NAME_CONFIG,
+                    baseBalance: revoConfig.baseBalance,
+                    fixedPrincipal: revoConfig.fixedPrincipal,
+                    apr: revoConfig.apr,
+                    bonusJuly: revoConfig.bonusJuly,
+                    bonusDec: revoConfig.bonusDec
+                })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    showToast('リボ残高・設定をスプレッドシートへ保存しました', 'success');
+                } else {
+                    throw new Error(res.message || '保存エラー');
+                }
+            })
+            .catch(err => {
+                showToast('保存失敗: ' + err.message, 'error');
+            })
+            .finally(() => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> 残高・設定をDB保存`;
+                }
+            });
         }
 
-        function updatePeriodPreview(id) {
-            const row = document.getElementById(`row-${id}`);
-            if (!row) return;
-            const typeSelect = row.querySelector('.type-select'), monthsSelect = document.getElementById(`months-${id}`), billingSelect = document.querySelector(`.billing-month-select[data-id="${id}"]`);
-            const tx = dbStatements.find(t => String(t.id) === String(id));
-            if (!tx) return;
-            let simulatedTx = { ...tx, currentType: typeSelect.value };
-            if (simulatedTx.currentType === '分割払い') simulatedTx.months = monthsSelect ? monthsSelect.value : 3;
-            if (billingSelect) simulatedTx.simulationBillingMonth = billingSelect.value;
-            row.cells[4].innerHTML = getInstallmentPeriodText(simulatedTx);
+        // 利用明細リボ分を確定ベース残高へ統合し、対象明細を削除
+        async function mergeStatementsIntoBaseBalance() {
+            const revoTxs = dbStatements.filter(tx => isStatementRevo(tx) && (Number(tx.amount) || 0) !== 0);
+            const txSum = revoTxs.reduce((acc, tx) => acc + (Number(tx.amount) || 0), 0);
+
+            if (revoTxs.length === 0) {
+                showToast('合算対象のリボ明細がありません', 'info');
+                return;
+            }
+
+            const ok = await showConfirmDialog(
+                `リボ合算対象の明細 ${revoTxs.length}件（合計 ¥${txSum.toLocaleString()}）を\n確定ベース残高（¥${revoConfig.baseBalance.toLocaleString()}）に統合して明細一覧から整理しますか？\n\n統合後のベース残高: ¥${(revoConfig.baseBalance + txSum).toLocaleString()}`,
+                { okText: '残高へ合算する', okClass: 'update-btn' }
+            );
+            if (!ok) return;
+
+            revoConfig.baseBalance = Math.max(0, revoConfig.baseBalance + txSum);
+            syncInputsFromRevoConfig();
+            localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+
+            const targetIds = revoTxs.map(t => String(t.id));
+            const targetItems = revoTxs.map(t => ({
+                id: String(t.id),
+                date: parseJSTDateInfo(t.date)?.formatted || String(t.date || ''),
+                content: String(t.content || '').trim(),
+                amount: Number(t.amount) || 0
+            }));
+
+            dbStatements = dbStatements.filter(t => !targetIds.includes(String(t.id)));
+            refreshWholeUI();
+
+            Promise.all([
+                fetch(GAS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({
+                        action: 'save_revo_config',
+                        sheetName: SHEET_NAME_CONFIG,
+                        baseBalance: revoConfig.baseBalance,
+                        fixedPrincipal: revoConfig.fixedPrincipal,
+                        apr: revoConfig.apr,
+                        bonusJuly: revoConfig.bonusJuly,
+                        bonusDec: revoConfig.bonusDec
+                    })
+                }).then(r => r.json()),
+                fetch(GAS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({
+                        action: 'delete_statements',
+                        sheetName: SHEET_NAME_LIST,
+                        splitSheetName: SHEET_NAME_SPLIT,
+                        transactionIds: targetIds,
+                        items: targetItems
+                    })
+                }).then(r => r.json())
+            ])
+            .then(() => {
+                showToast(`¥${txSum.toLocaleString()} をベース残高へ合算しました`, 'success');
+            })
+            .catch(err => {
+                showToast('一部同期エラー: ' + err.message, 'error');
+            });
         }
 
+        // ベース残高から臨時返済元金を直接減額
+        async function applyExtraPrincipalPayment() {
+            const txRevoSum = dbStatements.reduce((acc, tx) => isStatementRevo(tx) ? acc + (Number(tx.amount) || 0) : acc, 0);
+            const currentTotalAvailable = revoConfig.baseBalance + txRevoSum;
+
+            if (currentTotalAvailable <= 0) {
+                showToast('減額できるリボ残高がありません（現在 ¥0）', 'info');
+                return;
+            }
+
+            const res = await showConfirmDialog(
+                `臨時返済（増額払い）でリボ元金残高から直接差し引く金額を入力してください。\n（現在の合計リボ残高: ¥${currentTotalAvailable.toLocaleString()}）`,
+                { withInput: true, defaultValue: 10000, okText: '残高から減額', okClass: 'revo-btn' }
+            );
+            if (!res || !res.confirmed) return;
+
+            const reduceAmt = Math.max(0, Number(res.value) || 0);
+            if (reduceAmt <= 0) {
+                showToast('1円以上の金額を入力してください', 'error');
+                return;
+            }
+
+            // 確定ベース残高が足りない場合は明細側リボ分も含めてベースへ自動統合してから減額
+            if (revoConfig.baseBalance < reduceAmt && txRevoSum > 0) {
+                const revoTxs = dbStatements.filter(tx => isStatementRevo(tx) && (Number(tx.amount) || 0) !== 0);
+                const targetIds = revoTxs.map(t => String(t.id));
+                const targetItems = revoTxs.map(t => ({
+                    id: String(t.id),
+                    date: parseJSTDateInfo(t.date)?.formatted || String(t.date || ''),
+                    content: String(t.content || '').trim(),
+                    amount: Number(t.amount) || 0
+                }));
+
+                revoConfig.baseBalance = Math.max(0, (revoConfig.baseBalance + txRevoSum) - reduceAmt);
+                dbStatements = dbStatements.filter(t => !targetIds.includes(String(t.id)));
+                syncInputsFromRevoConfig();
+                localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+                refreshWholeUI();
+
+                Promise.all([
+                    fetch(GAS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain' },
+                        body: JSON.stringify({
+                            action: 'save_revo_config',
+                            sheetName: SHEET_NAME_CONFIG,
+                            baseBalance: revoConfig.baseBalance,
+                            fixedPrincipal: revoConfig.fixedPrincipal,
+                            apr: revoConfig.apr,
+                            bonusJuly: revoConfig.bonusJuly,
+                            bonusDec: revoConfig.bonusDec
+                        })
+                    }).then(r => r.json()),
+                    fetch(GAS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain' },
+                        body: JSON.stringify({
+                            action: 'delete_statements',
+                            sheetName: SHEET_NAME_LIST,
+                            splitSheetName: SHEET_NAME_SPLIT,
+                            transactionIds: targetIds,
+                            items: targetItems
+                        })
+                    }).then(r => r.json())
+                ]).then(() => {
+                    showToast(`明細分を統合し、¥${reduceAmt.toLocaleString()} を減額しました`, 'success');
+                }).catch(err => showToast('保存エラー: ' + err.message, 'error'));
+                return;
+            }
+
+            revoConfig.baseBalance = Math.max(0, revoConfig.baseBalance - reduceAmt);
+            syncInputsFromRevoConfig();
+            localStorage.setItem(STORAGE_KEY_REVO_CFG, JSON.stringify(revoConfig));
+            refreshWholeUI();
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: 'save_revo_config',
+                    sheetName: SHEET_NAME_CONFIG,
+                    baseBalance: revoConfig.baseBalance,
+                    fixedPrincipal: revoConfig.fixedPrincipal,
+                    apr: revoConfig.apr,
+                    bonusJuly: revoConfig.bonusJuly,
+                    bonusDec: revoConfig.bonusDec
+                })
+            })
+            .then(r => r.json())
+            .then(r => {
+                if (r.status === 'success') {
+                    showToast(`リボ元金残高から ¥${reduceAmt.toLocaleString()} を減額しました`, 'success');
+                } else {
+                    throw new Error(r.message);
+                }
+            })
+            .catch(err => showToast('保存エラー: ' + err.message, 'error'));
+        }
+
+        // 臨時返済パネル開閉
+        function toggleExtraRepayPanel() {
+            const panel = document.getElementById('extra-repay-panel');
+            if (!panel) return;
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                const target = getNextBillingTarget();
+                const currentAmt = Number(extraRepaymentMap[target.ymKey]) || 0;
+                const disp = document.getElementById('extra-repay-current-display');
+                if (disp) disp.innerText = `¥${currentAmt.toLocaleString()}`;
+                const inp = document.getElementById('extra-repay-input');
+                if (inp) inp.focus();
+            }
+        }
+
+        // 臨時返済の保存（加算 / 上書き / 0円リセット）
+        function submitExtraRepayment(mode, btn) {
+            const target = getNextBillingTarget();
+            const currentRegistered = Number(extraRepaymentMap[target.ymKey]) || 0;
+            const inputEl = document.getElementById('extra-repay-input');
+            const inputVal = Math.max(0, Number(inputEl?.value) || 0);
+
+            let newAmount = currentRegistered;
+            if (mode === 'add') {
+                if (inputVal <= 0) {
+                    showToast('加算する金額を入力してください', 'error');
+                    return;
+                }
+                newAmount = currentRegistered + inputVal;
+            } else if (mode === 'set') {
+                newAmount = inputVal;
+            } else if (mode === 'reset') {
+                newAmount = 0;
+            }
+
+            if (btn) btn.disabled = true;
+
+            extraRepaymentMap[target.ymKey] = newAmount;
+            localStorage.setItem(STORAGE_KEY_EXTRA_REPAY, JSON.stringify(extraRepaymentMap));
+            if (inputEl) inputEl.value = '';
+            const disp = document.getElementById('extra-repay-current-display');
+            if (disp) disp.innerText = `¥${newAmount.toLocaleString()}`;
+            renderAllRevoAndSummary();
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: 'save_extra_repayment',
+                    sheetName: EXTRA_REPAY_SHEET_NAME,
+                    billingMonth: target.ymKey,
+                    amount: newAmount
+                })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    if (res.allRepayments) {
+                        const normalized = {};
+                        Object.keys(res.allRepayments).forEach(k => {
+                            normalized[normalizeYearMonth(k)] = Number(res.allRepayments[k]) || 0;
+                        });
+                        extraRepaymentMap = normalized;
+                        localStorage.setItem(STORAGE_KEY_EXTRA_REPAY, JSON.stringify(extraRepaymentMap));
+                        renderAllRevoAndSummary();
+                    }
+                    showToast(`${target.month}月請求分の臨時返済額を ¥${newAmount.toLocaleString()} に更新しました`, 'success');
+                } else {
+                    throw new Error(res.message || '保存エラー');
+                }
+            })
+            .catch(err => {
+                showToast('臨時返済の保存失敗: ' + err.message, 'error');
+            })
+            .finally(() => {
+                if (btn) btn.disabled = false;
+            });
+        }
+
+        // リボ残高・サマリー・次回請求予定額・返済予定表・グラフの一括計算と描画
+        function renderAllRevoAndSummary() {
+            const target = getNextBillingTarget();
+            const nextExtraRepay = Number(extraRepaymentMap[target.ymKey]) || 0;
+
+            let txRevoSum = 0;
+            let nextOtherBilling = 0;
+            let totalUnconfirmedOther = 0;
+
+            dbStatements.forEach(tx => {
+                const amt = Number(tx.amount) || 0;
+                if (amt <= 0) return;
+                const type = String(tx.currentType || '1回払い');
+
+                if (isStatementRevo(tx)) {
+                    txRevoSum += amt;
+                } else if (type.includes('分割')) {
+                    const totalMonths = Math.max(1, parseInt(tx.months, 10) || 1);
+                    const monthly = Math.floor(amt / totalMonths);
+                    const ym = getBillingYearMonth(tx);
+                    if (ym) {
+                        const diff = (target.year - ym.year) * 12 + (target.month - ym.month);
+                        if (diff >= 0 && diff < totalMonths) {
+                            nextOtherBilling += monthly;
+                        }
+                        const remainingMonths = Math.max(0, totalMonths - Math.max(0, diff));
+                        totalUnconfirmedOther += monthly * remainingMonths;
+                    } else {
+                        totalUnconfirmedOther += amt;
+                    }
+                } else {
+                    const ym = getBillingYearMonth(tx);
+                    if (ym && ym.year === target.year && ym.month === target.month) {
+                        nextOtherBilling += amt;
+                    }
+                    totalUnconfirmedOther += amt;
+                }
+            });
+
+            const totalRevoBalance = Math.max(0, revoConfig.baseBalance + txRevoSum - nextExtraRepay);
+
+            // 内訳表示更新
+            const bBase = document.getElementById('breakdown-base-bal');
+            const bTx = document.getElementById('breakdown-tx-bal');
+            const bExtra = document.getElementById('breakdown-extra-repay');
+            const totalBalEl = document.getElementById('revo-total-balance');
+            if (bBase) bBase.innerText = `¥${revoConfig.baseBalance.toLocaleString()}`;
+            if (bTx) bTx.innerText = `¥${txRevoSum.toLocaleString()}`;
+            if (bExtra) bExtra.innerText = `¥${nextExtraRepay.toLocaleString()}`;
+            if (totalBalEl) totalBalEl.innerText = `¥${totalRevoBalance.toLocaleString()}`;
+
+            // 上部サマリーカード
+            const topBal = document.getElementById('top-revo-balance');
+            const topPrin = document.getElementById('top-revo-fixed-principal');
+            if (topBal) topBal.innerText = `¥${totalRevoBalance.toLocaleString()}`;
+            if (topPrin) topPrin.innerText = `¥${revoConfig.fixedPrincipal.toLocaleString()}`;
+
+            // 利用枠ゲージ（上限 ¥1,000,000）
+            const totalUsedCredit = totalRevoBalance + totalUnconfirmedOther;
+            const creditLimit = 1000000;
+            const availableLimit = Math.max(0, creditLimit - totalUsedCredit);
+            const usagePct = Math.min(100, (totalUsedCredit / creditLimit) * 100);
+            const unconfEl = document.getElementById('unconfirmed-total');
+            const rateEl = document.getElementById('usage-rate-txt');
+            const meterEl = document.getElementById('meter-bar-total');
+            if (unconfEl) unconfEl.innerText = `¥${availableLimit.toLocaleString()}`;
+            if (rateEl) rateEl.innerText = `ご利用可能額（枠使用率: ${usagePct.toFixed(1)}%）`;
+            if (meterEl) meterEl.style.width = `${usagePct}%`;
+
+            // 返済シミュレーション実行
+            const tbody = document.getElementById('revo-tbody');
+            const warningBox = document.getElementById('revo-warning-box');
+            if (warningBox) { warningBox.style.display = 'none'; warningBox.innerText = ''; }
+
+            let nextRevoPrincipal = 0;
+            let nextRevoInterest = 0;
+            let totalInterest = 0;
+            let payoffLabel = '完済済み';
+            let labels = [], principalData = [], interestData = [];
+
+            if (totalRevoBalance > 0) {
+                let tempBal = totalRevoBalance;
+                let curY = target.year;
+                let curM = target.month;
+                if (tbody) tbody.innerHTML = '';
+
+                while (tempBal > 0 && labels.length < 120) {
+                    const step = calcRevoPrincipalFixedStep(
+                        tempBal,
+                        revoConfig.fixedPrincipal,
+                        revoConfig.apr,
+                        curY,
+                        curM,
+                        revoConfig.bonusJuly,
+                        revoConfig.bonusDec
+                    );
+
+                    if (labels.length === 0) {
+                        nextRevoPrincipal = step.principalPay;
+                        nextRevoInterest = step.interest;
+                    }
+
+                    tempBal = step.nextBalance;
+                    totalInterest += step.interest;
+
+                    const isBonus = step.bonusExtra > 0;
+                    labels.push(`${curY}年${curM}月${isBonus ? '★' : ''}`);
+                    principalData.push(step.principalPay);
+                    interestData.push(step.interest);
+
+                    if (tbody) {
+                        const bonusBadge = isBonus ? `<span class="badge-bonus"><i class="fa-solid fa-gift"></i> +¥${step.bonusExtra.toLocaleString()}</span>` : '';
+                        tbody.insertAdjacentHTML('beforeend', `
+                            <tr${isBonus ? ' class="bonus-row"' : ''}>
+                                <td><strong>${curY}/${String(curM).padStart(2, '0')}/10</strong>${bonusBadge}</td>
+                                <td style="text-align: right; color: var(--accent-credit); font-weight: 600;">¥${step.principalPay.toLocaleString()}</td>
+                                <td style="text-align: right; color: var(--text-sub);">
+                                    ¥${step.interest.toLocaleString()}
+                                    <div style="font-size: 10px; opacity: 0.75;">${step.periodLabel}</div>
+                                </td>
+                                <td style="text-align: right; font-weight: 700; color: var(--accent-revo);">¥${step.totalPay.toLocaleString()}</td>
+                                <td style="text-align: right;">¥${tempBal.toLocaleString()}</td>
+                            </tr>
+                        `);
+                    }
+
+                    payoffLabel = `${curY}年${curM}月`;
+                    curM++;
+                    if (curM > 12) { curM -= 12; curY++; }
+                }
+
+                if (labels.length >= 120 && tempBal > 0) {
+                    payoffLabel = '10年以上';
+                    if (warningBox) {
+                        warningBox.style.display = 'block';
+                        warningBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 120ヶ月（10年）を超える返済計画です。毎月固定元金やボーナス加算元金を引き上げてください。`;
+                    }
+                }
+            } else {
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">現在、リボ元金残高はありません（¥0）。</div></td></tr>`;
+                }
+            }
+
+            // 次回ご請求予定額カード更新
+            const nextMonthTxt = document.getElementById('next-billing-month-txt');
+            const targetLabel = document.getElementById('extra-repay-target-label');
+            const currentDisp = document.getElementById('extra-repay-current-display');
+            if (nextMonthTxt) nextMonthTxt.innerText = `${target.month}月10日`;
+            if (targetLabel) targetLabel.innerText = `${target.year}年${target.month}月請求分`;
+            if (currentDisp) currentDisp.innerText = `¥${nextExtraRepay.toLocaleString()}`;
+
+            const nextRevoCombined = nextRevoPrincipal + nextRevoInterest;
+            const nextGrandTotal = Math.max(0, nextRevoCombined + nextOtherBilling);
+
+            const elTotal = document.getElementById('next-billing-total');
+            const elPrin = document.getElementById('next-billing-revo-principal');
+            const elFee = document.getElementById('next-billing-revo-fee');
+            const elOther = document.getElementById('next-billing-other');
+            const elExtra = document.getElementById('next-billing-extra-repay');
+
+            if (elTotal) elTotal.innerText = `¥${nextGrandTotal.toLocaleString()}`;
+            if (elPrin) elPrin.innerText = `¥${nextRevoPrincipal.toLocaleString()}`;
+            if (elFee) elFee.innerText = `¥${nextRevoInterest.toLocaleString()}`;
+            if (elOther) elOther.innerText = `¥${nextOtherBilling.toLocaleString()}`;
+            if (elExtra) elExtra.innerText = `¥${nextExtraRepay.toLocaleString()}`;
+
+            // 統計カード更新
+            const revoNextPayEl = document.getElementById('revo-next-total-pay');
+            const revoTotIntEl = document.getElementById('revo-total-interest');
+            const revoPayoffEl = document.getElementById('revo-payoff-date');
+            const topPayoffEl = document.getElementById('top-revo-payoff');
+            const topTotIntEl = document.getElementById('top-revo-total-interest');
+
+            if (revoNextPayEl) revoNextPayEl.innerText = `¥${nextRevoCombined.toLocaleString()}`;
+            if (revoTotIntEl) revoTotIntEl.innerText = `¥${totalInterest.toLocaleString()}`;
+            if (revoPayoffEl) revoPayoffEl.innerText = payoffLabel;
+            if (topPayoffEl) topPayoffEl.innerText = payoffLabel;
+            if (topTotIntEl) topTotIntEl.innerText = `¥${totalInterest.toLocaleString()}`;
+
+            // チャート更新
+            const canvas = document.getElementById('revoChart');
+            if (!canvas) return;
+            if (revoChartInstance) revoChartInstance.destroy();
+            if (labels.length === 0) return;
+
+            const isLightMode = document.body.classList.contains('theme-light') || document.body.classList.contains('theme-neumorphism');
+            const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
+            const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
+
+            revoChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: '元金返済分 (固定)', data: principalData, backgroundColor: '#38bdf8', borderRadius: 4 },
+                        { label: '手数料(利息)', data: interestData, backgroundColor: '#f43f5e', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: chartTextColor } },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: { label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toLocaleString()}` }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, ticks: { color: chartTextColor }, grid: { color: chartGridColor } },
+                        y: { stacked: true, ticks: { color: chartTextColor, callback: v => '¥' + v.toLocaleString() }, grid: { color: chartGridColor } }
+                    }
+                }
+            });
+        }
+
+        // 利用明細一覧描画
         function renderStatements(targetData = dbStatements) {
             const tbody = document.getElementById('statement-tbody');
+            if (!tbody) return;
             tbody.innerHTML = '';
-            if (targetData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px;">データなし</td></tr>`; return;
+            const checkAll = document.getElementById('check-all');
+            if (checkAll) checkAll.checked = false;
+
+            if (!targetData || targetData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px; color: var(--text-sub);">利用明細データはありません</td></tr>`;
+                return;
             }
 
             targetData.forEach(tx => {
-                const txId = tx.id || 'unknown', currentType = tx.currentType || '1回払い', isRegistered = !!tx.registered, months = parseInt(tx.months) || 3, isSplit = (currentType === '分割払い'), isRevo = (currentType === 'リボ払い');
+                const txId = String(tx.id || 'unknown');
+                const isRegistered = !!tx.registered;
+                const currentType = isRegistered ? (tx.currentType || 'リボ払い') : 'リボ払い';
+                const months = parseInt(tx.months, 10) || 3;
+                const isSplit = currentType === '分割払い';
+                const isRevo = currentType === 'リボ払い';
                 const txAmount = Number(tx.amount) || 0;
-                let displayAmount = isSplit ? Math.floor(txAmount / months) : txAmount;
-                if(isRevo) displayAmount = txAmount; 
 
-                let subText = isSplit ? `<br><span style="font-size:10px; color:var(--text-sub);">(総額: ¥${txAmount.toLocaleString()} ÷ ${months}回)</span>` : '';
-                let badgeClass = isRegistered ? 'changed' : '';
-                if(isRevo) badgeClass = 'revo';
-                let badgeText = isSplit ? `分割 ${months}ヶ月` : currentType;
+                const dInfo = parseJSTDateInfo(tx.date || '');
+                const txDateStr = dInfo ? dInfo.formatted : (tx.date || '----/--/--');
+                const ym = getBillingYearMonth(tx);
+                const billingLabel = ym ? `${ym.year}/${String(ym.month).padStart(2, '0')}/10 支払` : '対象月未定';
 
-                let txDateStr = tx.date || '----/--/--', baseYear = 2026, baseMonth = 1, defaultBy = 2026, defaultBm = 1;
-                const dInfo = parseJSTDateInfo(txDateStr);
-                if (dInfo) {
-                    txDateStr = dInfo.formatted; baseYear = dInfo.year; baseMonth = dInfo.month;
-                    defaultBm = (dInfo.day <= 5) ? dInfo.month + 1 : dInfo.month + 2; defaultBy = dInfo.year;
-                    while(defaultBm > 12) { defaultBm -= 12; defaultBy++; }
-                }
+                let badgeClass = isRevo ? (isRegistered ? 'revo' : 'revo-auto') : 'changed';
+                let badgeText = isRevo
+                    ? (isRegistered ? 'リボ確定済み' : 'リボ自動合算')
+                    : (isSplit ? `分割 ${months}回` : currentType);
 
-                let currentBillingMonthStr = '';
-                if (isRegistered && (tx.billingMonth || tx.payMonth)) {
-                    let bStr = String(tx.billingMonth || tx.payMonth).replace(/\//g, '-');
-                    currentBillingMonthStr = bStr.split('-').length >= 2 ? `${bStr.split('-')[0]}-${String(bStr.split('-')[1]).padStart(2, '0')}` : bStr;
-                } else {
-                    currentBillingMonthStr = `${defaultBy}-${String(defaultBm).padStart(2, '0')}`;
-                }
-
-                let billingOptionsHtml = '';
-                let optionValues = [];
-                for(let i=0; i<=8; i++) {
-                    let optM = baseMonth + i, optY = baseYear;
-                    while(optM > 12) { optM -= 12; optY++; }
-                    optionValues.push(`${optY}-${String(optM).padStart(2, '0')}`);
-                }
-                if (!optionValues.includes(currentBillingMonthStr)) optionValues.push(currentBillingMonthStr);
-                optionValues.sort().forEach(val => {
-                    let optM = parseInt(val.split('-')[1], 10);
-                    if(isNaN(optM)) return;
-                    billingOptionsHtml += `<option value="${val}" ${val === currentBillingMonthStr ? 'selected' : ''}>${optM}月支払</option>`;
-                });
-
-                const btnHtml = isRegistered 
-                ? `<button class="action-btn update-btn" id="btn-${txId}" onclick="submitPaymentChange('${txId}', '${txDateStr}', '${tx.content || ''}', ${txAmount})"><i class="fa-solid fa-arrows-rotate"></i> 更新</button>` 
-                : `<button class="action-btn" id="btn-${txId}" onclick="submitPaymentChange('${txId}', '${txDateStr}', '${tx.content || ''}', ${txAmount})">DBへ登録</button>`;
+                const btnHtml = isRegistered
+                    ? `<button type="button" class="action-btn update-btn" id="btn-${txId}" onclick="submitPaymentChange('${txId}', '${txDateStr}', '${String(tx.content || '').replace(/'/g, "\\'")}', ${txAmount})"><i class="fa-solid fa-arrows-rotate"></i> 更新</button>`
+                    : `<button type="button" class="action-btn" id="btn-${txId}" onclick="submitPaymentChange('${txId}', '${txDateStr}', '${String(tx.content || '').replace(/'/g, "\\'")}', ${txAmount})">区分保存</button>`;
 
                 tbody.insertAdjacentHTML('beforeend', `
-                    <tr id="row-${txId}">
-                        <td><div style="font-weight: 500;">${txDateStr}</div><select class="select-custom billing-month-select" data-id="${txId}">${billingOptionsHtml}</select></td>
-                        <td><strong style="white-space: normal; display: block; max-width: 250px;">${tx.content || '名称不明'}</strong></td>
-                        <td class="amount-col"><strong>¥${displayAmount.toLocaleString()}</strong>${subText}</td>
+                    <tr id="row-${txId}" data-id="${txId}" data-date="${txDateStr}" data-content="${String(tx.content || '').replace(/"/g, '&quot;')}" data-amount="${txAmount}">
+                        <td style="text-align: center;"><input type="checkbox" class="row-check" value="${txId}" style="cursor: pointer;"></td>
+                        <td>
+                            <div style="font-weight: 500;">${txDateStr}</div>
+                            <div style="font-size: 11px; color: var(--text-sub); margin-top: 2px;">${billingLabel}</div>
+                        </td>
+                        <td><strong style="white-space: normal; display: block; max-width: 260px;">${tx.content || '名称不明'}</strong></td>
+                        <td class="amount-col"><strong>¥${txAmount.toLocaleString()}</strong></td>
                         <td><span class="badge-payment ${badgeClass}">${badgeText}</span></td>
-                        <td>${getInstallmentPeriodText({ ...tx, simulationBillingMonth: currentBillingMonthStr })}</td>
                         <td>
                             <select class="select-custom type-select" data-id="${txId}">
-                                <option value="1回払い" ${!isSplit && !isRevo && currentType !== 'ボーナス一括払い' ? 'selected' : ''}>1回払い</option>
+                                <option value="リボ払い" ${isRevo ? 'selected' : ''}>リボ払い (残高合算)</option>
+                                <option value="1回払い" ${currentType === '1回払い' ? 'selected' : ''}>1回払い (リボ除外)</option>
                                 <option value="分割払い" ${isSplit ? 'selected' : ''}>分割払い</option>
-                                <option value="リボ払い" ${isRevo ? 'selected' : ''}>リボ払い</option>
                                 <option value="ボーナス一括払い" ${currentType === 'ボーナス一括払い' ? 'selected' : ''}>ボーナス一括</option>
                             </select>
                             <div class="div-months-wrap" id="months-container-${txId}" style="display: ${isSplit ? 'inline-flex' : 'none'};">
@@ -675,308 +1470,256 @@
                 `);
             });
 
-            document.querySelectorAll('.type-select').forEach(select => {
-                select.addEventListener('change', (e) => {
-                    document.getElementById(`months-container-${e.target.dataset.id}`).style.display = (e.target.value === '分割払い') ? 'inline-flex' : 'none';
-                    updatePeriodPreview(e.target.dataset.id); 
+            document.querySelectorAll('.type-select').forEach(sel => {
+                sel.addEventListener('change', (e) => {
+                    const wrap = document.getElementById(`months-container-${e.target.dataset.id}`);
+                    if (wrap) wrap.style.display = (e.target.value === '分割払い') ? 'inline-flex' : 'none';
                 });
             });
-            document.querySelectorAll('.months-select, .billing-month-select').forEach(select => select.addEventListener('change', (e) => updatePeriodPreview(e.target.dataset.id)));
         }
 
         function submitPaymentChange(id, date, content, amount) {
-            const selectedType = document.querySelector(`.type-select[data-id="${id}"]`)?.value || "1回払い", btn = document.getElementById(`btn-${id}`);
-            let targetMonths = "1";
-            if (selectedType === '分割払い') targetMonths = document.getElementById(`months-${id}`)?.value || "3";
-            else if (selectedType === 'ボーナス一括払い') targetMonths = "ボーナス一括";
-            else if (selectedType === 'リボ払い') targetMonths = "リボ";
+            const selectedType = document.querySelector(`.type-select[data-id="${id}"]`)?.value || 'リボ払い';
+            const btn = document.getElementById(`btn-${id}`);
+            let targetMonths = '1';
+            if (selectedType === '分割払い') targetMonths = document.getElementById(`months-${id}`)?.value || '3';
+            else if (selectedType === 'ボーナス一括払い') targetMonths = 'ボーナス一括';
+            else if (selectedType === 'リボ払い') targetMonths = 'リボ';
 
-            const selectedBillingMonth = document.querySelector(`.billing-month-select[data-id="${id}"]`)?.value || "", isUpdate = btn?.classList.contains('update-btn');
+            const tx = dbStatements.find(t => String(t.id) === String(id));
+            const ym = tx ? getBillingYearMonth(tx) : getNextBillingTarget();
+            const billingMonthStr = ym ? `${ym.year}-${String(ym.month).padStart(2, '0')}` : '';
+            const isUpdate = btn?.classList.contains('update-btn');
 
-            if (btn) { btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 送信中...`; }
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 送信中...`;
+            }
 
-            fetch(GAS_URL, { 
-                method: 'POST', headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify({ action: "register_credit_installment", sheetName: SHEET_NAME_SPLIT, overwrite: true, isUpdate: isUpdate, transactionId: String(id), date: date, content: content, totalAmount: amount, paymentType: selectedType, months: targetMonths, billingMonth: selectedBillingMonth }) 
+            fetch(GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: 'register_credit_installment',
+                    sheetName: SHEET_NAME_SPLIT,
+                    overwrite: true,
+                    isUpdate: isUpdate,
+                    transactionId: String(id),
+                    date: date,
+                    content: content,
+                    totalAmount: amount,
+                    paymentType: selectedType,
+                    months: targetMonths,
+                    billingMonth: billingMonthStr
+                })
             })
-            .then(res => res.json())
-            .then(result => {
-                if (result.status === 'success') {
-                    if (btn) { 
-                        btn.innerHTML = `<i class="fa-solid fa-check"></i> 完了`; btn.classList.add('update-btn');
-                        setTimeout(() => { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i> 更新`; }, 1500);
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    if (tx) {
+                        tx.registered = true;
+                        tx.currentType = selectedType;
+                        tx.months = String(targetMonths);
+                        tx.billingMonth = billingMonthStr;
                     }
-                    const badge = document.getElementById(`row-${id}`)?.querySelector('.badge-payment');
-                    if (badge) { 
-                        badge.innerText = selectedType === '分割払い' ? `分割 ${targetMonths}ヶ月` : selectedType; 
-                        badge.className = `badge-payment ${selectedType === 'リボ払い' ? 'revo' : 'changed'}`; 
-                    }
-                    const tx = dbStatements.find(t => String(t.id) === String(id));
-                    if (tx) { tx.registered = true; tx.currentType = selectedType; tx.months = String(targetMonths); tx.billingMonth = selectedBillingMonth; }
-                    localStorage.setItem('subCreditCardData', JSON.stringify(dbStatements));
-                    calculateTotals(); renderDailyTab(); renderRevoTab();
-                } else throw new Error(result.message);
+                    refreshWholeUI();
+                    showToast(`支払い区分を「${selectedType}」に保存しました`, 'success');
+                } else {
+                    throw new Error(res.message || '登録エラー');
+                }
             })
             .catch(err => {
-                alert('エラー: ' + err.message);
-                if (btn) { btn.disabled = false; btn.innerHTML = isUpdate ? `<i class="fa-solid fa-arrows-rotate"></i> 更新` : `DBへ登録`; }
+                showToast('エラー: ' + err.message, 'error');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = isUpdate ? `<i class="fa-solid fa-arrows-rotate"></i> 更新` : `区分保存`;
+                }
             });
         }
 
-        function getBonusBillingMonth(dateStr) {
-            const dInfo = parseJSTDateInfo(dateStr);
-            if (!dInfo) return 0;
-            return ((dInfo.month === 6 && dInfo.day >= 6) || (dInfo.month > 6 && dInfo.month < 12) || (dInfo.month === 12 && dInfo.day <= 5)) ? 1 : 8; 
+        // チェックボックス全選択
+        function toggleAllChecks(masterCheckbox) {
+            const checked = !!masterCheckbox.checked;
+            document.querySelectorAll('.row-check').forEach(cb => { cb.checked = checked; });
+        }
+
+        // 選択した明細を削除
+        async function deleteSelectedStatements(btn) {
+            const checkedBoxes = Array.from(document.querySelectorAll('.row-check:checked'));
+            if (checkedBoxes.length === 0) {
+                showToast('削除する明細にチェックを入れてください', 'error');
+                return;
+            }
+
+            const ok = await showConfirmDialog(
+                `選択した ${checkedBoxes.length} 件の明細を削除しますか？\n（スプレッドシートの「${SHEET_NAME_LIST}」および「${SHEET_NAME_SPLIT}」からも削除されます）`,
+                { okText: '削除する', okClass: 'danger-btn' }
+            );
+            if (!ok) return;
+
+            const targetIds = [];
+            const targetItems = [];
+            checkedBoxes.forEach(cb => {
+                const tr = cb.closest('tr');
+                const id = String(cb.value || tr?.dataset.id || '').trim();
+                targetIds.push(id);
+                targetItems.push({
+                    id: id,
+                    date: tr?.dataset.date || '',
+                    content: tr?.dataset.content || '',
+                    amount: Number(tr?.dataset.amount) || 0
+                });
+            });
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 削除中...`;
+            }
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify({
+                    action: 'delete_statements',
+                    sheetName: SHEET_NAME_LIST,
+                    splitSheetName: SHEET_NAME_SPLIT,
+                    transactionIds: targetIds,
+                    items: targetItems
+                })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    dbStatements = dbStatements.filter(tx => !targetIds.includes(String(tx.id)));
+                    refreshWholeUI();
+                    showToast(`${res.deletedCount ?? targetIds.length}件の明細を削除しました`, 'success');
+                } else {
+                    throw new Error(res.message || '削除エラー');
+                }
+            })
+            .catch(err => {
+                showToast('削除失敗: ' + err.message, 'error');
+            })
+            .finally(() => {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-trash-can"></i> 選択した明細を削除`;
+                }
+            });
         }
 
         function getFilteredDataArray() {
             const targetMonth = parseInt(document.getElementById('filter-month')?.value, 10);
-            const targetType = document.getElementById('filter-type')?.value;
-            let dataArray = Array.isArray(dbStatements) ? [...dbStatements] : Object.values(dbStatements);
+            const targetType = document.getElementById('filter-type')?.value || '';
+            let arr = Array.isArray(dbStatements) ? [...dbStatements] : [];
 
             if (targetType) {
-                dataArray = dataArray.filter(tx => {
-                    const type = tx.currentType || tx.type || tx.payType || '1回払い';
-                    const isInstallment = (tx.registered||false) && ((parseInt(tx.months)||1) > 1 || type.includes('分割') || type.includes('リボ'));
-                    const isBonus = type.includes('ボーナス');
-                    
-                    if (targetType === 'single') {
-                        return !isInstallment && !isBonus; 
-                    } else if (targetType === 'installment') {
-                        return isInstallment || isBonus; 
-                    }
+                arr = arr.filter(tx => {
+                    const revo = isStatementRevo(tx);
+                    const t = String(tx.currentType || '');
+                    if (targetType === 'revo') return revo;
+                    if (targetType === 'single') return !revo && t === '1回払い';
+                    if (targetType === 'installment') return !revo && (t.includes('分割') || t.includes('ボーナス'));
                     return true;
                 });
             }
 
-            if (!targetMonth) return dataArray;
-
-            return dataArray.filter(tx => {
-                const isInstallment = !!tx.registered && (parseInt(tx.months) > 1 || (tx.currentType||'').includes('分割') || (tx.currentType||'').includes('リボ'));
-                if (isInstallment) {
+            if (targetMonth) {
+                arr = arr.filter(tx => {
                     const ym = getBillingYearMonth(tx);
-                    if (ym) {
-                        if ((tx.currentType||'').includes('リボ')) return ym.month === targetMonth;
-                        for (let i = 0; i < (parseInt(tx.months) || 1); i++) {
-                            if (new Date(ym.year, (ym.month - 1) + i, 1).getMonth() + 1 === targetMonth) return true;
-                        }
-                    }
-                    return false;
-                }
-                return ((tx.currentType||'').includes('ボーナス') ? getBonusBillingMonth(tx.date) : (getBillingYearMonth(tx)?.month || 0)) === targetMonth;
-            });
+                    return ym && ym.month === targetMonth;
+                });
+            }
+            return arr;
         }
 
         function renderSortedAndFiltered(data = getFilteredDataArray()) {
+            const list = [...data];
             if (currentSortKey) {
-                data.sort((a, b) => {
-                    let valA = currentSortKey === 'date' ? new Date(a.date||'').getTime()||0 : Number(a.amount)||0;
-                    let valB = currentSortKey === 'date' ? new Date(b.date||'').getTime()||0 : Number(b.amount)||0;
+                list.sort((a, b) => {
+                    const valA = currentSortKey === 'date' ? (new Date(a.date || '').getTime() || 0) : (Number(a.amount) || 0);
+                    const valB = currentSortKey === 'date' ? (new Date(b.date || '').getTime() || 0) : (Number(b.amount) || 0);
                     return currentSortOrder === 1 ? valA - valB : valB - valA;
                 });
             }
-            renderStatements(data);
+            renderStatements(list);
         }
 
         function toggleSort(key) {
             currentSortOrder = currentSortKey === key ? (currentSortOrder === 1 ? -1 : (currentSortOrder === -1 ? 0 : 1)) : 1;
             currentSortKey = currentSortOrder === 0 ? null : key;
-            ['date','amount'].forEach(k => {
+            ['date', 'amount'].forEach(k => {
                 const el = document.getElementById(`sort-icon-${k}`);
-                if(el) el.className = `fa-solid fa-sort${currentSortKey === k ? (currentSortOrder === 1 ? " fa-sort-up" : " fa-sort-down") : ""}`;
+                if (el) el.className = `fa-solid fa-sort${currentSortKey === k ? (currentSortOrder === 1 ? ' fa-sort-up' : ' fa-sort-down') : ''}`;
+            });
+            renderSortedAndFiltered();
+        }
+
+        function resetSort() {
+            currentSortKey = null;
+            currentSortOrder = 0;
+            ['date', 'amount'].forEach(k => {
+                const el = document.getElementById(`sort-icon-${k}`);
+                if (el) el.className = 'fa-solid fa-sort';
             });
             renderSortedAndFiltered();
         }
 
         function applyFilter() {
-            const targetMonth = parseInt(document.getElementById('filter-month')?.value, 10);
-            calculateTotals(dbStatements); 
-            let dataToRender = getFilteredDataArray();
-            
-            let totalAmount = 0;
-            const now = new Date();
-            const currentBaseDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-
-            dataToRender.forEach(tx => {
-                const amt = Number(tx.amount) || Number(tx.price) || 0;
-                const currentType = tx.currentType || tx.type || tx.payType || '1回払い';
-                const isSplit = currentType.includes('分割');
-                const isRevo = currentType.includes('リボ');
-                const monthsCount = parseInt(tx.months) || 1;
-                
-                let displayAmount = amt;
-                if (isSplit && monthsCount > 0) {
-                    displayAmount = Math.floor(amt / monthsCount);
-                }
-
-                if (targetMonth) {
-                    totalAmount += displayAmount;
-                } else {
-                    if (amt <= 0) {
-                        totalAmount += amt;
-                    } else if (isSplit) {
-                        const ym = getBillingYearMonth(tx);
-                        if (ym) {
-                            const diff = (currentBaseDate.getFullYear() - ym.year) * 12 + (currentBaseDate.getMonth() + 1 - ym.month);
-                            const paidCount = Math.max(0, diff); 
-                            const remainingCount = Math.max(0, monthsCount - paidCount);
-                            totalAmount += (displayAmount * remainingCount);
-                        } else {
-                            totalAmount += amt;
-                        }
-                    } else if (isRevo) {
-                        totalAmount += amt;
-                    } else {
-                        totalAmount += amt;
-                    }
-                }
-            });
-
-            const titleEl = document.getElementById('filtered-month-title');
+            const filtered = getFilteredDataArray();
+            const sum = filtered.reduce((acc, tx) => acc + (Number(tx.amount) || 0), 0);
             const totalEl = document.getElementById('filtered-month-total');
-            if(titleEl) titleEl.innerText = targetMonth ? `${targetMonth}月支払分 合計` : "表示中の総残高(全月)";
-            if(totalEl) totalEl.innerText = `¥${totalAmount.toLocaleString()}`;
-            
-            renderSortedAndFiltered(dataToRender);
+            if (totalEl) totalEl.innerText = `¥${sum.toLocaleString()}`;
+            renderSortedAndFiltered(filtered);
         }
 
-        // ★ リボ払い（元利定額＋7月/12月ボーナス臨時返済）の1ヶ月分計算ヘルパー ★
-        function calcRevoMonthStep(balance, monthlyTotalSetting, aprSetting, monthNum, bonusJuly, bonusDec) {
-            const interest = Math.floor(balance * (aprSetting / 100) / 12);
-            const bonusExtra = (monthNum === 7 ? bonusJuly : 0) + (monthNum === 12 ? bonusDec : 0);
-            const targetTotalPay = monthlyTotalSetting + bonusExtra;
-
-            const availableForPrincipal = Math.max(0, targetTotalPay - interest);
-            const principalPay = Math.min(balance, availableForPrincipal);
-            const totalPay = principalPay + interest;
-            const nextBalance = balance - principalPay;
-
-            return { interest, principalPay, totalPay, nextBalance, bonusExtra, isShortfall: (targetTotalPay <= interest) };
-        }
-
-        function calculateTotals(targetData = dbStatements) {
-            let nextPaymentTotal = 0, unconfirmedTotal = 0, bonusTotal = 0, splitMonthly = [0,0,0,0,0];
-            const now = new Date(), currentBaseDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-            for (let i = 0; i < 4; i++) {
-                const el = document.getElementById(`label-${i + 1}`);
-                if (el) el.innerText = `${new Date(currentBaseDate.getFullYear(), currentBaseDate.getMonth() + i, 1).getMonth() + 1}月 支払`;
-            }
-
-            let revoTotalBalance = 0;
-
-            (Array.isArray(targetData) ? targetData : Object.values(targetData)).forEach(tx => {
-                if (!tx) return;
-                const amount = Number(tx.amount) || Number(tx.price) || 0;
-                if (amount <= 0) return;
-
-                const type = tx.currentType || tx.type || tx.payType || '1回払';
-                const isInstallment = (tx.registered||tx.isRegistered||false) && ((parseInt(tx.months)||parseInt(tx.payCount)||1) > 1 || type.includes('分割') || type.includes('リボ'));
-                
-                let remainingAmount = amount;
-                
-                if (type.includes('分割')) {
-                    const ym = getBillingYearMonth(tx);
-                    if (ym) {
-                        const totalMonths = parseInt(tx.months) || 1;
-                        const monthly = Math.floor(amount / totalMonths);
-                        let paidCount = (now.getFullYear() - ym.year) * 12 + ((now.getMonth() + 1) - ym.month);
-                        if (now.getDate() > 4) paidCount += 1;
-                        if (paidCount < 0) paidCount = 0;
-                        if (paidCount > totalMonths) paidCount = totalMonths;
-                        remainingAmount = amount - (monthly * paidCount);
-                        if (remainingAmount < 0) remainingAmount = 0;
-                    }
-                }
-                
-                unconfirmedTotal += remainingAmount;
-                
-                if (type.includes('ボーナス')) {
-                    bonusTotal += amount;
-                }
-                
-                if (type.includes('リボ')) {
-                    revoTotalBalance += amount;
-                } else if (type.includes('分割') && isInstallment) {
-                    const ym = getBillingYearMonth(tx);
-                    if (ym) {
-                        const monthly = Math.floor(amount / (parseInt(tx.months)||1));
-                        for (let i = 0; i < 4; i++) {
-                            const d = new Date(currentBaseDate.getFullYear(), currentBaseDate.getMonth() + i, 1);
-                            const diff = (d.getFullYear() - ym.year) * 12 + (d.getMonth() + 1 - ym.month);
-                            if (diff >= 0 && diff < (parseInt(tx.months)||1)) { splitMonthly[i] += monthly; if(i===0) nextPaymentTotal += monthly; }
-                        }
-                    }
-                } else {
-                    const m = type.includes('ボーナス') ? getBonusBillingMonth(tx.date||tx.useDate||'') : (getBillingYearMonth(tx)?.month || 0);
-                    if (m === currentBaseDate.getMonth() + 1) nextPaymentTotal += amount; 
-                }
-            });
-
-            if (revoTotalBalance > 0) {
-                let tempBal = revoTotalBalance;
-                let rMonthlyTotal = parseInt(document.getElementById('revo-payment-input')?.value, 10) || 10000;
-                let rBonusJuly = parseInt(document.getElementById('revo-bonus-july')?.value, 10) || 0;
-                let rBonusDec = parseInt(document.getElementById('revo-bonus-dec')?.value, 10) || 0;
-                let rApr = parseFloat(document.getElementById('revo-apr-input')?.value) || 19.80;
-                
-                for (let i = 0; i < 4; i++) {
-                    if (tempBal > 0) {
-                        const d = new Date(currentBaseDate.getFullYear(), currentBaseDate.getMonth() + i, 1);
-                        const monthNum = d.getMonth() + 1;
-                        const step = calcRevoMonthStep(tempBal, rMonthlyTotal, rApr, monthNum, rBonusJuly, rBonusDec);
-                        splitMonthly[i] += step.totalPay;
-                        if (i === 0) nextPaymentTotal += step.totalPay;
-                        tempBal = step.nextBalance;
-                    }
-                }
-            }
-
-            const availableLimit = Math.max(1000000 - unconfirmedTotal, 0);
-
-            if (document.getElementById('unconfirmed-total')) document.getElementById('unconfirmed-total').innerText = `¥${availableLimit.toLocaleString()}`;
-            if (document.getElementById('bonus-total-val')) document.getElementById('bonus-total-val').innerText = `¥${bonusTotal.toLocaleString()}`;
-            for (let i = 0; i < 4; i++) { if (document.getElementById(`split-${i+1}`)) document.getElementById(`split-${i+1}`).innerText = `¥${splitMonthly[i].toLocaleString()}`; }
-            
-            const percent = Math.min((unconfirmedTotal / 1000000) * 100, 100);
-            if (document.querySelector('.meter-bar')) document.querySelector('.meter-bar').style.width = `${percent}%`;
-            if (document.getElementById('usage-rate-txt')) document.getElementById('usage-rate-txt').innerText = `ご利用可能額（枠使用率: ${percent.toFixed(1)}%）`;
-        }
-
+        // 日別利用ペース（毎月15日締めサイクル）
         function renderDailyTab() {
             const now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
             let currStart, currEnd;
-            if (d <= 5) {
-                currStart = new Date(y, m - 1, 6); currEnd = new Date(y, m, 5);
+            if (d <= 15) {
+                currStart = new Date(y, m - 1, 16);
+                currEnd = new Date(y, m, 15);
             } else {
-                currStart = new Date(y, m, 6); currEnd = new Date(y, m + 1, 5);
+                currStart = new Date(y, m, 16);
+                currEnd = new Date(y, m + 1, 15);
             }
-            let prevStart = new Date(currStart.getFullYear(), currStart.getMonth() - 1, 6);
+            const prevStart = new Date(currStart.getFullYear(), currStart.getMonth() - 1, 16);
 
             let timeline = [], iter = new Date(prevStart);
-            while (iter <= currEnd) { timeline.push(new Date(iter)); iter.setDate(iter.getDate() + 1); }
+            while (iter <= currEnd) {
+                timeline.push(new Date(iter));
+                iter.setDate(iter.getDate() + 1);
+            }
 
             let dailyMap = {};
-            timeline.forEach(dt => { dailyMap[`${dt.getFullYear()}/${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}`] = 0; });
+            timeline.forEach(dt => {
+                dailyMap[`${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`] = 0;
+            });
 
             dbStatements.forEach(tx => {
-                const dInfo = parseJSTDateInfo(tx.date || tx.useDate || '');
-                if (dInfo) {
-                    const key = `${dInfo.year}/${String(dInfo.month).padStart(2,'0')}/${String(dInfo.day).padStart(2,'0')}`;
-                    if (dailyMap[key] !== undefined) dailyMap[key] += Number(tx.amount || tx.price || 0);
+                const dInfo = parseJSTDateInfo(tx.date || '');
+                if (dInfo && dailyMap[dInfo.formatted] !== undefined) {
+                    dailyMap[dInfo.formatted] += Number(tx.amount) || 0;
                 }
             });
 
             let labels = [], dailyBars = [], cumulativeLines = [], forecastLines = [];
-            let currentCumSum = 0, todayKey = `${y}/${String(m+1).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+            let currentCumSum = 0;
+            const todayKey = `${y}/${String(m + 1).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
             let todayPassed = false, todayIdx = -1, currStartIdx = -1;
 
             for (let i = 0; i < timeline.length; i++) {
-                let dt = timeline[i], key = `${dt.getFullYear()}/${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}`;
-                labels.push(`${dt.getMonth()+1}/${dt.getDate()}`);
-                let val = dailyMap[key];
+                const dt = timeline[i];
+                const key = `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`;
+                labels.push(`${dt.getMonth() + 1}/${dt.getDate()}`);
+                const val = dailyMap[key];
                 dailyBars.push(val);
 
-                if (dt.getTime() === currStart.getTime()) { currentCumSum = 0; currStartIdx = i; }
+                if (dt.getTime() === currStart.getTime()) {
+                    currentCumSum = 0;
+                    currStartIdx = i;
+                }
 
                 if (!todayPassed) {
                     currentCumSum += val;
@@ -984,12 +1727,15 @@
                 } else {
                     cumulativeLines.push(null);
                 }
-                if (key === todayKey) { todayPassed = true; todayIdx = i; }
+                if (key === todayKey) {
+                    todayPassed = true;
+                    todayIdx = i;
+                }
             }
 
             if (todayIdx >= currStartIdx && currStartIdx !== -1) {
-                let daysPassed = todayIdx - currStartIdx + 1;
-                let avgDaily = currentCumSum / daysPassed;
+                const daysPassed = todayIdx - currStartIdx + 1;
+                const avgDaily = currentCumSum / daysPassed;
                 for (let i = 0; i < timeline.length; i++) {
                     if (i < todayIdx) forecastLines.push(null);
                     else if (i === todayIdx) forecastLines.push(cumulativeLines[todayIdx]);
@@ -1003,176 +1749,55 @@
             const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
             const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
 
-            if (dailyChartInstance) dailyChartInstance.destroy();
-            dailyChartInstance = new Chart(document.getElementById('dailyTrendChart').getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [
-                        { type: 'line', label: '予想着地', data: forecastLines, borderColor: '#fb923c', borderWidth: 2, borderDash: [4, 4], pointRadius: 0, fill: false, tension: 0 },
-                        { type: 'line', label: '期間累計額', data: cumulativeLines, borderColor: '#38bdf8', borderWidth: 2, backgroundColor: 'rgba(56, 189, 248, 0.1)', fill: true, pointRadius: 2, tension: 0.2 },
-                        { type: 'bar', label: '日別利用額', data: dailyBars, backgroundColor: 'rgba(148, 163, 184, 0.3)', borderRadius: 2 }
-                    ]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-                    plugins: { legend: { labels: { color: chartTextColor } }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ¥${Math.round(ctx.parsed.y).toLocaleString()}` } } },
-                    scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 15 }, grid: { color: chartGridColor } }, y: { ticks: { color: chartTextColor, callback: v => '¥'+v.toLocaleString() }, grid: { color: chartGridColor } } }
-                }
-            });
+            const canvas = document.getElementById('dailyTrendChart');
+            if (canvas) {
+                if (dailyChartInstance) dailyChartInstance.destroy();
+                dailyChartInstance = new Chart(canvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            { type: 'line', label: '予想着地', data: forecastLines, borderColor: '#fb923c', borderWidth: 2, borderDash: [4, 4], pointRadius: 0, fill: false, tension: 0 },
+                            { type: 'line', label: '期間累計額', data: cumulativeLines, borderColor: '#f43f5e', borderWidth: 2, backgroundColor: 'rgba(244, 63, 94, 0.1)', fill: true, pointRadius: 2, tension: 0.2 },
+                            { type: 'bar', label: '日別利用額', data: dailyBars, backgroundColor: 'rgba(148, 163, 184, 0.3)', borderRadius: 2 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { labels: { color: chartTextColor } },
+                            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ¥${Math.round(ctx.parsed.y).toLocaleString()}` } }
+                        },
+                        scales: {
+                            x: { ticks: { color: chartTextColor, maxTicksLimit: 15 }, grid: { color: chartGridColor } },
+                            y: { ticks: { color: chartTextColor, callback: v => '¥' + v.toLocaleString() }, grid: { color: chartGridColor } }
+                        }
+                    }
+                });
+            }
 
             const dBody = document.getElementById('daily-tbody');
+            if (!dBody) return;
             dBody.innerHTML = '';
-            let listEndIdx = todayIdx !== -1 ? todayIdx : timeline.length - 1;
+            const listEndIdx = todayIdx !== -1 ? todayIdx : timeline.length - 1;
             for (let i = listEndIdx; i >= 0; i--) {
-                let dt = timeline[i];
-                let dateStr = `${dt.getFullYear()}/${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}`;
-                let dVal = dailyBars[i], cVal = cumulativeLines[i] !== null ? cumulativeLines[i] : 0;
-                let isCycleStart = (i === currStartIdx) || (i === 0);
-                let rowStyle = isCycleStart ? 'border-bottom: 2px solid var(--accent-credit); background: rgba(56, 189, 248, 0.05);' : '';
-                let dateLabel = isCycleStart ? `${dateStr} <span style="font-size:10px; color:var(--accent-credit); margin-left:4px;">(請求月 開始日)</span>` : dateStr;
+                const dt = timeline[i];
+                const dateStr = `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`;
+                const dVal = dailyBars[i], cVal = cumulativeLines[i] !== null ? cumulativeLines[i] : 0;
+                const isCycleStart = (i === currStartIdx) || (i === 0);
+                const rowStyle = isCycleStart ? 'border-bottom: 2px solid var(--accent-revo); background: rgba(244, 63, 94, 0.05);' : '';
+                const dateLabel = isCycleStart ? `${dateStr} <span style="font-size:10px; color:var(--accent-revo); margin-left:4px;">(16日 締め開始)</span>` : dateStr;
 
                 dBody.insertAdjacentHTML('beforeend', `
                     <tr style="${rowStyle}">
                         <td><strong>${dateLabel}</strong></td>
                         <td style="text-align: right;">¥${dVal.toLocaleString()}</td>
-                        <td style="text-align: right; color: var(--accent-credit); font-weight: 600;">¥${Math.round(cVal).toLocaleString()}</td>
+                        <td style="text-align: right; color: var(--accent-revo); font-weight: 600;">¥${Math.round(cVal).toLocaleString()}</td>
                     </tr>
                 `);
             }
-        }
-
-        function renderRevoTab() {
-            let totalRevoBalance = 0;
-            dbStatements.forEach(tx => {
-                if (tx.currentType === 'リボ払い') totalRevoBalance += (Number(tx.amount) || 0);
-            });
-
-            document.getElementById('revo-total-balance').innerText = `¥${totalRevoBalance.toLocaleString()}`;
-
-            const tbody = document.getElementById('revo-tbody');
-            const warningBox = document.getElementById('revo-warning-box');
-            tbody.innerHTML = '';
-            if (warningBox) { warningBox.style.display = 'none'; warningBox.innerText = ''; }
-
-            if (totalRevoBalance <= 0) {
-                tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">現在、リボ払いに設定されている明細はありません。</div></td></tr>`;
-                document.getElementById('revo-total-interest').innerText = `¥0`;
-                document.getElementById('revo-payoff-date').innerText = `---`;
-                if (revoChartInstance) revoChartInstance.destroy();
-                calculateTotals(dbStatements);
-                return;
-            }
-
-            const monthlyTotalSetting = parseInt(document.getElementById('revo-payment-input').value, 10) || 10000;
-            const bonusJuly = parseInt(document.getElementById('revo-bonus-july').value, 10) || 0;
-            const bonusDec = parseInt(document.getElementById('revo-bonus-dec').value, 10) || 0;
-            const aprSetting = parseFloat(document.getElementById('revo-apr-input').value) || 19.80;
-            
-            let tempBalance = totalRevoBalance;
-            let totalInterest = 0;
-            let reachedLimit = false;
-            let hasShortfallMonth = false;
-            
-            const now = new Date();
-            let startYear = now.getFullYear();
-            let startMonth = now.getMonth() + 2; 
-            if (startMonth > 12) { startMonth -= 12; startYear++; }
-
-            let labels = [], principalData = [], interestData = [];
-            let currentM = startMonth, currentY = startYear;
-
-            while (tempBalance > 0) {
-                const step = calcRevoMonthStep(tempBalance, monthlyTotalSetting, aprSetting, currentM, bonusJuly, bonusDec);
-
-                if (step.isShortfall) {
-                    hasShortfallMonth = true;
-                    if (bonusJuly === 0 && bonusDec === 0) {
-                        if (warningBox) {
-                            warningBox.style.display = 'block';
-                            warningBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 月々の支払合計額（¥${monthlyTotalSetting.toLocaleString()}）が初月の利息（¥${step.interest.toLocaleString()}）以下のため、元金が減りません。支払額を引き上げてください。`;
-                        }
-                        document.getElementById('revo-total-interest').innerText = `計算不可`;
-                        document.getElementById('revo-payoff-date').innerText = `完済不可`;
-                        if (revoChartInstance) revoChartInstance.destroy();
-                        calculateTotals(dbStatements);
-                        return;
-                    }
-                }
-
-                tempBalance = step.nextBalance;
-                totalInterest += step.interest;
-
-                const isBonusMonth = step.bonusExtra > 0;
-                labels.push(`${currentY}年${currentM}月${isBonusMonth ? '★' : ''}`);
-                principalData.push(step.principalPay);
-                interestData.push(step.interest);
-
-                const bonusBadge = isBonusMonth ? `<span class="badge-bonus"><i class="fa-solid fa-gift"></i> +¥${step.bonusExtra.toLocaleString()}</span>` : '';
-                const rowClass = isBonusMonth ? ' class="bonus-row"' : '';
-
-                tbody.insertAdjacentHTML('beforeend', `
-                    <tr${rowClass}>
-                        <td><strong>${currentY}/${String(currentM).padStart(2,'0')}</strong>${bonusBadge}</td>
-                        <td style="text-align: right;">¥${step.principalPay.toLocaleString()}</td>
-                        <td style="text-align: right; color: var(--text-sub);">¥${step.interest.toLocaleString()}</td>
-                        <td style="text-align: right; font-weight: 600; color: var(--accent-revo);">¥${step.totalPay.toLocaleString()}</td>
-                        <td style="text-align: right;">¥${tempBalance.toLocaleString()}</td>
-                    </tr>
-                `);
-
-                currentM++;
-                if (currentM > 12) { currentM -= 12; currentY++; }
-                if (labels.length >= 120) {
-                    reachedLimit = true;
-                    break;
-                }
-            }
-
-            if (reachedLimit && warningBox) {
-                warningBox.style.display = 'block';
-                warningBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 120ヶ月（10年）以内に完済できない設定です。月々の支払額またはボーナス加算額を引き上げてください。`;
-            } else if (hasShortfallMonth && warningBox) {
-                warningBox.style.display = 'block';
-                warningBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> 通常月の支払合計額が利息を下回る月があります（ボーナス加算分で元金を返済しています）。`;
-            }
-
-            document.getElementById('revo-total-interest').innerText = `¥${totalInterest.toLocaleString()}`;
-            if (reachedLimit) {
-                document.getElementById('revo-payoff-date').innerText = `10年以上`;
-            } else {
-                let payoffYear = currentM === 1 ? currentY - 1 : currentY;
-                let payoffMonth = currentM === 1 ? 12 : currentM - 1;
-                document.getElementById('revo-payoff-date').innerText = `${payoffYear}年${payoffMonth}月`;
-            }
-
-            const isLightMode = document.body.classList.contains('theme-light') || document.body.classList.contains('theme-neumorphism');
-            const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
-            const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
-
-            if (revoChartInstance) revoChartInstance.destroy();
-            revoChartInstance = new Chart(document.getElementById('revoChart').getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [
-                        { label: '元金返済分', data: principalData, backgroundColor: '#38bdf8', borderRadius: 4 },
-                        { label: '手数料(利息)', data: interestData, backgroundColor: '#f43f5e', borderRadius: 4 }
-                    ]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { 
-                        legend: { labels: { color: chartTextColor } },
-                        tooltip: { mode: 'index', intersect: false, callbacks: { label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toLocaleString()}` } }
-                    },
-                    scales: { 
-                        x: { stacked: true, ticks: { color: chartTextColor }, grid: { color: chartGridColor } }, 
-                        y: { stacked: true, ticks: { color: chartTextColor, callback: v => '¥'+v.toLocaleString() }, grid: { color: chartGridColor } } 
-                    }
-                }
-            });
-            calculateTotals(dbStatements);
         }
     </script>
 </body>
