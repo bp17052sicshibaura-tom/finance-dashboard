@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Finance Dashboard | JAL LSP管理・予測</title>
+    <!-- Google Fonts & Font Awesome 6.4.0 (installment.html と共通) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jal: {
+                            red: '#c00000',
+                            darkred: '#900000',
+                            lightred: '#fdf2f2',
+                            gold: '#d4af37',
+                            dark: '#1a1a1a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==========================================
+           installment.html と完全共通の CSS変数 & 5テーマ定義
+        =========================================== */
+        :root { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-sub: #94a3b8; --accent-credit: #38bdf8; --border-color: #334155; --sidebar-width: 260px; --grid-gap: 24px; --accent-loan: #fb923c; --accent-repay: #4ade80; --accent-bonus: #c084fc; --accent-modify: #a78bfa; --accent-revo: #f43f5e; --shadow-custom: 0 4px 12px rgba(0,0,0,0.3); --card-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        body.theme-light { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --accent-credit: #0284c7; --border-color: #e2e8f0; --accent-loan: #ea580c; --shadow-custom: 0 4px 6px rgba(0,0,0,0.05); --card-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        body.theme-luxury { --bg-main: #0a0a0a; --bg-card: #171717; --text-main: #f5f5f5; --text-sub: #a3a3a3; --accent-credit: #d4af37; --border-color: #333333; --accent-loan: #c0c0c0; --accent-repay: #b8860b; }
+        body.theme-glass { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%); background-attachment: fixed; --bg-main: transparent; --bg-card: rgba(255, 255, 255, 0.05); --text-main: #ffffff; --text-sub: #cbd5e1; --border-color: rgba(255, 255, 255, 0.15); --shadow-custom: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+        body.theme-glass .theme-card, body.theme-glass .modal-panel, body.theme-glass .sidebar, body.theme-glass .menu-toggle { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        body.theme-neumorphism { background: #e0e5ec; --bg-main: #e0e5ec; --bg-card: #e0e5ec; --text-main: #2d3748; --text-sub: #718096; --accent-credit: #3182ce; --border-color: transparent; --shadow-custom: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff; }
+        body.theme-neumorphism .theme-card, body.theme-neumorphism .modal-panel, body.theme-neumorphism .sidebar, body.theme-neumorphism .menu-toggle { background: #e0e5ec; box-shadow: var(--shadow-custom); border: none; }
+        body.theme-neumorphism .select-custom { box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff; border: none; background: transparent; }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; overflow-x: hidden; margin: 0; padding: 0; padding-bottom: env(safe-area-inset-bottom); transition: background 0.3s, color 0.3s; }
+
+        /* ==========================================
+           installment.html と完全同一のハンバーガー & サイドバー
+        =========================================== */
+        .menu-toggle { position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: var(--shadow-custom); transition: all 0.2s; }
+        .sidebar { position: fixed; top: 0; left: calc(-1 * var(--sidebar-width)); width: var(--sidebar-width); height: 100vh; background: var(--bg-card); border-right: 1px solid var(--border-color); z-index: 1000; padding: 80px 16px 20px 16px; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+        .sidebar.open { left: 0; }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s; backdrop-filter: blur(2px); }
+        .sidebar-overlay.show { opacity: 1; visibility: visible; }
+        .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; }
+        .nav-item { display: flex; align-items: center; gap: 12px; color: var(--text-sub); padding: 14px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+        .nav-item:hover { color: var(--text-main); background: rgba(150,150,150,0.1); }
+        .nav-item.active { background: rgba(150,150,150,0.1); color: var(--text-main); border-left: 4px solid var(--accent-revo); }
+
+        .main-wrapper { flex: 1; width: 100%; padding: 40px 20px 40px 20px; margin-left: 0; transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; min-height: 100vh; }
+        @media (min-width: 1024px) { body.sidebar-open .main-wrapper { margin-left: var(--sidebar-width); } .sidebar-overlay { display: none !important; } }
+        .container { max-width: 1200px; width: 100%; margin: 0 auto; padding-top: 40px; flex: 1; }
+        header.page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        header.page-header h1 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 0; color: var(--text-main); }
+        header.page-header h1 span { color: var(--text-sub); font-size: 14px; display: block; margin-top: 6px; font-weight: 400; }
+        .select-custom { padding: 8px 12px; font-weight: 600; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; outline: none; cursor: pointer; transition: all 0.3s; font-size: 13px; }
+        body.theme-glass .select-custom { background: rgba(15, 23, 42, 0.7); }
+        .select-custom option { background: #1e293b; color: #f8fafc; }
+        body.theme-light .select-custom option, body.theme-neumorphism .select-custom option { background: #ffffff; color: #0f172a; }
+        body.theme-luxury .select-custom option { background: #171717; color: #f5f5f5; }
+
+        @media (max-width: 1023px) {
+            .menu-toggle { top: 12px; left: 12px; width: 40px; height: 40px; }
+            .main-wrapper { padding: 70px 16px 30px; }
+            .container { padding-top: 10px; }
+            header.page-header { flex-direction: column; gap: 12px; }
+            header.page-header h1 { font-size: 20px; }
+        }
+
+        /* ==========================================
+           JAL LSP Tracker テーマ連動スタイル
+        =========================================== */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 3px; }
+
+        .jal-gradient {
+            background: linear-gradient(135deg, #c00000 0%, #8b0000 100%);
+        }
+        body.theme-luxury .jal-gradient {
+            background: linear-gradient(135deg, #c00000 0%, #7f1d1d 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .theme-card,
+        .modal-panel {
+            background-color: var(--bg-card) !important;
+            border-color: var(--border-color) !important;
+            box-shadow: var(--shadow-custom);
+        }
+        body.theme-neumorphism .theme-card,
+        body.theme-neumorphism .modal-panel {
+            border-color: transparent !important;
+        }
+
+        /* 内部サーフェス (bg-slate-50 / bg-slate-100) */
+        .bg-slate-50,
+        .bg-slate-100 {
+            background-color: var(--bg-main) !important;
+        }
+        body.theme-glass .bg-slate-50,
+        body.theme-glass .bg-slate-100 {
+            background-color: rgba(15, 23, 42, 0.45) !important;
+        }
+        body.theme-neumorphism .bg-slate-50,
+        body.theme-neumorphism .bg-slate-100 {
+            background-color: #e0e5ec !important;
+            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
+            border-color: transparent !important;
+        }
+
+        .hover\:bg-slate-50:hover,
+        .hover\:bg-slate-100:hover,
+        .hover\:bg-slate-200:hover {
+            background-color: rgba(150, 150, 150, 0.12) !important;
+        }
+
+        /* テキストカラー連動 */
+        .text-slate-900,
+        .text-slate-800 {
+            color: var(--text-main) !important;
+        }
+        .text-slate-700,
+        .text-slate-600,
+        .text-slate-500,
+        .text-slate-400 {
+            color: var(--text-sub) !important;
+        }
+        .text-jal-red,
+        .text-jal-darkred {
+            color: var(--accent-revo) !important;
+        }
+        body.theme-light .text-jal-red,
+        body.theme-light .text-jal-darkred,
+        body.theme-neumorphism .text-jal-red,
+        body.theme-neumorphism .text-jal-darkred {
+            color: #c00000 !important;
+        }
+
+        /* ボーダーカラー連動 */
+        .border-slate-300,
+        .border-slate-200,
+        .border-slate-100,
+        .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: var(--border-color) !important;
+        }
+
+        /* 赤アクセント背景ボックス */
+        .bg-red-50\/80,
+        .bg-red-50\/30,
+        .bg-red-50 {
+            background-color: rgba(244, 63, 94, 0.12) !important;
+        }
+        body.theme-light .bg-red-50\/80,
+        body.theme-light .bg-red-50\/30,
+        body.theme-light .bg-red-50 {
+            background-color: #fef2f2 !important;
+        }
+        body.theme-neumorphism .bg-red-50\/80,
+        body.theme-neumorphism .bg-red-50\/30,
+        body.theme-neumorphism .bg-red-50 {
+            background-color: #e0e5ec !important;
+            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
+        }
+        .border-red-200 {
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        body.theme-neumorphism .border-red-200 {
+            border-color: transparent !important;
+        }
+
+        /* 装飾バブル */
+        .decorative-circle {
+            background-color: rgba(244, 63, 94, 0.12) !important;
+        }
+        body.theme-neumorphism .decorative-circle {
+            display: none !important;
+        }
+
+        /* フォーム要素連動 */
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="url"],
+        select:not(.select-custom) {
+            background-color: var(--bg-main) !important;
+            color: var(--text-main) !important;
+            border-color: var(--border-color) !important;
+        }
+        body.theme-glass input[type="text"],
+        body.theme-glass input[type="number"],
+        body.theme-glass input[type="date"],
+        body.theme-glass input[type="url"],
+        body.theme-glass select:not(.select-custom) {
+            background-color: rgba(15, 23, 42, 0.55) !important;
+        }
+        body.theme-neumorphism input[type="text"],
+        body.theme-neumorphism input[type="number"],
+        body.theme-neumorphism input[type="date"],
+        body.theme-neumorphism input[type="url"],
+        body.theme-neumorphism select:not(.select-custom) {
+            background-color: #e0e5ec !important;
+            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
+            border-color: transparent !important;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.65);
+        }
+        body.theme-light input[type="date"]::-webkit-calendar-picker-indicator,
+        body.theme-neumorphism input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: none;
+        }
+
+        thead.sticky-thead {
+            background-color: var(--bg-card) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+    </style>
+</head>
+<body class="sidebar-open">
+
+    <!-- installment.html と完全同一のオーバーレイ & ハンバーガーボタン & サイドバー -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <button class="menu-toggle" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+
+    <div class="sidebar" id="sidebar">
+        <ul class="nav-list">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie" style="color: var(--accent-credit);"></i>実績管理ダッシュボード</a>
+            <a href="simulation.html" class="nav-item"><i class="fa-solid fa-building-columns" style="color: var(--accent-loan);"></i>カードローン実績・計画</a>
+            <a href="credit-card.html" class="nav-item"><i class="fa-solid fa-credit-card" style="color: var(--accent-credit);"></i>メインクレカ</a>
+            <a href="credit-card-2.html" class="nav-item"><i class="fa-brands fa-cc-visa" style="color: var(--accent-credit);"></i>サブクレカ(リボ)</a>
+            <a href="installment.html" class="nav-item"><i class="fa-solid fa-layer-group" style="color: var(--accent-bonus);"></i>分割・ボーナス管理</a>
+            <a href="jal_life_status_point_tracker_simulator.html" class="nav-item active"><i class="fa-solid fa-plane" style="color: var(--accent-revo);"></i>JAL LSP管理・予測</a>
+        </ul>
+        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.1</div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="fixed top-5 right-4 z-[3000] flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- メインコンテンツラッパー -->
+    <div class="main-wrapper">
+        <div class="container space-y-6">
+
+            <!-- installment.html と共通スタイルのページヘッダー + アクションボタン -->
+            <header class="page-header">
+                <div>
+                    <h1>JAL LSP Tracker &amp; Simulator <span>JAL Life Status Point 積算管理 &amp; 将来到達予測シミュレーター (JGC 1,500目標)</span></h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- テーマスイッチャー -->
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
+                        <select id="theme-selector" class="select-custom">
+                            <option value="default">ダークテーマ (標準)</option>
+                            <option value="theme-light">クリーン＆トラスト (ライト)</option>
+                            <option value="theme-luxury">プレミアム (漆黒×金)</option>
+                            <option value="theme-glass">グラスモーフィズム</option>
+                            <option value="theme-neumorphism">ニューモーフィズム</option>
+                        </select>
+                    </div>
+
+                    <button type="button" onclick="window.openModal('gasSettingsModal')" class="theme-card flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 border hover:bg-slate-100 transition cursor-pointer">
+                        <i data-lucide="database" class="w-4 h-4 text-emerald-500"></i>
+                        <span>GAS連携設定</span>
+                        <span id="gasStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    </button>
+                    <button type="button" onclick="window.openModal('categoryMasterModal')" class="theme-card flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 border hover:bg-slate-100 transition cursor-pointer">
+                        <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
+                        <span>カテゴリ管理</span>
+                    </button>
+                    <button type="button" onclick="window.openModal('masterRoutineModal')" class="theme-card flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 border hover:bg-slate-100 transition cursor-pointer">
+                        <i data-lucide="settings-2" class="w-4 h-4 text-slate-500"></i>
+                        <span>定例マスタ設定</span>
+                    </button>
+                    <button type="button" onclick="window.openBatchRoutineModal()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm transition cursor-pointer">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>定例ポイント一括登録</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Section 1: Dashboard KPIs & Status Tier -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left: Progress Toward 1,500 LSP (lg:col-span-8) -->
+                <div class="lg:col-span-8 theme-card rounded-2xl p-6 border flex flex-col justify-between relative overflow-hidden">
+                    <div class="decorative-circle absolute -right-16 -top-16 w-52 h-52 rounded-full opacity-60 pointer-events-none"></div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Current Total LSP</span>
+                                <span id="tierBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                                    JMB 会員
+                                </span>
+                            </div>
+                            <span id="lastUpdatedDate" class="text-xs text-slate-400">最終記録: なし</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
+                            <div class="flex items-baseline">
+                                <span id="currentPointsDisplay" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">0</span>
+                                <span class="text-lg font-bold text-slate-500 ml-1.5">LSP</span>
+                            </div>
+                            <div class="text-sm text-slate-500">
+                                / JGC入会目標 <strong class="text-slate-800">1,500</strong> LSP
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="space-y-2 mb-5">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600">
+                                <span>1,500 LSP 達成率: <span id="progressPercentageText" class="text-jal-red font-extrabold">0.0%</span></span>
+                                <span>到達まで残り: <strong id="remainingPointsText" class="text-slate-900 text-sm">1,500</strong> LSP</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                                <div id="progressBar" class="jal-gradient h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Pace Metrics -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-100">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="text-xs text-slate-500 font-medium">選択中の予測ペース</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-0.5">
+                                <span id="recentAvgPace">0.0</span> <span class="text-xs font-normal text-slate-500">LSP / 月</span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="text-xs text-slate-500 font-medium">有効な定例ポイント合計</div>
+                            <div class="text-lg font-extrabold text-slate-900 mt-0.5">
+                                <span id="routineMonthlyPace">0</span> <span class="text-xs font-normal text-slate-500">LSP / 月</span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-red-50/80 border border-red-200 rounded-xl">
+                            <div class="text-xs text-jal-darkred font-bold">1,500 LSP 到達予測時期</div>
+                            <div class="text-base font-black text-jal-red mt-0.5" id="predictedTargetDate">
+                                --
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: JAL Life Status Milestones (lg:col-span-4) -->
+                <div class="lg:col-span-4 theme-card rounded-2xl p-6 border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
+                                <i data-lucide="award" class="w-4 h-4 text-jal-red"></i>
+                                <span>JAL Life Status グレード基準</span>
+                            </h2>
+                            <span class="text-[11px] text-slate-400">生涯積算</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <!-- 250 LSP: JMB Elite -->
+                            <div id="tierEliteCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2.5">
+                                    <div class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold">E</div>
+                                    <div>
+                                        <div class="font-bold text-slate-800">JMB Elite / Elite Plus</div>
+                                        <div class="text-[11px] text-slate-500">250 / 500 LSP</div>
+                                    </div>
+                                </div>
+                                <span id="eliteBadgeStatus" class="font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">未達成</span>
+                            </div>
+
+                            <!-- 1500 LSP: JGC Three Star -->
+                            <div id="tierJgcCard" class="p-3 rounded-xl border border-red-200 bg-red-50/30 flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2.5">
+                                    <div class="w-7 h-7 rounded-full bg-red-50 text-jal-red flex items-center justify-center font-bold">★3</div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">JGC Three Star (JGC入会)</div>
+                                        <div class="text-[11px] text-slate-500">1,500 LSP 到達</div>
+                                    </div>
+                                </div>
+                                <span id="jgcBadgeStatus" class="font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red">目標</span>
+                            </div>
+
+                            <!-- 3000 LSP: Four Star -->
+                            <div id="tier4StarCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2.5">
+                                    <div class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold">★4</div>
+                                    <div>
+                                        <div class="font-bold text-slate-800">JGC Four Star</div>
+                                        <div class="text-[11px] text-slate-500">3,000 LSP 到達</div>
+                                    </div>
+                                </div>
+                                <span id="star4BadgeStatus" class="font-medium text-slate-400">3,000 LSP</span>
+                            </div>
+
+                            <!-- 6000 LSP: Five Star -->
+                            <div id="tier5StarCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2.5">
+                                    <div class="w-7 h-7 rounded-full bg-slate-900 text-amber-400 border border-amber-400/40 flex items-center justify-center font-bold">★5</div>
+                                    <div>
+                                        <div class="font-bold text-slate-800">JGC Five Star</div>
+                                        <div class="text-[11px] text-slate-500">6,000 LSP 到達</div>
+                                    </div>
+                                </div>
+                                <span id="star5BadgeStatus" class="font-medium text-slate-400">6,000 LSP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>まずはテストデータで試す場合 👉</span>
+                        <button type="button" onclick="window.loadSampleData()" class="text-jal-red hover:underline font-bold cursor-pointer">
+                            サンプルデータを投入
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: 1,500 LSP Future Prediction Graph -->
+            <div class="theme-card rounded-2xl p-6 border">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center space-x-2">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-jal-red"></i>
+                            <span>過去の積算実績に基づく 1,500 LSP 到達予測グラフ</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">積算履歴から月間獲得ペースを自動算出し、1,500 LSP到達までの将来予測曲線をプロットします</p>
+                    </div>
+
+                    <!-- Simulation Mode Switcher Buttons -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button type="button" id="paceMode3mBtn" onclick="window.setPaceMode('3m')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            直近3ヶ月実績 (<span id="btnPace3mVal">0</span>/月)
+                        </button>
+                        <button type="button" id="paceMode6mBtn" onclick="window.setPaceMode('6m')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            直近6ヶ月実績 (<span id="btnPace6mVal">0</span>/月)
+                        </button>
+                        <button type="button" id="paceModeAllBtn" onclick="window.setPaceMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            全期間実績ペース (<span id="btnPaceAllVal">0</span>/月)
+                        </button>
+                        <button type="button" id="paceModeRoutinePlusBtn" onclick="window.setPaceMode('routine_plus')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            実績平均＋定例加算 (<span id="btnPaceRoutinePlusVal">0</span>/月)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Simulation Status Bar -->
+                <div class="bg-slate-50 rounded-xl p-3.5 my-3 flex flex-wrap items-center justify-between gap-3 text-xs border border-slate-200/70">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md theme-card border border-slate-200 text-slate-700 font-bold">
+                            適用中の予測ペース: <strong id="activePaceRateText" class="text-jal-red ml-1 text-sm font-black">0.0</strong> <span class="text-slate-500 ml-1">LSP / 月</span>
+                        </span>
+                        <span id="activePaceDescription" class="text-slate-600 font-medium"></span>
+                    </div>
+                    <div class="flex items-center space-x-2 theme-card px-3 py-1.5 rounded-lg border border-red-200">
+                        <i data-lucide="calendar-check" class="w-4 h-4 text-jal-red"></i>
+                        <span class="text-slate-600 font-medium">1,500 LSP 到達予測:</span>
+                        <strong id="chartGoalDateTag" class="text-jal-red font-black text-sm">--</strong>
+                    </div>
+                </div>
+
+                <!-- Chart Canvas -->
+                <div class="relative w-full h-[320px] sm:h-[380px] mt-2">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Section 3: Add Point Form & History Table -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left: Manual Record Form (lg:col-span-4) -->
+                <div class="lg:col-span-4 theme-card rounded-2xl p-6 border h-fit space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-jal-red"></i>
+                            <span>ポイント積算履歴を追加</span>
+                        </h3>
+                    </div>
+
+                    <form id="addRecordForm" onsubmit="window.handleAddRecordSubmit(event)" class="space-y-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1" for="inputDate">積算日 (日付)</label>
+                            <input type="date" id="inputDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-slate-700" for="inputCategory">カテゴリ</label>
+                                <button type="button" onclick="window.openModal('categoryMasterModal')" class="text-[11px] text-jal-red hover:underline font-semibold cursor-pointer">
+                                    ＋カテゴリ編集
+                                </button>
+                            </div>
+                            <select id="inputCategory" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1" for="inputPoints">獲得LSP (ポイント数)</label>
+                            <input type="number" id="inputPoints" min="0.5" step="0.5" placeholder="例: 5" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1" for="inputMemo">内容・メモ (任意)</label>
+                            <input type="text" id="inputMemo" placeholder="例: 羽田-新千歳 搭乗分 / 10月決済分" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl jal-gradient text-white font-bold text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>履歴に追加する</span>
+                        </button>
+                    </form>
+
+                    <!-- Carryover / Initial Balance Quick Box -->
+                    <div class="pt-4 border-t border-slate-100 space-y-2">
+                        <div class="text-xs font-bold text-slate-700">過去の獲得済み累計LSPを一括登録</div>
+                        <p class="text-[11px] text-slate-500">アプリ利用開始前の保有LSPがある場合はこちらから1クリックで登録できます。</p>
+                        <div class="flex space-x-2">
+                            <input type="number" id="initialBalanceInput" min="1" step="1" placeholder="例: 450" class="flex-1 px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none">
+                            <button type="button" onclick="window.handleSaveInitialBalance()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition cursor-pointer shrink-0 border border-slate-600">
+                                初期残高登録
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Points History Table (lg:col-span-8) -->
+                <div class="lg:col-span-8 theme-card rounded-2xl p-6 border flex flex-col justify-between">
+                    <div>
+                        <!-- Table Header & Export Tools -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="list-ordered" class="w-5 h-5 text-jal-red"></i>
+                                <h3 class="text-base font-bold text-slate-900">ポイント積算履歴一覧</h3>
+                                <span id="recordCountBadge" class="text-xs bg-slate-100 text-slate-700 font-bold px-2.5 py-0.5 rounded-full">0件</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="window.copySpreadsheetTsv()" class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 text-emerald-500"></i>
+                                    <span>スプシ貼り付け用コピー(TSV)</span>
+                                </button>
+                                <button type="button" onclick="window.exportCsv()" class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                    <i data-lucide="download" class="w-3.5 h-3.5 text-blue-500"></i>
+                                    <span>CSV出力</span>
+                                </button>
+                                <label for="importCsvInput" class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5 text-slate-500"></i>
+                                    <span>CSV読込</span>
+                                    <input type="file" id="importCsvInput" accept=".csv" onchange="window.importCsv(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="window.handleClearAllRecords()" title="全履歴をリセット" class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search & Category Filter -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
+                                <input type="text" id="filterKeyword" oninput="window.renderTable()" placeholder="メモやカテゴリ名で検索..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none">
+                            </div>
+                            <select id="filterCategory" onchange="window.renderTable()" class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none font-medium">
+                                <option value="ALL">すべてのカテゴリ</option>
+                            </select>
+                        </div>
+
+                        <!-- History Table -->
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[460px] overflow-y-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead class="sticky-thead text-slate-600 font-bold sticky top-0 z-10">
+                                    <tr>
+                                        <th class="py-3 px-3">日付</th>
+                                        <th class="py-3 px-3">カテゴリ</th>
+                                        <th class="py-3 px-3">内容・メモ</th>
+                                        <th class="py-3 px-3 text-right">獲得LSP</th>
+                                        <th class="py-3 px-3 text-right">累計LSP</th>
+                                        <th class="py-3 px-2 text-center w-12">削除</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody" class="divide-y divide-slate-100 text-slate-700">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyTableState" class="hidden py-12 text-center">
+                            <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="inbox" class="w-6 h-6"></i>
+                            </div>
+                            <p class="text-slate-700 font-bold text-sm">表示できる積算履歴がありません</p>
+                            <p class="text-slate-400 text-xs mt-1">左のフォームから追加するか、「定例ポイント一括登録」をお試しください</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>※ 新しい順に表示しています（累計LSPは日付順に自動計算）</span>
+                        <span>表示中: <strong id="visibleRecordCount" class="text-slate-800">0</strong> 件</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALS (サイドバーより前面 z-[2000] + テーマ対応)
+    =========================================== -->
+
+    <!-- Modal 1: Quick Routine Batch Registration Modal -->
+    <div id="batchRoutineModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-md w-full p-6 border space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-red-50 text-jal-red flex items-center justify-center">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">定例ポイント一括登録</h3>
+                        <p class="text-xs text-slate-500">毎月の定例獲得ポイントをまとめて履歴に追加します</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeModal('batchRoutineModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1" for="batchDateInput">計上する日付 (対象年月)</label>
+                    <input type="date" id="batchDateInput" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="font-bold text-slate-700">今回登録する定例アイテム</label>
+                        <button type="button" onclick="window.closeModal('batchRoutineModal'); window.openModal('masterRoutineModal');" class="text-[11px] text-jal-red hover:underline font-semibold cursor-pointer">
+                            定例マスタを編集
+                        </button>
+                    </div>
+                    <div id="batchItemsCheckboxList" class="space-y-1.5 max-h-52 overflow-y-auto p-2 border border-slate-200 rounded-xl bg-slate-50">
+                    </div>
+                </div>
+
+                <div class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center justify-between">
+                    <span class="text-slate-700 font-bold">一括追加される合計LSP:</span>
+                    <span id="batchTotalPreview" class="text-jal-red font-black text-base">+0 LSP</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-2 pt-2">
+                <button type="button" onclick="window.closeModal('batchRoutineModal')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    キャンセル
+                </button>
+                <button type="button" onclick="window.executeBatchRoutine()" class="px-4 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm cursor-pointer">
+                    選択項目を一括登録する
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Routine Master Settings Modal -->
+    <div id="masterRoutineModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <i data-lucide="settings-2" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">定例ポイントマスタ設定</h3>
+                        <p class="text-xs text-slate-500">毎月決まって獲得するポイント項目を登録・ON/OFF管理します</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeModal('masterRoutineModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                    <span>登録済みの定例項目 (チェックで有効化)</span>
+                    <span id="routineItemsCount" class="text-slate-400">0項目</span>
+                </div>
+                <div id="routineMasterList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+                <h4 class="text-xs font-bold text-slate-800 mb-2">新しい定例項目を追加</h4>
+                <form onsubmit="window.handleAddRoutineMasterSubmit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+                    <div class="sm:col-span-5">
+                        <input type="text" id="newRoutineName" placeholder="例: JALカード決済" required class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <select id="newRoutineCategory" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3 flex space-x-1">
+                        <input type="number" id="newRoutinePoints" placeholder="LSP" min="0.5" step="0.5" required class="w-full px-2 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                        <button type="submit" class="px-3 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
+                            追加
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="button" onclick="window.closeModal('masterRoutineModal')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Category Master Management Modal -->
+    <div id="categoryMasterModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <i data-lucide="tags" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">カテゴリ管理・メンテナンス</h3>
+                        <p class="text-xs text-slate-500">カテゴリ名の変更・カラー変更・新規追加・削除が行えます</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeModal('categoryMasterModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                    <span>登録中のカテゴリ一覧</span>
+                    <span id="categoryCountBadge" class="text-slate-400">0件</span>
+                </div>
+                <div id="categoryItemList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+                <h4 class="text-xs font-bold text-slate-800 mb-2">新しいカテゴリを追加</h4>
+                <form onsubmit="window.handleAddCategorySubmit(event)" class="flex flex-col sm:flex-row items-center gap-2 text-xs">
+                    <input type="text" id="newCategoryName" placeholder="カテゴリ名 (例: JAL Wellness & Travel)" required class="w-full flex-1 px-3 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <select id="newCategoryColor" class="px-2.5 py-2 border border-slate-300 rounded-lg text-slate-700 focus:outline-none">
+                            <option value="red">赤 (フライト)</option>
+                            <option value="blue">青 (カード)</option>
+                            <option value="amber">黄 (決済/Pay)</option>
+                            <option value="emerald">緑 (でんき/生活)</option>
+                            <option value="purple">紫 (定例/キャンペーン)</option>
+                            <option value="slate">グレー (その他)</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
+                            追加
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="button" onclick="window.closeModal('categoryMasterModal')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Edit Category Name & Color Modal -->
+    <div id="renameCategoryModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-sm w-full p-5 border space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">カテゴリの編集</h3>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">カテゴリ名</label>
+                    <input type="text" id="renameCategoryInput" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">バッジカラー</label>
+                    <select id="renameCategoryColor" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none">
+                        <option value="red">赤 (フライト)</option>
+                        <option value="blue">青 (カード)</option>
+                        <option value="amber">黄 (決済/Pay)</option>
+                        <option value="emerald">緑 (でんき/生活)</option>
+                        <option value="purple">紫 (定例/キャンペーン)</option>
+                        <option value="slate">グレー (その他)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2">
+                <button type="button" onclick="window.closeModal('renameCategoryModal')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">キャンセル</button>
+                <button type="button" onclick="window.saveCategoryEdit()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-90 cursor-pointer">保存する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: GAS (Google Spreadsheet) Settings Modal -->
+    <div id="gasSettingsModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                        <i data-lucide="database" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Googleスプレッドシート (GAS) 連携設定</h3>
+                        <p class="text-xs text-slate-500">未設定でもブラウザ内ストレージで自動保存されます</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeModal('gasSettingsModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1" for="gasWebAppUrlInput">GAS ウェブアプリURL (`https://script.google.com/macros/s/.../exec`)</label>
+                    <input type="url" id="gasWebAppUrlInput" placeholder="https://script.google.com/macros/s/xxxxxx/exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-600 space-y-1 leading-relaxed">
+                    <div class="font-bold text-slate-800">スプレッドシート連携の動作</div>
+                    <p>・URLを登録すると、履歴の追加・一括登録・削除・マスタ変更時に自動でGASへPOST送信します。</p>
+                    <p>・「スプシから最新データ読込」を押すと、シートのデータをアプリへ同期します。</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="window.fetchFromGAS()" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center space-x-1 cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>スプシから最新データ読込</span>
+                </button>
+                <div class="flex space-x-2">
+                    <button type="button" onclick="window.clearGasUrl()" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer">連携解除</button>
+                    <button type="button" onclick="window.saveGasUrl()" class="px-4 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-90 cursor-pointer">URLを保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Custom Confirmation Dialog -->
+    <div id="confirmDialog" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+        <div class="modal-panel rounded-2xl max-w-sm w-full p-5 border text-center space-y-3">
+            <div class="w-10 h-10 bg-red-50 text-jal-red rounded-full flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <h3 id="confirmTitle" class="text-sm font-bold text-slate-900">確認</h3>
+            <p id="confirmMessage" class="text-xs text-slate-500 leading-relaxed"></p>
+            <div class="flex items-center justify-center space-x-2 pt-2">
+                <button type="button" onclick="window.closeConfirmDialog()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">キャンセル</button>
+                <button type="button" onclick="window.executeConfirmCallback()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-90 cursor-pointer">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         APPLICATION SCRIPT (100% Self-Contained)
+    =========================================== -->
+    <script>
+        /* --- 1. installment.html と完全同一のテーマ切り替えロジック --- */
+        const themeSelector = document.getElementById('theme-selector');
+        const applyTheme = (themeName) => {
+            const themes = ['theme-light', 'theme-luxury', 'theme-glass', 'theme-neumorphism'];
+            themes.forEach(t => document.body.classList.remove(t));
+            if (themeName !== 'default') document.body.classList.add(themeName);
+            localStorage.setItem('selectedTheme', themeName);
+            if (themeSelector) themeSelector.value = themeName;
+            if (typeof updateChart === 'function' && predictionChartInstance) updateChart();
+        };
+        if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'selectedTheme' && e.newValue) {
+                applyTheme(e.newValue);
+            }
+        });
+
+        /* --- 2. installment.html と完全同一のハンバーガーメニュー開閉ロジック --- */
+        const menuBtn = document.getElementById('menu-btn'), sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        if (window.innerWidth < 1024) document.body.classList.remove('sidebar-open');
+        else if (document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
+        menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); document.body.classList.toggle('sidebar-open'); if (window.innerWidth < 1024) overlay.classList.toggle('show'); });
+        overlay.addEventListener('click', () => { sidebar.classList.remove('open'); document.body.classList.remove('sidebar-open'); overlay.classList.remove('show'); });
+
+        /* --- 3. JAL LSP Tracker データ＆シミュレーション機能 --- */
+        const STORAGE_KEY_RECORDS = 'jal_lsp_records_v2';
+        const STORAGE_KEY_ROUTINES = 'jal_lsp_routines_v2';
+        const STORAGE_KEY_CATEGORIES = 'jal_lsp_categories_v2';
+        const STORAGE_KEY_PACE_MODE = 'jal_lsp_pace_mode_v2';
+        const STORAGE_KEY_GAS_URL = 'jal_lsp_gas_url_v2';
+
+        const DEFAULT_CATEGORIES = [
+            { id: 'cat-1', name: '国内線搭乗', color: 'red' },
+            { id: 'cat-2', name: '国際線搭乗', color: 'red' },
+            { id: 'cat-3', name: 'JALカード', color: 'blue' },
+            { id: 'cat-4', name: 'JAL Pay', color: 'amber' },
+            { id: 'cat-5', name: 'JALでんき', color: 'emerald' },
+            { id: 'cat-6', name: 'JALふるさと納税', color: 'emerald' },
+            { id: 'cat-7', name: '定例一括', color: 'purple' },
+            { id: 'cat-8', name: 'その他', color: 'slate' }
+        ];
+
+        const DEFAULT_ROUTINES = [
+            { id: 'r1', name: 'JALカード (月次決済分)', category: 'JALカード', points: 10, enabled: true },
+            { id: 'r2', name: 'JAL Pay (日常決済分)', category: 'JAL Pay', points: 3, enabled: true },
+            { id: 'r3', name: 'JALでんき (毎月の電気代)', category: 'JALでんき', points: 1, enabled: true }
+        ];
+
+        const SAMPLE_RECORDS = [
+            { id: 'rec-s1', date: '2026-05-15', category: 'その他', memo: '過去累計LSP持ち越し分', points: 320 },
+            { id: 'rec-s2', date: '2026-06-20', category: '国内線搭乗', memo: '羽田-新千歳 往復 (2区間)', points: 10 },
+            { id: 'rec-s3', date: '2026-06-25', category: 'JALカード', memo: '6月決済分', points: 10 },
+            { id: 'rec-s4', date: '2026-07-25', category: 'JALカード', memo: '7月決済分', points: 15 },
+            { id: 'rec-s5', date: '2026-08-12', category: '国内線搭乗', memo: '羽田-那覇 往復 (2区間)', points: 10 },
+            { id: 'rec-s6', date: '2026-08-25', category: '定例一括', memo: '8月定例獲得分', points: 14 },
+            { id: 'rec-s7', date: '2026-09-25', category: '定例一括', memo: '9月定例獲得分', points: 14 },
+            { id: 'rec-s8', date: '2026-10-18', category: '国際線搭乗', memo: '羽田-バンコク 往復', points: 25 },
+            { id: 'rec-s9', date: '2026-10-25', category: '定例一括', memo: '10月定例獲得分', points: 14 }
+        ];
+
+        let records = [];
+        let routineItems = [];
+        let categories = [];
+        let paceMode = '6m';
+        let gasWebAppUrl = '';
+        let predictionChartInstance = null;
+        let editingCategoryId = null;
+        let confirmCallback = null;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            let bgClass = 'bg-slate-900 text-white';
+            if (type === 'success') bgClass = 'bg-emerald-600 text-white';
+            if (type === 'error') bgClass = 'bg-red-600 text-white';
+            if (type === 'info') bgClass = 'bg-slate-800 text-white';
+
+            toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center space-x-2 pointer-events-auto transition-all duration-300 border border-white/10`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            }, 2800);
+        };
+
+        window.openModal = function(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            if (modalId === 'categoryMasterModal') renderCategoryList();
+            if (modalId === 'masterRoutineModal') renderRoutineMasterList();
+            if (modalId === 'gasSettingsModal') {
+                document.getElementById('gasWebAppUrlInput').value = gasWebAppUrl || '';
+            }
+            el.classList.remove('hidden');
+        };
+
+        window.closeModal = function(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add('hidden');
+        };
+
+        window.showCustomConfirm = function(title, message, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirmDialog').classList.remove('hidden');
+        };
+
+        window.closeConfirmDialog = function() {
+            document.getElementById('confirmDialog').classList.add('hidden');
+            confirmCallback = null;
+        };
+
+        window.executeConfirmCallback = function() {
+            document.getElementById('confirmDialog').classList.add('hidden');
+            if (typeof confirmCallback === 'function') {
+                const cb = confirmCallback;
+                confirmCallback = null;
+                cb();
+            }
+        };
+
+        function initData() {
+            try {
+                const sCat = localStorage.getItem(STORAGE_KEY_CATEGORIES);
+                categories = sCat ? JSON.parse(sCat) : [...DEFAULT_CATEGORIES];
+                if (!Array.isArray(categories) || categories.length === 0) categories = [...DEFAULT_CATEGORIES];
+
+                const sRec = localStorage.getItem(STORAGE_KEY_RECORDS);
+                records = sRec ? JSON.parse(sRec) : [...SAMPLE_RECORDS];
+                if (!Array.isArray(records)) records = [...SAMPLE_RECORDS];
+
+                const sRout = localStorage.getItem(STORAGE_KEY_ROUTINES);
+                routineItems = sRout ? JSON.parse(sRout) : [...DEFAULT_ROUTINES];
+                if (!Array.isArray(routineItems)) routineItems = [...DEFAULT_ROUTINES];
+
+                const sMode = localStorage.getItem(STORAGE_KEY_PACE_MODE);
+                if (sMode && ['3m', '6m', 'all', 'routine_plus'].includes(sMode)) {
+                    paceMode = sMode;
+                }
+
+                const sGas = localStorage.getItem(STORAGE_KEY_GAS_URL);
+                if (sGas) gasWebAppUrl = sGas;
+            } catch (e) {
+                console.error('Data load error:', e);
+                categories = [...DEFAULT_CATEGORIES];
+                records = [...SAMPLE_RECORDS];
+                routineItems = [...DEFAULT_ROUTINES];
+            }
+        }
+
+        function saveAllAndRefresh() {
+            localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categories));
+            localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+            localStorage.setItem(STORAGE_KEY_ROUTINES, JSON.stringify(routineItems));
+            refreshCategorySelectDropdowns();
+            renderCategoryList();
+            renderRoutineMasterList();
+            updateDashboard();
+            window.renderTable();
+            updateChart();
+        }
+
+        window.loadSampleData = function() {
+            window.showCustomConfirm(
+                'サンプルデータの投入',
+                'テスト用の積算履歴データ（9件・合計432 LSP）を読み込みますか？（現在の履歴に追加されます）',
+                () => {
+                    const existingIds = new Set(records.map(r => r.id));
+                    SAMPLE_RECORDS.forEach(sr => {
+                        if (!existingIds.has(sr.id)) {
+                            records.push({ ...sr });
+                        } else {
+                            records.push({ ...sr, id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) });
+                        }
+                    });
+                    saveAllAndRefresh();
+                    window.showToast('サンプルデータを投入しました！', 'success');
+                }
+            );
+        };
+
+        function getCategoryColorClass(catName) {
+            const cat = categories.find(c => c.name === catName);
+            const color = cat ? cat.color : 'slate';
+            switch (color) {
+                case 'red': return 'bg-red-500/15 text-red-400 border border-red-500/30';
+                case 'blue': return 'bg-blue-500/15 text-blue-400 border border-blue-500/30';
+                case 'amber': return 'bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                case 'purple': return 'bg-purple-500/15 text-purple-400 border border-purple-500/30';
+                case 'emerald': return 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                default: return 'bg-slate-500/15 text-slate-400 border border-slate-500/30';
+            }
+        }
+
+        function refreshCategorySelectDropdowns() {
+            const inputCategory = document.getElementById('inputCategory');
+            const newRoutineCategory = document.getElementById('newRoutineCategory');
+            const filterCategory = document.getElementById('filterCategory');
+            if (!inputCategory || !newRoutineCategory || !filterCategory) return;
+
+            const prevInput = inputCategory.value;
+            const prevFilter = filterCategory.value;
+
+            const optionsHtml = categories.map(cat =>
+                `<option value="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</option>`
+            ).join('');
+
+            inputCategory.innerHTML = optionsHtml;
+            if (categories.some(c => c.name === prevInput)) inputCategory.value = prevInput;
+
+            newRoutineCategory.innerHTML = optionsHtml;
+
+            filterCategory.innerHTML = `<option value="ALL">すべてのカテゴリ</option>` + optionsHtml;
+            filterCategory.value = categories.some(c => c.name === prevFilter) ? prevFilter : 'ALL';
+        }
+
+        function renderCategoryList() {
+            const container = document.getElementById('categoryItemList');
+            const badge = document.getElementById('categoryCountBadge');
+            if (!container || !badge) return;
+
+            badge.textContent = `${categories.length}件`;
+            container.innerHTML = categories.map(cat => {
+                const badgeClass = getCategoryColorClass(cat.name);
+                return `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+                        <span class="inline-block px-2.5 py-1 rounded-md font-bold ${badgeClass}">
+                            ${escapeHtml(cat.name)}
+                        </span>
+                        <div class="flex items-center space-x-1">
+                            <button type="button" onclick="window.openCategoryEdit('${cat.id}')" class="px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 font-semibold cursor-pointer">
+                                編集
+                            </button>
+                            <button type="button" onclick="window.deleteCategory('${cat.id}')" class="px-2 py-1 rounded bg-slate-100 border border-slate-200 text-red-500 hover:bg-red-50 font-semibold cursor-pointer">
+                                削除
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        window.handleAddCategorySubmit = function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newCategoryName');
+            const colorSelect = document.getElementById('newCategoryColor');
+            const name = nameInput.value.trim();
+            const color = colorSelect.value;
+
+            if (!name) return;
+            if (categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                window.showToast('同じ名前のカテゴリが既に存在します', 'error');
+                return;
+            }
+
+            categories.push({ id: 'cat-' + Date.now(), name, color });
+            nameInput.value = '';
+            saveAllAndRefresh();
+            sendToGAS({ action: 'sync_categories', categories });
+            window.showToast(`カテゴリ「${name}」を追加しました`, 'success');
+        };
+
+        window.openCategoryEdit = function(id) {
+            const cat = categories.find(c => c.id === id);
+            if (!cat) return;
+            editingCategoryId = id;
+            document.getElementById('renameCategoryInput').value = cat.name;
+            document.getElementById('renameCategoryColor').value = cat.color || 'slate';
+            document.getElementById('renameCategoryModal').classList.remove('hidden');
+        };
+
+        window.saveCategoryEdit = function() {
+            if (!editingCategoryId) return;
+            const cat = categories.find(c => c.id === editingCategoryId);
+            const newName = document.getElementById('renameCategoryInput').value.trim();
+            const newColor = document.getElementById('renameCategoryColor').value;
+
+            if (!cat || !newName) return;
+            const oldName = cat.name;
+
+            if (oldName !== newName) {
+                records.forEach(r => { if (r.category === oldName) r.category = newName; });
+                routineItems.forEach(rt => { if (rt.category === oldName) rt.category = newName; });
+                cat.name = newName;
+            }
+            cat.color = newColor;
+
+            editingCategoryId = null;
+            window.closeModal('renameCategoryModal');
+            saveAllAndRefresh();
+            sendToGAS({ action: 'sync_categories', categories });
+            window.showToast('カテゴリを更新しました', 'success');
+        };
+
+        window.deleteCategory = function(id) {
+            const cat = categories.find(c => c.id === id);
+            if (!cat) return;
+            if (categories.length <= 1) {
+                window.showToast('カテゴリは最低1件必要です', 'error');
+                return;
+            }
+
+            window.showCustomConfirm(
+                'カテゴリの削除',
+                `カテゴリ「${cat.name}」を削除しますか？（使用中の履歴データは「その他」へ引き継がれます）`,
+                () => {
+                    categories = categories.filter(c => c.id !== id);
+                    if (!categories.some(c => c.name === 'その他')) {
+                        categories.push({ id: 'cat-fallback', name: 'その他', color: 'slate' });
+                    }
+                    records.forEach(r => { if (r.category === cat.name) r.category = 'その他'; });
+                    routineItems.forEach(rt => { if (rt.category === cat.name) rt.category = 'その他'; });
+
+                    saveAllAndRefresh();
+                    sendToGAS({ action: 'sync_categories', categories });
+                    window.showToast(`カテゴリ「${cat.name}」を削除しました`, 'info');
+                }
+            );
+        };
+
+        function getTotalPoints() {
+            const sum = records.reduce((acc, r) => acc + (Number(r.points) || 0), 0);
+            return Math.round(sum * 10) / 10;
+        }
+
+        function getRoutineMonthlyTotal() {
+            const sum = routineItems
+                .filter(i => i.enabled !== false)
+                .reduce((acc, item) => acc + (Number(item.points) || 0), 0);
+            return Math.round(sum * 10) / 10;
+        }
+
+        function calculateCumulativePoints() {
+            const sorted = [...records].sort((a, b) => {
+                const diff = new Date(a.date) - new Date(b.date);
+                if (diff !== 0) return diff;
+                return String(a.id).localeCompare(String(b.id));
+            });
+            let running = 0;
+            return sorted.map(r => {
+                const pts = Number(r.points) || 0;
+                running += pts;
+                return {
+                    ...r,
+                    points: pts,
+                    cumulative: Math.round(running * 10) / 10
+                };
+            });
+        }
+
+        function getMonthlyAggregatedRecords() {
+            const monthlyMap = new Map();
+            const sorted = [...records].sort((a, b) => new Date(a.date) - new Date(b.date));
+            sorted.forEach(rec => {
+                if (!rec.date) return;
+                if (rec.memo && (rec.memo.includes('持ち越し') || rec.memo.includes('開始時残高'))) return;
+                const ym = String(rec.date).substring(0, 7);
+                monthlyMap.set(ym, (monthlyMap.get(ym) || 0) + (Number(rec.points) || 0));
+            });
+
+            if (monthlyMap.size === 0 && sorted.length > 0) {
+                sorted.forEach(rec => {
+                    if (!rec.date) return;
+                    const ym = String(rec.date).substring(0, 7);
+                    monthlyMap.set(ym, (monthlyMap.get(ym) || 0) + (Number(rec.points) || 0));
+                });
+            }
+            return monthlyMap;
+        }
+
+        function calculateHistoricalPaces() {
+            const monthlyMap = getMonthlyAggregatedRecords();
+            const months = Array.from(monthlyMap.keys()).sort();
+            const values = months.map(m => monthlyMap.get(m));
+            const routineSum = getRoutineMonthlyTotal();
+            const fallback = routineSum > 0 ? routineSum : 10;
+
+            if (values.length === 0) {
+                return { pace3m: fallback, pace6m: fallback, paceAll: fallback };
+            }
+
+            const allSum = values.reduce((a, b) => a + b, 0);
+            const paceAll = Math.round((allSum / values.length) * 10) / 10;
+
+            const last3 = values.slice(-3);
+            const pace3m = Math.round((last3.reduce((a, b) => a + b, 0) / last3.length) * 10) / 10;
+
+            const last6 = values.slice(-6);
+            const pace6m = Math.round((last6.reduce((a, b) => a + b, 0) / last6.length) * 10) / 10;
+
+            return {
+                pace3m: pace3m > 0 ? pace3m : fallback,
+                pace6m: pace6m > 0 ? pace6m : fallback,
+                paceAll: paceAll > 0 ? paceAll : fallback
+            };
+        }
+
+        function getEffectiveMonthlyPace() {
+            const paces = calculateHistoricalPaces();
+            const routineSum = getRoutineMonthlyTotal();
+            switch (paceMode) {
+                case '3m': return paces.pace3m;
+                case '6m': return paces.pace6m;
+                case 'all': return paces.paceAll;
+                case 'routine_plus': return Math.round((paces.pace6m + routineSum) * 10) / 10;
+                default: return paces.pace6m;
+            }
+        }
+
+        function getPaceDescription() {
+            switch (paceMode) {
+                case '3m': return '（直近3ヶ月の積算実績平均から算出）';
+                case '6m': return '（直近6ヶ月の積算実績平均から算出）';
+                case 'all': return '（全期間の積算実績平均から算出）';
+                case 'routine_plus': return '（直近6ヶ月実績平均 ＋ 定例マスタ合計で算出）';
+                default: return '';
+            }
+        }
+
+        function predictCompletionDate(targetLSP = 1500) {
+            const currentTotal = getTotalPoints();
+            if (currentTotal >= targetLSP) {
+                return { reached: true, dateText: '1,500 LSP 達成済み！ 🎉' };
+            }
+            const pace = getEffectiveMonthlyPace();
+            if (pace <= 0) {
+                return { reached: false, dateText: '履歴または定例を追加してください' };
+            }
+            const remaining = targetLSP - currentTotal;
+            const monthsNeeded = Math.ceil(remaining / pace);
+            const now = new Date();
+            const targetDate = new Date(now.getFullYear(), now.getMonth() + monthsNeeded, 1);
+            const year = targetDate.getFullYear();
+            const month = targetDate.getMonth() + 1;
+            const yearsPart = Math.floor(monthsNeeded / 12);
+            const remMonths = monthsNeeded % 12;
+            const spanStr = yearsPart > 0 ? `約${yearsPart}年${remMonths}ヶ月後` : `${monthsNeeded}ヶ月後`;
+
+            return {
+                reached: false,
+                monthsNeeded,
+                dateText: `${year}年${month}月頃 (${spanStr})`
+            };
+        }
+
+        window.setPaceMode = function(mode) {
+            paceMode = mode;
+            localStorage.setItem(STORAGE_KEY_PACE_MODE, mode);
+
+            const btnIds = {
+                '3m': 'paceMode3mBtn',
+                '6m': 'paceMode6mBtn',
+                'all': 'paceModeAllBtn',
+                'routine_plus': 'paceModeRoutinePlusBtn'
+            };
+
+            Object.entries(btnIds).forEach(([key, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (key === mode) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-white jal-gradient shadow-xs transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer';
+                }
+            });
+
+            updateDashboard();
+            updateChart();
+        };
+
+        function updateDashboard() {
+            const total = getTotalPoints();
+            const TARGET = 1500;
+            const remaining = Math.max(0, Math.round((TARGET - total) * 10) / 10);
+            const progress = Math.min(100, (total / TARGET) * 100);
+
+            document.getElementById('currentPointsDisplay').textContent = total.toLocaleString();
+            document.getElementById('remainingPointsText').textContent = remaining.toLocaleString();
+            document.getElementById('progressPercentageText').textContent = progress.toFixed(1) + '%';
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            const routineSum = getRoutineMonthlyTotal();
+            document.getElementById('routineMonthlyPace').textContent = routineSum;
+
+            const paces = calculateHistoricalPaces();
+            document.getElementById('btnPace3mVal').textContent = paces.pace3m;
+            document.getElementById('btnPace6mVal').textContent = paces.pace6m;
+            document.getElementById('btnPaceAllVal').textContent = paces.paceAll;
+            document.getElementById('btnPaceRoutinePlusVal').textContent = Math.round((paces.pace6m + routineSum) * 10) / 10;
+
+            const effectivePace = getEffectiveMonthlyPace();
+            document.getElementById('recentAvgPace').textContent = effectivePace;
+            document.getElementById('activePaceRateText').textContent = effectivePace;
+            document.getElementById('activePaceDescription').textContent = getPaceDescription();
+
+            const prediction = predictCompletionDate(TARGET);
+            document.getElementById('predictedTargetDate').textContent = prediction.dateText;
+            document.getElementById('chartGoalDateTag').textContent = prediction.dateText;
+
+            const tierBadge = document.getElementById('tierBadge');
+            const eliteStatus = document.getElementById('eliteBadgeStatus');
+            const jgcStatus = document.getElementById('jgcBadgeStatus');
+
+            if (total >= 250) {
+                eliteStatus.textContent = total >= 500 ? 'Elite Plus 達成' : 'Elite 達成';
+                eliteStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+            } else {
+                eliteStatus.textContent = `あと ${Math.ceil(250 - total)} LSP`;
+                eliteStatus.className = 'font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-500';
+            }
+
+            if (total >= 6000) {
+                tierBadge.textContent = '★5 JGC Five Star';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-amber-400 border border-amber-400/50';
+            } else if (total >= 3000) {
+                tierBadge.textContent = '★4 JGC Four Star';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-400/40';
+            } else if (total >= 1500) {
+                tierBadge.textContent = '★3 JGC Three Star';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-jal-red border border-red-400/40';
+                jgcStatus.textContent = '達成済 🎉';
+                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+            } else if (total >= 500) {
+                tierBadge.textContent = '★2 JMB Elite Plus';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-400/40';
+                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+            } else if (total >= 250) {
+                tierBadge.textContent = '★1 JMB Elite';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-400/40';
+                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+            } else {
+                tierBadge.textContent = 'JMB 会員';
+                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
+                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+            }
+
+            if (records.length > 0) {
+                const sorted = [...records].sort((a, b) => new Date(b.date) - new Date(a.date));
+                document.getElementById('lastUpdatedDate').textContent = `最終記録日: ${sorted[0].date}`;
+            } else {
+                document.getElementById('lastUpdatedDate').textContent = '履歴なし';
+            }
+        }
+
+        function updateChart() {
+            const canvas = document.getElementById('predictionChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const ctx = canvas.getContext('2d');
+
+            const isLightMode = document.body.classList.contains('theme-light') || document.body.classList.contains('theme-neumorphism');
+            const isLuxury = document.body.classList.contains('theme-luxury');
+            const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
+            const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
+            const actualLineColor = isLightMode ? '#c00000' : '#f43f5e';
+            const actualFillColor = isLightMode ? 'rgba(192, 0, 0, 0.10)' : 'rgba(244, 63, 94, 0.15)';
+            const forecastLineColor = isLightMode ? '#ef4444' : '#fb923c';
+            const targetLineColor = isLuxury ? '#d4af37' : (isLightMode ? '#d97706' : '#fbbf24');
+
+            const TARGET_LSP = 1500;
+            const currentTotal = getTotalPoints();
+            const monthlyPace = getEffectiveMonthlyPace();
+
+            const sortedRecords = [...records].sort((a, b) => new Date(a.date) - new Date(b.date));
+            const monthlyCumMap = new Map();
+            let runningSum = 0;
+
+            sortedRecords.forEach(rec => {
+                if (!rec.date) return;
+                const ym = String(rec.date).substring(0, 7);
+                runningSum += Number(rec.points) || 0;
+                monthlyCumMap.set(ym, Math.round(runningSum * 10) / 10);
+            });
+
+            const labels = [];
+            const actualData = [];
+            const forecastData = [];
+            const targetLineData = [];
+
+            for (const [ym, total] of monthlyCumMap.entries()) {
+                labels.push(ym);
+                actualData.push(total);
+                forecastData.push(null);
+            }
+
+            const now = new Date();
+            const currentYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            let lastLabel = labels[labels.length - 1] || currentYM;
+            let currentAccum = currentTotal;
+
+            if (labels.length === 0) {
+                labels.push(currentYM);
+                actualData.push(currentTotal);
+                forecastData.push(currentTotal);
+            } else {
+                forecastData[forecastData.length - 1] = actualData[actualData.length - 1];
+            }
+
+            let [curYear, curMonth] = lastLabel.split('-').map(Number);
+            const maxProjectionMonths = 60;
+
+            for (let i = 1; i <= maxProjectionMonths; i++) {
+                curMonth++;
+                if (curMonth > 12) {
+                    curMonth = 1;
+                    curYear++;
+                }
+                const nextYM = `${curYear}-${String(curMonth).padStart(2, '0')}`;
+                currentAccum += monthlyPace;
+
+                labels.push(nextYM);
+                actualData.push(null);
+                forecastData.push(Math.round(currentAccum * 10) / 10);
+
+                if (currentAccum >= TARGET_LSP + monthlyPace * 2 && i >= 6) {
+                    break;
+                }
+            }
+
+            for (let i = 0; i < labels.length; i++) {
+                targetLineData.push(TARGET_LSP);
+            }
+
+            if (predictionChartInstance) {
+                predictionChartInstance.destroy();
+            }
+
+            predictionChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: '実績累計 LSP',
+                            data: actualData,
+                            borderColor: actualLineColor,
+                            backgroundColor: actualFillColor,
+                            borderWidth: 3,
+                            pointBackgroundColor: actualLineColor,
+                            pointRadius: 4,
+                            fill: true,
+                            tension: 0.2
+                        },
+                        {
+                            label: `将来予測 (${monthlyPace} LSP/月ペース)`,
+                            data: forecastData,
+                            borderColor: forecastLineColor,
+                            borderWidth: 2.5,
+                            borderDash: [6, 4],
+                            pointBackgroundColor: forecastLineColor,
+                            pointRadius: 2.5,
+                            fill: false,
+                            tension: 0.1
+                        },
+                        {
+                            label: 'JGC基準 (1,500 LSP)',
+                            data: targetLineData,
+                            borderColor: targetLineColor,
+                            borderWidth: 2,
+                            borderDash: [3, 3],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                boxWidth: 14,
+                                color: chartTextColor,
+                                font: { size: 11, weight: 'bold' }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.parsed.y !== null) {
+                                        return `${context.dataset.label}: ${context.parsed.y.toLocaleString()} LSP`;
+                                    }
+                                    return null;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: chartTextColor },
+                            grid: { color: chartGridColor }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: 1650,
+                            ticks: {
+                                color: chartTextColor,
+                                callback: val => `${val} LSP`
+                            },
+                            grid: { color: chartGridColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.renderTable = function() {
+            const tbody = document.getElementById('historyTableBody');
+            const emptyState = document.getElementById('emptyTableState');
+            if (!tbody || !emptyState) return;
+
+            const keyword = (document.getElementById('filterKeyword')?.value || '').toLowerCase().trim();
+            const catFilter = document.getElementById('filterCategory')?.value || 'ALL';
+
+            const allWithCumulative = calculateCumulativePoints().reverse();
+            const filtered = allWithCumulative.filter(item => {
+                const matchKw = !keyword ||
+                    (item.memo && item.memo.toLowerCase().includes(keyword)) ||
+                    (item.category && item.category.toLowerCase().includes(keyword)) ||
+                    (item.date && item.date.includes(keyword));
+                const matchCat = catFilter === 'ALL' || item.category === catFilter;
+                return matchKw && matchCat;
+            });
+
+            document.getElementById('recordCountBadge').textContent = `${records.length}件`;
+            document.getElementById('visibleRecordCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map(item => {
+                const catClass = getCategoryColorClass(item.category);
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-3 px-3 font-mono text-slate-600 whitespace-nowrap">${escapeHtml(item.date)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold ${catClass}">
+                                ${escapeHtml(item.category)}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-slate-800 font-medium">${escapeHtml(item.memo || '-')}</td>
+                        <td class="py-3 px-3 text-right font-extrabold text-jal-red whitespace-nowrap">+${Number(item.points).toLocaleString()}</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-700 whitespace-nowrap">${Number(item.cumulative).toLocaleString()}</td>
+                        <td class="py-3 px-2 text-center whitespace-nowrap">
+                            <button type="button" onclick="window.deleteRecord('${item.id}')" title="この履歴を削除" class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            refreshIcons();
+        };
+
+        window.handleAddRecordSubmit = function(e) {
+            e.preventDefault();
+            const date = document.getElementById('inputDate').value;
+            const category = document.getElementById('inputCategory').value || 'その他';
+            const points = parseFloat(document.getElementById('inputPoints').value);
+            const memo = document.getElementById('inputMemo').value.trim();
+
+            if (!date || isNaN(points) || points <= 0) {
+                window.showToast('日付と正しい獲得LSPを入力してください', 'error');
+                return;
+            }
+
+            const newRec = {
+                id: 'rec-' + Date.now(),
+                date,
+                category,
+                memo,
+                points
+            };
+
+            records.push(newRec);
+            document.getElementById('filterCategory').value = 'ALL';
+            document.getElementById('filterKeyword').value = '';
+
+            saveAllAndRefresh();
+            sendToGAS({
+                action: 'add_record',
+                record: { id: newRec.id, date: newRec.date, category: newRec.category, points: newRec.points, note: newRec.memo }
+            });
+
+            document.getElementById('inputPoints').value = '';
+            document.getElementById('inputMemo').value = '';
+            window.showToast(`履歴に追加しました (+${points} LSP)`, 'success');
+        };
+
+        window.handleSaveInitialBalance = function() {
+            const input = document.getElementById('initialBalanceInput');
+            const val = parseFloat(input.value);
+            if (isNaN(val) || val <= 0) {
+                window.showToast('正の初期LSP数を入力してください', 'error');
+                return;
+            }
+
+            const initRec = {
+                id: 'rec-init-' + Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                category: 'その他',
+                memo: '過去累計LSP持ち越し分',
+                points: val
+            };
+
+            records.push(initRec);
+            document.getElementById('filterCategory').value = 'ALL';
+            document.getElementById('filterKeyword').value = '';
+            input.value = '';
+
+            saveAllAndRefresh();
+            sendToGAS({
+                action: 'add_record',
+                record: { id: initRec.id, date: initRec.date, category: initRec.category, points: initRec.points, note: initRec.memo }
+            });
+            window.showToast(`初期保有LSP (+${val} LSP) を登録しました！`, 'success');
+        };
+
+        window.deleteRecord = function(id) {
+            const target = records.find(r => r.id === id);
+            if (!target) return;
+            window.showCustomConfirm(
+                '積算履歴の削除',
+                `${target.date}「${target.category} (+${target.points} LSP)」の記録を削除しますか？`,
+                () => {
+                    records = records.filter(r => r.id !== id);
+                    saveAllAndRefresh();
+                    sendToGAS({ action: 'delete_record', id });
+                    window.showToast('履歴を削除しました', 'info');
+                }
+            );
+        };
+
+        window.handleClearAllRecords = function() {
+            if (records.length === 0) {
+                window.showToast('削除する履歴がありません', 'info');
+                return;
+            }
+            window.showCustomConfirm(
+                '全履歴のリセット',
+                '登録されているすべてのポイント積算履歴を消去しますか？',
+                () => {
+                    records = [];
+                    saveAllAndRefresh();
+                    window.showToast('すべての積算履歴をリセットしました', 'info');
+                }
+            );
+        };
+
+        function renderRoutineMasterList() {
+            const container = document.getElementById('routineMasterList');
+            const countEl = document.getElementById('routineItemsCount');
+            if (!container || !countEl) return;
+
+            countEl.textContent = `${routineItems.length}項目`;
+            if (routineItems.length === 0) {
+                container.innerHTML = '<div class="text-xs text-slate-400 p-4 text-center">定例項目がありません。下から追加してください。</div>';
+                return;
+            }
+
+            container.innerHTML = routineItems.map(item => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+                    <label class="flex items-center space-x-2.5 cursor-pointer flex-1">
+                        <input type="checkbox" ${item.enabled !== false ? 'checked' : ''} onchange="window.toggleRoutineEnable('${item.id}')" class="w-4 h-4 rounded accent-jal-red cursor-pointer">
+                        <div>
+                            <div class="font-bold text-slate-800">${escapeHtml(item.name)}</div>
+                            <div class="text-[11px] text-slate-500">${escapeHtml(item.category)}</div>
+                        </div>
+                    </label>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-black text-jal-red bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">+${item.points} LSP</span>
+                        <button type="button" onclick="window.deleteRoutineMasterItem('${item.id}')" class="p-1.5 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        window.toggleRoutineEnable = function(id) {
+            const item = routineItems.find(r => r.id === id);
+            if (item) {
+                item.enabled = !item.enabled;
+                saveAllAndRefresh();
+                sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+            }
+        };
+
+        window.deleteRoutineMasterItem = function(id) {
+            routineItems = routineItems.filter(r => r.id !== id);
+            saveAllAndRefresh();
+            sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+            window.showToast('定例項目を削除しました', 'info');
+        };
+
+        window.handleAddRoutineMasterSubmit = function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('newRoutineName');
+            const catSelect = document.getElementById('newRoutineCategory');
+            const ptsInput = document.getElementById('newRoutinePoints');
+
+            const name = nameInput.value.trim();
+            const category = catSelect.value || '定例一括';
+            const points = parseFloat(ptsInput.value);
+
+            if (!name || isNaN(points) || points <= 0) return;
+
+            routineItems.push({
+                id: 'r-' + Date.now(),
+                name,
+                category,
+                points,
+                enabled: true
+            });
+
+            nameInput.value = '';
+            ptsInput.value = '';
+            saveAllAndRefresh();
+            sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+            window.showToast(`定例項目「${name}」を追加しました`, 'success');
+        };
+
+        window.openBatchRoutineModal = function() {
+            const modal = document.getElementById('batchRoutineModal');
+            const dateInput = document.getElementById('batchDateInput');
+            const listContainer = document.getElementById('batchItemsCheckboxList');
+
+            dateInput.value = new Date().toISOString().split('T')[0];
+            const enabledItems = routineItems.filter(r => r.enabled !== false);
+
+            if (enabledItems.length === 0) {
+                listContainer.innerHTML = '<p class="text-xs text-slate-400 p-3 text-center">有効な定例項目がありません。「定例マスタを編集」から追加してください。</p>';
+                document.getElementById('batchTotalPreview').textContent = '+0 LSP';
+            } else {
+                listContainer.innerHTML = enabledItems.map(item => `
+                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-100 border border-slate-200 cursor-pointer hover:bg-slate-200">
+                        <div class="flex items-center space-x-2.5">
+                            <input type="checkbox" value="${item.id}" checked onchange="window.calcBatchPreview()" class="batch-checkbox w-4 h-4 rounded accent-jal-red cursor-pointer">
+                            <div>
+                                <div class="font-bold text-slate-800">${escapeHtml(item.name)}</div>
+                                <div class="text-[10px] text-slate-400">${escapeHtml(item.category)}</div>
+                            </div>
+                        </div>
+                        <span class="font-extrabold text-jal-red">+${item.points} LSP</span>
+                    </label>
+                `).join('');
+                window.calcBatchPreview();
+            }
+
+            modal.classList.remove('hidden');
+        };
+
+        window.calcBatchPreview = function() {
+            const checked = document.querySelectorAll('.batch-checkbox:checked');
+            let sum = 0;
+            checked.forEach(cb => {
+                const found = routineItems.find(r => r.id === cb.value);
+                if (found) sum += Number(found.points) || 0;
+            });
+            document.getElementById('batchTotalPreview').textContent = `+${Math.round(sum * 10) / 10} LSP`;
+        };
+
+        window.executeBatchRoutine = function() {
+            const dateVal = document.getElementById('batchDateInput').value;
+            if (!dateVal) {
+                window.showToast('計上する日付を選択してください', 'error');
+                return;
+            }
+
+            const checked = document.querySelectorAll('.batch-checkbox:checked');
+            if (checked.length === 0) {
+                window.showToast('一括登録する項目を1つ以上選択してください', 'error');
+                return;
+            }
+
+            const newEntries = [];
+            checked.forEach(cb => {
+                const item = routineItems.find(r => r.id === cb.value);
+                if (item) {
+                    newEntries.push({
+                        id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        date: dateVal,
+                        category: item.category || '定例一括',
+                        memo: `[定例一括] ${item.name}`,
+                        points: Number(item.points)
+                    });
+                }
+            });
+
+            records.push(...newEntries);
+            document.getElementById('filterCategory').value = 'ALL';
+            document.getElementById('filterKeyword').value = '';
+
+            window.closeModal('batchRoutineModal');
+            saveAllAndRefresh();
+
+            sendToGAS({
+                action: 'bulk_add_records',
+                records: newEntries.map(r => ({
+                    id: r.id,
+                    date: r.date,
+                    category: r.category,
+                    points: r.points,
+                    note: r.memo
+                }))
+            });
+
+            const totalPts = newEntries.reduce((a, b) => a + b.points, 0);
+            window.showToast(`${newEntries.length}件 (合計 +${totalPts} LSP) を一括登録しました！`, 'success');
+        };
+
+        window.copySpreadsheetTsv = function() {
+            if (records.length === 0) {
+                window.showToast('コピーする履歴データがありません', 'error');
+                return;
+            }
+            const sorted = calculateCumulativePoints();
+            const headers = ['日付', 'カテゴリ', '内容・メモ', '獲得LSP', '累計LSP'];
+            const rows = sorted.map(r => [
+                r.date,
+                r.category,
+                (r.memo || '').replace(/\t|\n/g, ' '),
+                r.points,
+                r.cumulative
+            ]);
+            const tsv = [headers.join('\t'), ...rows.map(row => row.join('\t'))].join('\n');
+
+            const ta = document.createElement('textarea');
+            ta.value = tsv;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                window.showToast('スプレッドシート貼り付け用データをコピーしました！', 'success');
+            } catch (e) {
+                window.showToast('コピーに失敗しました', 'error');
+            }
+            document.body.removeChild(ta);
+        };
+
+        window.exportCsv = function() {
+            if (records.length === 0) {
+                window.showToast('出力する履歴データがありません', 'error');
+                return;
+            }
+            const sorted = calculateCumulativePoints();
+            const headers = '日付,カテゴリ,内容,獲得LSP,累計LSP';
+            const rows = sorted.map(r => {
+                const safeMemo = `"${String(r.memo || '').replace(/"/g, '""')}"`;
+                return `${r.date},${r.category},${safeMemo},${r.points},${r.cumulative}`;
+            });
+            const csv = '\uFEFF' + [headers, ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `JAL_LSP_History_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.showToast('CSVファイルをダウンロードしました', 'success');
+        };
+
+        window.importCsv = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const lines = String(e.target.result).split(/\r\n|\n/).filter(l => l.trim().length > 0);
+                    if (lines.length <= 1) {
+                        window.showToast('CSV内に有効なデータ行がありません', 'error');
+                        return;
+                    }
+                    const imported = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].split(',');
+                        if (cols.length >= 4) {
+                            imported.push({
+                                id: 'csv-' + Date.now() + '-' + i,
+                                date: cols[0].replace(/"/g, '').trim(),
+                                category: cols[1].replace(/"/g, '').trim() || 'その他',
+                                memo: cols[2].replace(/"/g, '').trim(),
+                                points: parseFloat(cols[3].replace(/"/g, '')) || 0
+                            });
+                        }
+                    }
+                    if (imported.length > 0) {
+                        records.push(...imported);
+                        saveAllAndRefresh();
+                        window.showToast(`${imported.length}件の履歴をCSVから読み込みました！`, 'success');
+                    }
+                } catch (err) {
+                    window.showToast('CSVの読み込みに失敗しました', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file, 'utf-8');
+        };
+
+        function updateGasStatusIndicator() {
+            const dot = document.getElementById('gasStatusDot');
+            if (!dot) return;
+            dot.className = (gasWebAppUrl && gasWebAppUrl.startsWith('https://'))
+                ? 'w-2 h-2 rounded-full bg-emerald-500'
+                : 'w-2 h-2 rounded-full bg-slate-400';
+        }
+
+        async function sendToGAS(payload) {
+            if (!gasWebAppUrl || !gasWebAppUrl.startsWith('https://')) return;
+            try {
+                await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.warn('GAS POST sync warning:', err);
+            }
+        }
+
+        window.saveGasUrl = function() {
+            const url = document.getElementById('gasWebAppUrlInput').value.trim();
+            gasWebAppUrl = url;
+            localStorage.setItem(STORAGE_KEY_GAS_URL, gasWebAppUrl);
+            updateGasStatusIndicator();
+            window.closeModal('gasSettingsModal');
+            window.showToast(url ? 'GASウェブアプリURLを保存しました' : 'GAS連携URLをクリアしました', 'success');
+        };
+
+        window.clearGasUrl = function() {
+            gasWebAppUrl = '';
+            localStorage.removeItem(STORAGE_KEY_GAS_URL);
+            document.getElementById('gasWebAppUrlInput').value = '';
+            updateGasStatusIndicator();
+            window.showToast('GAS連携を解除しました', 'info');
+        };
+
+        window.fetchFromGAS = async function() {
+            const inputVal = document.getElementById('gasWebAppUrlInput').value.trim();
+            if (inputVal) {
+                gasWebAppUrl = inputVal;
+                localStorage.setItem(STORAGE_KEY_GAS_URL, gasWebAppUrl);
+                updateGasStatusIndicator();
+            }
+            if (!gasWebAppUrl || !gasWebAppUrl.startsWith('https://')) {
+                window.showToast('有効なGASウェブアプリURLを入力してください', 'error');
+                return;
+            }
+            window.showToast('スプレッドシートからデータを読込中...', 'info');
+            try {
+                const res = await fetch(gasWebAppUrl);
+                const data = await res.json();
+                if (Array.isArray(data.categories) && data.categories.length > 0) {
+                    categories = data.categories.map((c, i) => ({
+                        id: c.id || `cat-g-${i}`,
+                        name: String(c.name || 'その他'),
+                        color: c.color || 'slate'
+                    }));
+                }
+                if (Array.isArray(data.recurring) && data.recurring.length > 0) {
+                    routineItems = data.recurring.map((r, i) => ({
+                        id: r.id || `r-g-${i}`,
+                        name: String(r.name || '定例項目'),
+                        category: String(r.category || '定例一括'),
+                        points: Number(r.points) || 1,
+                        enabled: r.enabled !== false && r.enabled !== 'FALSE'
+                    }));
+                }
+                if (Array.isArray(data.records)) {
+                    records = data.records.map((r, i) => ({
+                        id: r.id || `rec-g-${i}`,
+                        date: r.date ? String(r.date).substring(0, 10) : new Date().toISOString().split('T')[0],
+                        category: String(r.category || 'その他'),
+                        memo: String(r.note !== undefined ? r.note : (r.memo || '')),
+                        points: Number(r.points) || 0
+                    }));
+                }
+                saveAllAndRefresh();
+                window.closeModal('gasSettingsModal');
+                window.showToast('スプレッドシートから最新データを同期しました！', 'success');
+            } catch (err) {
+                window.showToast('読込に失敗しました。GAS URLと公開権限(全員)を確認してください', 'error');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) applyTheme(savedTheme);
+            initData();
+            document.getElementById('inputDate').value = new Date().toISOString().split('T')[0];
+            updateGasStatusIndicator();
+            refreshCategorySelectDropdowns();
+            window.setPaceMode(paceMode);
+            saveAllAndRefresh();
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
