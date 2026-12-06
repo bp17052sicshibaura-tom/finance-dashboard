@@ -8,20 +8,103 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        :root { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-sub: #94a3b8; --accent-credit: #38bdf8; --border-color: #334155; --sidebar-width: 260px; --grid-gap: 24px; --accent-loan: #fb923c; --accent-repay: #4ade80; --accent-bonus: #c084fc; --accent-modify: #a78bfa; --accent-revo: #f43f5e; --shadow-custom: 0 4px 12px rgba(0,0,0,0.3); --card-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        body.theme-light { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --accent-credit: #0284c7; --border-color: #e2e8f0; --accent-loan: #ea580c; --shadow-custom: 0 4px 6px rgba(0,0,0,0.05); --card-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent-credit: #38bdf8;
+            --border-color: #334155;
+            --sidebar-width: 260px;
+            --grid-gap: 24px;
+            --accent-loan: #fb923c;
+            --accent-repay: #4ade80;
+            --accent-bonus: #c084fc;
+            --accent-modify: #a78bfa;
+            --accent-revo: #f43f5e;
+            --shadow-custom: 0 4px 12px rgba(0,0,0,0.3);
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            --arc-track: rgba(255, 255, 255, 0.14);
+            --arc-fill: #fb923c;
+            --badge-avail-bg: #f8fafc;
+            --badge-avail-txt: #0f172a;
+            --badge-bal-bg: rgba(251, 146, 60, 0.2);
+            --badge-bal-txt: #fdba74;
+        }
+        body.theme-light {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --accent-credit: #0284c7;
+            --border-color: #e2e8f0;
+            --accent-loan: #ea580c;
+            --shadow-custom: 0 4px 6px rgba(0,0,0,0.05);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --arc-track: #e2e8f0;
+            --arc-fill: #ea580c;
+            --badge-avail-bg: #0f172a;
+            --badge-avail-txt: #ffffff;
+            --badge-bal-bg: #ffedd5;
+            --badge-bal-txt: #c2410c;
+        }
         body.theme-light .credit-card { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); border: none; }
-        body.theme-luxury { --bg-main: #0a0a0a; --bg-card: #171717; --text-main: #f5f5f5; --text-sub: #a3a3a3; --accent-credit: #d4af37; --border-color: #333333; --accent-loan: #c0c0c0; --accent-repay: #b8860b; }
+        body.theme-luxury {
+            --bg-main: #0a0a0a;
+            --bg-card: #171717;
+            --text-main: #f5f5f5;
+            --text-sub: #a3a3a3;
+            --accent-credit: #d4af37;
+            --border-color: #333333;
+            --accent-loan: #d4af37;
+            --accent-repay: #b8860b;
+            --arc-track: #262626;
+            --arc-fill: #d4af37;
+            --badge-avail-bg: #f5f5f5;
+            --badge-avail-txt: #0a0a0a;
+            --badge-bal-bg: rgba(212, 175, 55, 0.2);
+            --badge-bal-txt: #fde047;
+        }
         body.theme-luxury .credit-card { background: linear-gradient(135deg, #262626 0%, #000000 100%); border: 1px solid #c0c0c0; }
-        body.theme-glass { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%); background-attachment: fixed; --bg-main: transparent; --bg-card: rgba(255, 255, 255, 0.05); --text-main: #ffffff; --text-sub: #cbd5e1; --border-color: rgba(255, 255, 255, 0.15); --shadow-custom: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+        body.theme-glass {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+            background-attachment: fixed;
+            --bg-main: transparent;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-sub: #cbd5e1;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --shadow-custom: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --arc-track: rgba(255, 255, 255, 0.18);
+            --arc-fill: #38bdf8;
+            --badge-avail-bg: rgba(255, 255, 255, 0.92);
+            --badge-avail-txt: #1e1b4b;
+            --badge-bal-bg: rgba(56, 189, 248, 0.25);
+            --badge-bal-txt: #e0f2fe;
+        }
         body.theme-glass .section-box, body.theme-glass .sidebar, body.theme-glass .mini-card, body.theme-glass .menu-toggle { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
         body.theme-glass .credit-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); }
-        body.theme-neumorphism { background: #e0e5ec; --bg-main: #e0e5ec; --bg-card: #e0e5ec; --text-main: #2d3748; --text-sub: #718096; --accent-credit: #3182ce; --border-color: transparent; --shadow-custom: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff; }
+        body.theme-neumorphism {
+            background: #e0e5ec;
+            --bg-main: #e0e5ec;
+            --bg-card: #e0e5ec;
+            --text-main: #2d3748;
+            --text-sub: #718096;
+            --accent-credit: #3182ce;
+            --border-color: transparent;
+            --shadow-custom: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
+            --arc-track: #cbd5e1;
+            --arc-fill: #dd6b20;
+            --badge-avail-bg: #2d3748;
+            --badge-avail-txt: #ffffff;
+            --badge-bal-bg: rgba(221, 107, 32, 0.15);
+            --badge-bal-txt: #c05621;
+        }
         body.theme-neumorphism .section-box, body.theme-neumorphism .sidebar, body.theme-neumorphism .mini-card, body.theme-neumorphism .menu-toggle { background: #e0e5ec; box-shadow: var(--shadow-custom); border: none; }
         body.theme-neumorphism .credit-card { background: #e0e5ec; box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff; border: none; }
         body.theme-neumorphism .loan-table th, body.theme-neumorphism .loan-table td { border-bottom: 1px solid #d1d9e6; }
         body.theme-neumorphism .form-control, body.theme-neumorphism .repay-select, body.theme-neumorphism .select-custom { box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff; border: none; background: transparent; }
-        
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); transition: background 0.3s, color 0.3s; }
         .menu-toggle { position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: var(--shadow-custom); transition: all 0.2s; }
@@ -42,24 +125,61 @@
         h1 span { color: var(--text-sub); font-size: 14px; display: block; margin-top: 6px; font-weight: 400; }
         .select-custom { padding: 8px 12px; font-weight: 600; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; outline: none; cursor: pointer; transition: all 0.3s; }
 
-        .top-flex { display: flex; gap: var(--grid-gap); flex-wrap: wrap; margin-bottom: 24px; }
-        .credit-card { background: linear-gradient(135deg, #7c2d12 0%, #1e293b 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px 30px; position: relative; overflow: hidden; box-shadow: var(--card-shadow); width: 100%; max-width: 400px; aspect-ratio: 1.586; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s; }
+        .reload-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-custom); transition: all 0.2s; }
+        .reload-btn:hover { border-color: var(--accent-loan); color: var(--accent-loan); }
+        .reload-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .mini-reload-icon { background: none; border: 1px solid var(--border-color); color: var(--text-sub); width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 11px; transition: all 0.2s; }
+        .mini-reload-icon:hover { color: var(--accent-loan); border-color: var(--accent-loan); }
+        @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .fa-spin-fast { animation: spin360 0.7s linear infinite; }
+
+        /* トップセクション：2カラムバランス配置 */
+        .top-flex { display: flex; gap: var(--grid-gap); flex-wrap: wrap; margin-bottom: 24px; align-items: stretch; }
+        .credit-card { background: linear-gradient(135deg, #7c2d12 0%, #1e293b 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 24px 30px; position: relative; overflow: hidden; box-shadow: var(--card-shadow); width: 100%; max-width: 390px; aspect-ratio: 1.586; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s; }
         .credit-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(251, 146, 60, 0.15) 0%, transparent 70%); pointer-events: none; }
         .card-brand { display: flex; justify-content: space-between; z-index: 1; }
         .card-logo-txt { font-weight: 700; color: #e2e8f0; letter-spacing: 1px; transition: color 0.3s; }
         .card-number { font-size: 18px; letter-spacing: 2px; font-weight: 500; color: #f1f5f9; margin-top: 16px; z-index: 1; transition: color 0.3s; }
         .card-holder { display: flex; justify-content: space-between; align-items: flex-end; z-index: 1; color: #f1f5f9; transition: color 0.3s; }
 
-        .status-block-group { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: var(--grid-gap); }
+        .status-block-group { flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
         .section-box { background: var(--bg-card); border-radius: 16px; padding: 24px; border: 1px solid var(--border-color); transition: all 0.3s; }
-        .progress-info { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-        .meter-container { background: rgba(150,150,150,0.2); border-radius: 6px; height: 12px; overflow: hidden; }
-        .meter-bar { height: 100%; background: linear-gradient(90deg, var(--accent-loan) 0%, #ef4444 100%); width: 0%; transition: width 0.5s ease-out; }
-        
-        .summary-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
-        .mini-card { background: var(--bg-main); border: 1px solid var(--border-color); padding: 16px; border-radius: 12px; transition: all 0.3s; }
+
+        /* 半円ゲージ＋詳細ステータス横並びボックス */
+        .gauge-summary-box { padding: 18px 22px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .arc-gauge-compact { position: relative; width: 205px; height: 145px; flex-shrink: 0; margin: 0 auto; }
+        .arc-svg { width: 100%; height: 100%; overflow: visible; }
+        .arc-track-path { fill: none; stroke: var(--arc-track); stroke-width: 14; stroke-linecap: butt; transition: stroke 0.3s; }
+        .arc-fill-path { fill: none; stroke: var(--arc-fill); stroke-width: 14; stroke-linecap: butt; transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s; }
+        .arc-center-overlay { position: absolute; top: 34px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
+        .arc-badge-avail { background: var(--badge-avail-bg); color: var(--badge-avail-txt); font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.4px; margin-bottom: 2px; }
+        .arc-val-avail { font-size: 18px; font-weight: 700; color: var(--text-main); line-height: 1.15; letter-spacing: -0.3px; }
+        .arc-val-avail .unit { font-size: 10px; font-weight: 600; margin-left: 1px; }
+        .arc-badge-bal { background: var(--badge-bal-bg); color: var(--badge-bal-txt); font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.4px; margin-top: 6px; margin-bottom: 2px; }
+        .arc-val-bal { font-size: 15px; font-weight: 700; color: var(--accent-loan); line-height: 1.15; }
+        .arc-val-bal .unit { font-size: 10px; font-weight: 600; margin-left: 1px; }
+
+        /* ゲージ右側のステータス詳細パネル */
+        .gauge-detail-side { flex: 1; min-width: 190px; display: flex; flex-direction: column; gap: 8px; }
+        .gauge-detail-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        .rate-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(251, 146, 60, 0.14); color: var(--accent-loan); }
+        .detail-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+        .detail-row-label { color: var(--text-sub); }
+        .detail-row-val { font-weight: 700; color: var(--text-main); font-size: 13px; }
+
+        /* ピーク残高からの返済達成率プログレス */
+        .peak-progress-wrap { margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+        .peak-progress-bar { width: 100%; height: 6px; background: rgba(148, 163, 184, 0.2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+        .peak-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-credit), var(--accent-repay)); width: 0%; transition: width 0.6s ease-out; }
+
+        .summary-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .mini-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 14px 16px; border-radius: 14px; transition: all 0.3s; }
         .mini-label { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
-        .mini-val { font-size: 18px; font-weight: 700; }
+        .mini-val { font-size: 17px; font-weight: 700; }
+
+        /* 引落アラート強調 */
+        .mini-card.alert-urgent { border-color: var(--accent-revo) !important; background: rgba(244, 63, 94, 0.08); }
+        .urgent-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--accent-revo); color: #fff; margin-left: 4px; vertical-align: middle; }
 
         .tabs-container { display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .tab-btn { background: none; border: none; color: var(--text-sub); font-size: 14px; font-weight: 600; padding: 12px 16px; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
@@ -75,11 +195,28 @@
         .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto; gap: 16px; align-items: flex-end; margin-top: 16px; }
         .submit-btn { background: linear-gradient(135deg, var(--accent-loan) 0%, #f97316 100%); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; min-width: 140px; }
 
+        /* プリセットボタン・比較バッジ */
+        .preset-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .preset-btn { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+        .preset-btn:hover { border-color: var(--accent-loan); color: var(--accent-loan); }
+        .preset-btn.active-preset { background: rgba(251, 146, 60, 0.15); border-color: var(--accent-loan); color: var(--accent-loan); }
+
+        .diff-badge { display: inline-block; font-size: 11px; font-weight: 600; margin-top: 4px; padding: 2px 8px; border-radius: 6px; }
+        .diff-good { background: rgba(74, 222, 128, 0.14); color: var(--accent-repay); }
+        .diff-warn { background: rgba(244, 63, 94, 0.14); color: var(--accent-revo); }
+        .diff-neutral { background: rgba(148, 163, 184, 0.14); color: var(--text-sub); }
+
+        .history-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .history-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .filter-select-sm { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; outline: none; cursor: pointer; }
+        .csv-btn { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .csv-btn:hover { border-color: var(--accent-credit); color: var(--accent-credit); }
+
         .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; margin-top: 10px; }
-        .loan-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; } 
+        .loan-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
         .loan-table th, .loan-table td { padding: 14px 12px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: middle; white-space: nowrap; }
         .amount-col { text-align: right; font-weight: 600; }
-        
+
         .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
         .badge-repay { background: rgba(74, 222, 128, 0.12); color: var(--accent-repay); }
         .badge-borrow { background: rgba(251, 146, 60, 0.12); color: var(--accent-loan); }
@@ -93,18 +230,21 @@
         tr.完済 { background: rgba(74, 222, 128, 0.05); }
         .chart-scroll-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
+        .toast-msg { position: fixed; bottom: 24px; right: 24px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--accent-loan); padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: var(--card-shadow); z-index: 2000; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.3s; }
+        .toast-msg.show { opacity: 1; transform: translateY(0); }
+
         @media (max-width: 1023px) {
             .menu-toggle { top: 12px; left: 12px; width: 40px; height: 40px; }
             .main-wrapper { padding: 70px 16px 30px; }
             .container { padding-top: 10px; }
             header { flex-direction: column; gap: 12px; }
             h1 { font-size: 20px; }
-            .top-flex { flex-direction: column; gap: 20px; }
-            .credit-card { height: 210px; aspect-ratio: unset; margin: 0 auto; }
+            .top-flex { flex-direction: column; gap: 16px; }
+            .credit-card { height: 210px; aspect-ratio: unset; margin: 0 auto; max-width: 100%; }
             .status-block-group { min-width: 100%; }
             .section-box { padding: 16px; }
-            .summary-mini-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .loan-table { font-size: 12px; min-width: 600px;}
+            .summary-mini-grid { grid-template-columns: 1fr; gap: 10px; }
+            .loan-table { font-size: 12px; min-width: 600px; }
             .loan-table th, .loan-table td { padding: 12px 10px; }
             .input-grid { grid-template-columns: 1fr; }
         }
@@ -116,33 +256,38 @@
 
     <div class="sidebar" id="sidebar">
         <ul class="nav-list">
-          <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie" style="color: var(--accent-credit);"></i>実績管理ダッシュボード</a>
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie" style="color: var(--accent-credit);"></i>実績管理ダッシュボード</a>
             <a href="simulation.html" class="nav-item active"><i class="fa-solid fa-building-columns" style="color: var(--accent-loan);"></i>カードローン実績・計画</a>
             <a href="credit-card.html" class="nav-item"><i class="fa-solid fa-credit-card" style="color: var(--accent-credit);"></i>メインクレカ</a>
             <a href="credit-card-2.html" class="nav-item"><i class="fa-brands fa-cc-visa" style="color: var(--accent-credit);"></i>サブクレカ(リボ)</a>
             <a href="installment.html" class="nav-item"><i class="fa-solid fa-layer-group" style="color: var(--accent-bonus);"></i>分割・ボーナス管理</a>
         </ul>
-        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.1</div>
+        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.3</div>
     </div>
 
     <div class="main-wrapper">
         <div class="container">
             <header>
                 <div>
-                    <h1>Loan Management 
+                    <h1>Loan Management
                         <span>カードローン利用実績・将来返済計画シミュレーション</span>
                     </h1>
                 </div>
-                <!-- ★ テーマスイッチャー -->
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
-                    <select id="theme-selector" class="select-custom">
-                        <option value="default">ダークテーマ (標準)</option>
-                        <option value="theme-light">クリーン＆トラスト (ライト)</option>
-                        <option value="theme-luxury">プレミアム (漆黒×金)</option>
-                        <option value="theme-glass">グラスモーフィズム</option>
-                        <option value="theme-neumorphism">ニューモーフィズム</option>
-                    </select>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <button id="reload-data-btn" class="reload-btn" title="スプレッドシートから最新データを再取得">
+                        <i class="fa-solid fa-rotate-right" id="reload-icon"></i>
+                        <span id="reload-text">データ更新</span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
+                        <select id="theme-selector" class="select-custom">
+                            <option value="default">ダークテーマ (標準)</option>
+                            <option value="theme-light">クリーン＆トラスト (ライト)</option>
+                            <option value="theme-luxury">プレミアム (漆黒×金)</option>
+                            <option value="theme-glass">グラスモーフィズム</option>
+                            <option value="theme-neumorphism">ニューモーフィズム</option>
+                        </select>
+                    </div>
                 </div>
             </header>
 
@@ -160,13 +305,54 @@
                 </div>
 
                 <div class="status-block-group">
-                    <div class="section-box">
-                        <div class="progress-info">
-                            <div id="calc-loan-rate" style="font-size: 13px;">現在の借入状況（借入率: 0%）</div>
-                            <div style="font-size:22px; font-weight:700;"><span id="calc-current-balance">¥0</span> <span style="font-size:13px; font-weight:400; color:var(--text-sub)">/ ¥4.5m</span></div>
+                    <!-- 半円アークゲージ＋詳細ステータス（横並び統合カード） -->
+                    <div class="section-box gauge-summary-box">
+                        <div class="arc-gauge-compact">
+                            <svg class="arc-svg" viewBox="0 0 220 155" aria-label="ご利用状況半円ゲージ">
+                                <path class="arc-track-path" d="M 41.3 139.0 A 84 84 0 1 1 178.7 139.0" />
+                                <path id="arc-progress-path" class="arc-fill-path" d="M 41.3 139.0 A 84 84 0 1 1 178.7 139.0" />
+                            </svg>
+                            <div class="arc-center-overlay">
+                                <div class="arc-badge-avail">お借入可能額</div>
+                                <div class="arc-val-avail"><span id="calc-remained-limit-arc">4,500,000</span><span class="unit">円</span></div>
+                                <div class="arc-badge-bal">ご利用残高</div>
+                                <div class="arc-val-bal"><span id="calc-current-balance">0</span><span class="unit">円</span></div>
+                            </div>
                         </div>
-                        <div class="meter-container"><div class="meter-bar" id="calc-meter-bar"></div></div>
+
+                        <div class="gauge-detail-side">
+                            <div class="gauge-detail-header">
+                                <span style="font-size: 13px; font-weight: 700;">現在の借入状況</span>
+                                <span class="rate-pill" id="calc-loan-rate">借入率 0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-row-label">ご利用可能枠 (限度枠)</span>
+                                <span class="detail-row-val">4,500,000円</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-row-label">日割り利息目安 (年4.775%)</span>
+                                <span class="detail-row-val" id="calc-daily-interest" style="color: var(--accent-revo);">約¥0 / 日</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-row-label">データ同期状況</span>
+                                <span class="detail-row-val" style="font-size: 11px; color: var(--text-sub); display: inline-flex; align-items: center; gap: 6px;">
+                                    <span><i class="fa-solid fa-rotate" style="margin-right: 3px;"></i><span id="calc-updated-at">--/-- --:--</span></span>
+                                    <button id="inline-reload-btn" class="mini-reload-icon" title="今すぐ最新データを取得"><i class="fa-solid fa-rotate-right"></i></button>
+                                </span>
+                            </div>
+                            <!-- 完済達成率（ピーク残高からの返済進捗） -->
+                            <div class="peak-progress-wrap">
+                                <div style="display:flex; justify-content:space-between; font-size:11px;">
+                                    <span style="color:var(--text-sub);">ピーク残高比の返済達成率</span>
+                                    <span id="calc-peak-progress-text" style="font-weight:700; color:var(--accent-repay);">0% (最大 ¥0)</span>
+                                </div>
+                                <div class="peak-progress-bar">
+                                    <div id="calc-peak-progress-fill" class="peak-progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="summary-mini-grid">
                         <div class="mini-card">
                             <div class="mini-label" style="color: var(--accent-loan);">これまでの総返済額</div>
@@ -176,9 +362,10 @@
                             <div class="mini-label" style="color: var(--accent-repay);">返済可能残り枠</div>
                             <div class="mini-val" id="calc-remained-limit">¥0</div>
                         </div>
-                        <div class="mini-card" style="border: 1px solid var(--accent-loan);">
-                            <div class="mini-label">次回引落日 (予定)</div>
+                        <div class="mini-card" id="next-repay-card" style="border: 1px solid var(--accent-loan);">
+                            <div class="mini-label" id="next-repay-label">次回引落日 (予定)</div>
                             <div class="mini-val" id="calc-next-date" style="font-size: 15px;">計算中...</div>
+                            <div id="calc-next-amount" style="font-size: 11px; color: var(--text-sub); margin-top: 2px;">予定引落額: ¥65,000</div>
                         </div>
                     </div>
                 </div>
@@ -211,7 +398,25 @@
                 </div>
 
                 <div class="section-box">
-                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">利用・返済履歴</div>
+                    <div class="history-toolbar">
+                        <div style="font-size: 16px; font-weight: 600;">利用・返済履歴 <span id="history-count-badge" style="font-size: 12px; color: var(--text-sub); font-weight: 400; margin-left: 6px;"></span></div>
+                        <div class="history-filters">
+                            <select id="filter-history-type" class="filter-select-sm" aria-label="取引種別フィルター">
+                                <option value="ALL">すべての種別</option>
+                                <option value="定例返済">定例返済のみ</option>
+                                <option value="繰上返済">繰上返済のみ</option>
+                                <option value="お借入">お借入のみ</option>
+                                <option value="金利">利息・金利のみ</option>
+                                <option value="修正">残高修正のみ</option>
+                            </select>
+                            <select id="filter-history-month" class="filter-select-sm" aria-label="年月フィルター">
+                                <option value="ALL">すべての年月</option>
+                            </select>
+                            <button id="export-csv-btn" class="csv-btn" title="表示中の履歴をCSV出力">
+                                <i class="fa-solid fa-file-csv"></i> CSV出力
+                            </button>
+                        </div>
+                    </div>
                     <div class="table-responsive">
                         <table class="loan-table" id="history-table">
                             <thead>
@@ -230,39 +435,58 @@
                     <div class="mini-card" style="background: rgba(251, 146, 60, 0.05); border-color: var(--accent-loan);">
                         <div class="mini-label">シミュレーション開始残高</div>
                         <div class="mini-val" id="sim-start-balance" style="color:var(--accent-loan)">¥0</div>
+                        <div id="sim-spot-note" style="font-size: 11px; color: var(--text-sub); margin-top: 4px;">スポット返済なし</div>
                     </div>
                     <div class="mini-card" style="background: rgba(74, 222, 128, 0.05); border-color: var(--accent-repay);">
                         <div class="mini-label">完済予定時期</div>
                         <div class="mini-val" id="sim-finish-date" style="color:var(--accent-repay)">--</div>
+                        <div><span id="sim-months-diff" class="diff-badge diff-neutral">標準プラン基準</span></div>
                     </div>
                     <div class="mini-card" style="background: rgba(244, 63, 94, 0.05); border-color: var(--accent-revo);">
                         <div class="mini-label">完済までの総利息（見込み）</div>
                         <div class="mini-val" id="sim-total-interest" style="color:var(--accent-revo);">¥0</div>
+                        <div><span id="sim-interest-diff" class="diff-badge diff-neutral">標準プラン基準</span></div>
                     </div>
                 </div>
 
                 <div class="section-box" style="margin-bottom: 24px; padding: 20px;">
-                    <div style="font-size: 15px; font-weight: 600; margin-bottom: 8px;">
-                        <i class="fa-solid fa-sack-dollar" style="color: var(--accent-loan);"></i> ボーナス月増額設定
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 12px;">
+                        <div style="font-size: 15px; font-weight: 600;">
+                            <i class="fa-solid fa-sliders" style="color: var(--accent-loan);"></i> 返済プランプリセット・増額設定
+                        </div>
+                        <span style="font-size:11px; color:var(--text-sub);">※標準プラン（月6.5万・ボーナス0円）との差額を自動比較</span>
                     </div>
-                    <div class="input-grid" style="grid-template-columns: 1fr 1fr; margin-top: 8px;">
+
+                    <!-- ワンタッププランプリセット -->
+                    <div class="preset-group" id="sim-preset-group">
+                        <button type="button" class="preset-btn active-preset" data-preset="standard"><i class="fa-solid fa-scale-balanced"></i> 標準 (月6.5万)</button>
+                        <button type="button" class="preset-btn" data-preset="light"><i class="fa-solid fa-feather"></i> ゆとり (月5万)</button>
+                        <button type="button" class="preset-btn" data-preset="bonus"><i class="fa-solid fa-gift"></i> ボーナス併用 (月6.5万+夏冬10万)</button>
+                        <button type="button" class="preset-btn" data-preset="fast"><i class="fa-solid fa-bolt"></i> 早期完済 (月8万+夏冬10万)</button>
+                    </div>
+
+                    <div class="input-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 8px;">
+                        <div class="filter-group">
+                            <label for="spot-repay">今月スポット臨時返済 (円)</label>
+                            <input type="number" id="spot-repay" class="form-control" placeholder="例: 50000" value="0" min="0" step="10000">
+                        </div>
                         <div class="filter-group">
                             <label for="bonus-summer">夏 (7月) 増額分 (円)</label>
-                            <input type="number" id="bonus-summer" class="form-control" placeholder="例: 100000" value="0">
+                            <input type="number" id="bonus-summer" class="form-control" placeholder="例: 100000" value="0" min="0" step="10000">
                         </div>
                         <div class="filter-group">
                             <label for="bonus-winter">冬 (12月) 増額分 (円)</label>
-                            <input type="number" id="bonus-winter" class="form-control" placeholder="例: 100000" value="0">
+                            <input type="number" id="bonus-winter" class="form-control" placeholder="例: 100000" value="0" min="0" step="10000">
                         </div>
                     </div>
                 </div>
 
                 <div class="section-box" style="margin-bottom: 24px;">
                     <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">
-                        <i class="fa-solid fa-chart-column" style="color: var(--accent-loan)"></i> 返済予定グラフ (元金・利息割合)
+                        <i class="fa-solid fa-chart-column" style="color: var(--accent-loan)"></i> 返済予定グラフ (元金・利息内訳 ＆ 残高推移)
                     </div>
                     <div class="chart-scroll-wrapper">
-                        <div style="position: relative; height: 350px; width: 100%; min-width: 600px;">
+                        <div style="position: relative; height: 360px; width: 100%; min-width: 600px;">
                             <canvas id="loanChart"></canvas>
                         </div>
                     </div>
@@ -285,19 +509,54 @@
         </div>
     </div>
 
+    <div id="toast-msg" class="toast-msg"></div>
+
     <script>
         const MAIN_GAS_URL = "https://script.google.com/macros/s/AKfycbzjiP99dffZTW7mYche94CqUDyCaUYpMXFtMIiQANgSLNQaaWxEvQ_vOiSd_BgqWIx0/exec";
-        const TOTAL_LIMIT = 4500000; const ANNUAL_INTEREST_RATE = 0.04775; const DEFAULT_REPAYMENT = 65000;
-        let currentActualBalance = 0; let monthlyRepayments = {}; let loanChartInstance = null;
+        const TOTAL_LIMIT = 4500000;
+        const ANNUAL_INTEREST_RATE = 0.04775;
+        const DEFAULT_REPAYMENT = 65000;
+        const ARC_TOTAL_LENGTH = 366.5;
 
-        // ★ テーマ切り替えロジック ★
+        let currentActualBalance = 0;
+        let monthlyRepayments = {};
+        let loanChartInstance = null;
+        let allHistoryData = [];
+
+        function showToast(msg) {
+            const el = document.getElementById('toast-msg');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function updateArcGauge(ratePercent) {
+            const arcPath = document.getElementById('arc-progress-path');
+            if (!arcPath) return;
+            const clamped = Math.max(0, Math.min(ratePercent, 100));
+            const offset = ARC_TOTAL_LENGTH * (1 - clamped / 100);
+            arcPath.style.strokeDasharray = `${ARC_TOTAL_LENGTH}`;
+            arcPath.style.strokeDashoffset = `${offset}`;
+        }
+
+        function formatNowTimestamp() {
+            const now = new Date();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${m}/${d} ${hh}:${mm}`;
+        }
+
         const themeSelector = document.getElementById('theme-selector');
         const applyTheme = (themeName) => {
             const themes = ['theme-light', 'theme-luxury', 'theme-glass', 'theme-neumorphism'];
             themes.forEach(t => document.body.classList.remove(t));
             if (themeName !== 'default') document.body.classList.add(themeName);
             localStorage.setItem('selectedTheme', themeName);
-            if(themeSelector) themeSelector.value = themeName;
+            if (themeSelector) themeSelector.value = themeName;
             if (typeof runSimulation === 'function' && loanChartInstance) runSimulation();
         };
         if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
@@ -312,13 +571,93 @@
 
         const menuBtn = document.getElementById('menu-btn'), sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
         if (window.innerWidth < 1024) document.body.classList.remove('sidebar-open');
-        else if(document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
+        else if (document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
         menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); document.body.classList.toggle('sidebar-open'); if (window.innerWidth < 1024) overlay.classList.toggle('show'); });
         overlay.addEventListener('click', () => { sidebar.classList.remove('open'); document.body.classList.remove('sidebar-open'); overlay.classList.remove('show'); });
+
+        function setReloadingState(isLoading) {
+            const btn = document.getElementById('reload-data-btn');
+            const icon = document.getElementById('reload-icon');
+            const text = document.getElementById('reload-text');
+            const inlineIcon = document.querySelector('#inline-reload-btn i');
+            if (btn) btn.disabled = isLoading;
+            if (icon) {
+                if (isLoading) icon.classList.add('fa-spin-fast');
+                else icon.classList.remove('fa-spin-fast');
+            }
+            if (inlineIcon) {
+                if (isLoading) inlineIcon.classList.add('fa-spin-fast');
+                else inlineIcon.classList.remove('fa-spin-fast');
+            }
+            if (text) text.innerText = isLoading ? '更新中...' : 'データ更新';
+        }
+
+        function fetchLoanData(forceRefresh = false) {
+            if (!MAIN_GAS_URL || MAIN_GAS_URL.includes('XXXXX')) return;
+
+            if (forceRefresh) {
+                localStorage.removeItem('loanDataCache');
+            } else {
+                const cachedData = localStorage.getItem('loanDataCache');
+                if (cachedData) {
+                    try { renderAll(JSON.parse(cachedData)); } catch (e) {}
+                }
+            }
+
+            setReloadingState(true);
+            fetch(`${MAIN_GAS_URL}?type=loan&t=${Date.now()}`)
+                .then(res => res.json())
+                .then(data => {
+                    setReloadingState(false);
+                    if (!Array.isArray(data) || data.length === 0) return;
+                    localStorage.setItem('loanDataCache', JSON.stringify(data));
+                    renderAll(data);
+                    if (forceRefresh) {
+                        const text = document.getElementById('reload-text');
+                        if (text) {
+                            text.innerText = '更新完了';
+                            setTimeout(() => { text.innerText = 'データ更新'; }, 1500);
+                        }
+                        showToast('最新データを同期しました');
+                    }
+                })
+                .catch(err => {
+                    setReloadingState(false);
+                    if (!localStorage.getItem('loanDataCache')) {
+                        document.getElementById('history-tbody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-loan); padding:40px 0;">読み込みに失敗しました</td></tr>`;
+                        document.getElementById('sim-tbody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-loan); padding:40px 0;">読み込みに失敗しました</td></tr>`;
+                    } else if (forceRefresh) {
+                        showToast('通信エラーが発生しました');
+                    }
+                });
+        }
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('selectedTheme');
             if (savedTheme) applyTheme(savedTheme);
+
+            updateArcGauge(0);
+
+            const reloadBtn = document.getElementById('reload-data-btn');
+            const inlineReloadBtn = document.getElementById('inline-reload-btn');
+            if (reloadBtn) reloadBtn.addEventListener('click', () => fetchLoanData(true));
+            if (inlineReloadBtn) inlineReloadBtn.addEventListener('click', () => fetchLoanData(true));
+
+            const filterTypeEl = document.getElementById('filter-history-type');
+            const filterMonthEl = document.getElementById('filter-history-month');
+            const csvExportBtn = document.getElementById('export-csv-btn');
+            if (filterTypeEl) filterTypeEl.addEventListener('change', renderFilteredHistoryTable);
+            if (filterMonthEl) filterMonthEl.addEventListener('change', renderFilteredHistoryTable);
+            if (csvExportBtn) csvExportBtn.addEventListener('click', exportHistoryToCSV);
+
+            document.querySelectorAll('#sim-preset-group .preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => applySimulationPreset(btn.dataset.preset));
+            });
+            const spotRepayEl = document.getElementById('spot-repay');
+            if (spotRepayEl) spotRepayEl.addEventListener('input', () => {
+                document.querySelectorAll('#sim-preset-group .preset-btn').forEach(b => b.classList.remove('active-preset'));
+                runSimulation();
+            });
 
             document.getElementById('repay-date').value = new Date().toISOString().split('T')[0];
             document.getElementById('repay-type').addEventListener('change', (e) => {
@@ -329,23 +668,17 @@
                 else { label.innerText = "返済額 (円)"; input.placeholder = "例: 65000"; }
             });
 
-            document.getElementById('calc-next-date').innerText = calculateNextRepaymentDate();
-            document.getElementById('bonus-summer').addEventListener('input', runSimulation);
-            document.getElementById('bonus-winter').addEventListener('input', runSimulation);
-
-            if (!MAIN_GAS_URL || MAIN_GAS_URL.includes('XXXXX')) return;
-
-            const cachedData = localStorage.getItem('loanDataCache');
-            if(cachedData) { try { renderAll(JSON.parse(cachedData)); } catch(e) {} }
-
-            fetch(`${MAIN_GAS_URL}?type=loan`).then(res => res.json()).then(data => {
-                if(data.length === 0) return;
-                localStorage.setItem('loanDataCache', JSON.stringify(data));
-                renderAll(data);
-            }).catch(err => {
-                document.getElementById('history-tbody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-loan); padding:40px 0;">読み込みに失敗しました</td></tr>`;
-                document.getElementById('sim-tbody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-loan); padding:40px 0;">読み込みに失敗しました</td></tr>`;
+            updateNextRepayCardUI();
+            document.getElementById('bonus-summer').addEventListener('input', () => {
+                document.querySelectorAll('#sim-preset-group .preset-btn').forEach(b => b.classList.remove('active-preset'));
+                runSimulation();
             });
+            document.getElementById('bonus-winter').addEventListener('input', () => {
+                document.querySelectorAll('#sim-preset-group .preset-btn').forEach(b => b.classList.remove('active-preset'));
+                runSimulation();
+            });
+
+            fetchLoanData(false);
         });
 
         const holidays2026 = ["2026/01/01", "2026/01/02", "2026/01/03", "2026/01/12", "2026/02/11", "2026/02/23", "2026/02/24", "2026/03/20", "2026/04/29", "2026/05/03", "2026/05/04", "2026/05/05", "2026/05/06", "2026/07/20", "2026/08/11", "2026/09/21", "2026/09/22", "2026/09/23", "2026/10/12", "2026/11/03", "2026/11/23", "2026/12/23"];
@@ -358,52 +691,240 @@
             }
             return d;
         }
-        function calculateNextRepaymentDate() {
-            const now = new Date(); let targetYear = now.getFullYear(), targetMonth = now.getMonth();
+        function getNextRepaymentInfo() {
+            const now = new Date();
+            let targetYear = now.getFullYear(), targetMonth = now.getMonth();
             let checkDate = getNextBusinessDay(new Date(targetYear, targetMonth, 8));
-            if (now > checkDate) targetMonth += 1;
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (todayStart > checkDate) targetMonth += 1;
             let repaymentDate = getNextBusinessDay(new Date(targetYear, targetMonth, 8));
-            return `${repaymentDate.getMonth() + 1}月${repaymentDate.getDate()}日 (${['日', '月', '火', '水', '木', '金', '土'][repaymentDate.getDay()]})`;
+            const diffDays = Math.ceil((repaymentDate - todayStart) / (1000 * 60 * 60 * 24));
+            const monthKey = `${repaymentDate.getFullYear()}/${String(repaymentDate.getMonth() + 1).padStart(2, '0')}`;
+            const label = `${repaymentDate.getMonth() + 1}月${repaymentDate.getDate()}日 (${['日', '月', '火', '水', '木', '金', '土'][repaymentDate.getDay()]})`;
+            return { label, diffDays, monthKey };
         }
 
-        function renderAll(data) {
-            const historyTbody = document.getElementById('history-tbody');
-            historyTbody.innerHTML = '';
-            if(data.length === 0) { historyTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px 0;">データがありません</td></tr>`; return; }
-            currentActualBalance = Number(data[0].balance); let totalRepaid = 0;
+        function updateNextRepayCardUI() {
+            const info = getNextRepaymentInfo();
+            const cardEl = document.getElementById('next-repay-card');
+            const labelEl = document.getElementById('next-repay-label');
+            const dateEl = document.getElementById('calc-next-date');
+            const amtEl = document.getElementById('calc-next-amount');
+
+            if (dateEl) dateEl.innerText = info.label;
+            const scheduledAmt = monthlyRepayments[info.monthKey] || DEFAULT_REPAYMENT;
+            const displayAmt = currentActualBalance > 0 ? Math.min(scheduledAmt, currentActualBalance + Math.floor(currentActualBalance * (ANNUAL_INTEREST_RATE / 12))) : 0;
+            if (amtEl) amtEl.innerText = currentActualBalance > 0 ? `予定引落額: ¥${displayAmt.toLocaleString()}` : `予定引落額: ¥0`;
+
+            if (cardEl && labelEl) {
+                if (currentActualBalance > 0 && info.diffDays >= 0 && info.diffDays <= 3) {
+                    cardEl.classList.add('alert-urgent');
+                    const dayText = info.diffDays === 0 ? '本日引落!' : `あと${info.diffDays}日`;
+                    labelEl.innerHTML = `次回引落日 <span class="urgent-tag">${dayText}</span>`;
+                } else {
+                    cardEl.classList.remove('alert-urgent');
+                    labelEl.innerText = '次回引落日 (予定)';
+                }
+            }
+        }
+
+        function populateHistoryMonthOptions(data) {
+            const select = document.getElementById('filter-history-month');
+            if (!select) return;
+            const currentVal = select.value;
+            const months = new Set();
             data.forEach(item => {
-                if (item.type.includes('返済')) totalRepaid += Math.abs(Number(item.amount));
+                if (item.date && item.date.length >= 7) {
+                    months.add(item.date.slice(0, 7).replace(/-/g, '/'));
+                }
+            });
+            const sortedMonths = Array.from(months).sort().reverse();
+            select.innerHTML = `<option value="ALL">すべての年月 (${sortedMonths.length}ヶ月分)</option>`;
+            sortedMonths.forEach(m => {
+                select.insertAdjacentHTML('beforeend', `<option value="${m}">${m}</option>`);
+            });
+            if (Array.from(select.options).some(o => o.value === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function getFilteredHistory() {
+            const typeFilter = document.getElementById('filter-history-type')?.value || 'ALL';
+            const monthFilter = document.getElementById('filter-history-month')?.value || 'ALL';
+            return allHistoryData.filter(item => {
+                const normDate = (item.date || '').replace(/-/g, '/');
+                if (monthFilter !== 'ALL' && !normDate.startsWith(monthFilter)) return false;
+                if (typeFilter !== 'ALL' && !(item.type || '').includes(typeFilter)) return false;
+                return true;
+            });
+        }
+
+        function renderFilteredHistoryTable() {
+            const historyTbody = document.getElementById('history-tbody');
+            const badge = document.getElementById('history-count-badge');
+            if (!historyTbody) return;
+            const filtered = getFilteredHistory();
+            if (badge) badge.innerText = `(${filtered.length}件表示 / 全${allHistoryData.length}件)`;
+
+            historyTbody.innerHTML = '';
+            if (filtered.length === 0) {
+                historyTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-sub); padding:32px 0;">条件に一致する履歴がありません</td></tr>`;
+                return;
+            }
+            filtered.forEach(item => {
                 const isRepay = item.type.includes('返済'), isModify = item.type.includes('修正');
                 let amtColor = 'var(--accent-loan)', badgeClass = 'badge-borrow', icon = 'fa-wallet', amtSign = Number(item.amount) > 0 ? '+' : '';
                 if (isRepay) { amtColor = 'var(--accent-repay)'; badgeClass = 'badge-repay'; icon = 'fa-arrow-up-from-bracket'; }
                 else if (isModify) { amtColor = 'var(--accent-modify)'; badgeClass = 'badge-modify'; icon = 'fa-sliders'; }
                 historyTbody.insertAdjacentHTML('beforeend', `<tr><td>${item.date}</td><td><span class="badge ${badgeClass}">${item.type}</span></td><td><div class="item-container"><div class="icon-box" style="color: ${amtColor};"><i class="fa-solid ${icon}"></i></div><span>${item.content}</span></div></td><td class="amount-col" style="color: ${amtColor};">${amtSign}${Number(item.amount).toLocaleString()}円</td><td class="amount-col">${Number(item.balance).toLocaleString()}円</td></tr>`);
             });
+        }
+
+        function exportHistoryToCSV() {
+            const rows = getFilteredHistory();
+            if (rows.length === 0) {
+                showToast('出力する履歴データがありません');
+                return;
+            }
+            const header = ['日付', '種別', '取引内容', '変動金額', '取引後残高'];
+            const csvLines = [header.join(',')];
+            rows.forEach(r => {
+                const line = [
+                    `"${(r.date || '').replace(/"/g, '""')}"`,
+                    `"${(r.type || '').replace(/"/g, '""')}"`,
+                    `"${(r.content || '').replace(/"/g, '""')}"`,
+                    Number(r.amount || 0),
+                    Number(r.balance || 0)
+                ];
+                csvLines.push(line.join(','));
+            });
+            const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+            const blob = new Blob([bom, csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `loan_history_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`CSVファイルをダウンロードしました (${rows.length}件)`);
+        }
+
+        function renderAll(data) {
+            allHistoryData = data;
+            if (data.length === 0) {
+                document.getElementById('history-tbody').innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px 0;">データがありません</td></tr>`;
+                return;
+            }
+
+            populateHistoryMonthOptions(data);
+            renderFilteredHistoryTable();
+
+            currentActualBalance = Number(data[0].balance);
+            let totalRepaid = 0;
+            let peakBalance = currentActualBalance;
+
+            data.forEach(item => {
+                if (item.type.includes('返済')) totalRepaid += Math.abs(Number(item.amount));
+                const bal = Number(item.balance);
+                if (!isNaN(bal) && bal > peakBalance) peakBalance = bal;
+            });
+
             const loanRate = Math.round((currentActualBalance / TOTAL_LIMIT) * 100);
-            document.getElementById('calc-loan-rate').innerText = `現在の借入状況（借入率: ${loanRate}%）`;
-            document.getElementById('calc-current-balance').innerHTML = `¥${currentActualBalance.toLocaleString()} <span style="font-size:13px; color:var(--text-sub)">/ ¥4.5m</span>`;
-            document.getElementById('calc-remained-limit').innerText = `¥${(TOTAL_LIMIT - currentActualBalance).toLocaleString()}`;
+            const remainedLimit = Math.max(0, TOTAL_LIMIT - currentActualBalance);
+            const dailyInterest = Math.floor(currentActualBalance * ANNUAL_INTEREST_RATE / 365);
+
+            document.getElementById('calc-loan-rate').innerText = `借入率 ${loanRate}%`;
+            document.getElementById('calc-current-balance').innerText = currentActualBalance.toLocaleString();
+            document.getElementById('calc-remained-limit-arc').innerText = remainedLimit.toLocaleString();
+            document.getElementById('calc-remained-limit').innerText = `¥${remainedLimit.toLocaleString()}`;
             document.getElementById('calc-total-repaid').innerText = `¥${totalRepaid.toLocaleString()}`;
-            document.getElementById('calc-meter-bar').style.width = `${Math.min(loanRate, 100)}%`;
-            document.getElementById('sim-start-balance').innerText = `¥${currentActualBalance.toLocaleString()}`;
+            document.getElementById('calc-daily-interest').innerText = `約¥${dailyInterest.toLocaleString()} / 日`;
+            document.getElementById('calc-updated-at').innerText = formatNowTimestamp();
+
+            const peakProgress = peakBalance > 0 ? Math.max(0, Math.min(100, Math.round(((peakBalance - currentActualBalance) / peakBalance) * 100))) : 0;
+            document.getElementById('calc-peak-progress-text').innerText = `${peakProgress}% (ピーク ¥${peakBalance.toLocaleString()})`;
+            document.getElementById('calc-peak-progress-fill').style.width = `${peakProgress}%`;
+
+            updateArcGauge(loanRate);
+            updateNextRepayCardUI();
             runSimulation();
+        }
+
+        function applySimulationPreset(presetKey) {
+            document.querySelectorAll('#sim-preset-group .preset-btn').forEach(btn => {
+                btn.classList.toggle('active-preset', btn.dataset.preset === presetKey);
+            });
+            monthlyRepayments = {};
+            const summerEl = document.getElementById('bonus-summer');
+            const winterEl = document.getElementById('bonus-winter');
+            const spotEl = document.getElementById('spot-repay');
+
+            let baseMonthly = 65000, summer = 0, winter = 0;
+            if (presetKey === 'light') { baseMonthly = 50000; }
+            else if (presetKey === 'bonus') { baseMonthly = 65000; summer = 100000; winter = 100000; }
+            else if (presetKey === 'fast') { baseMonthly = 80000; summer = 100000; winter = 100000; }
+
+            if (summerEl) summerEl.value = summer;
+            if (winterEl) winterEl.value = winter;
+            if (spotEl) spotEl.value = 0;
+
+            const now = new Date();
+            let y = now.getFullYear(), m = now.getMonth();
+            if (now > getNextBusinessDay(new Date(y, m, 8))) m += 1;
+            const firstDate = getNextBusinessDay(new Date(y, m, 8));
+            const firstKey = `${firstDate.getFullYear()}/${String(firstDate.getMonth() + 1).padStart(2, '0')}`;
+            monthlyRepayments[firstKey] = baseMonthly;
+
+            runSimulation();
+        }
+
+        function computeBaselineSummary(startBalance) {
+            let bal = startBalance;
+            let count = 0, totalInt = 0;
+            while (bal > 0 && count < 240) {
+                const mInt = Math.floor(bal * (ANNUAL_INTEREST_RATE / 12));
+                totalInt += mInt;
+                bal = bal + mInt - DEFAULT_REPAYMENT;
+                count++;
+            }
+            return { months: count, totalInterest: totalInt };
         }
 
         function runSimulation() {
             const tbody = document.getElementById('sim-tbody');
-            tbody.innerHTML = ''; let balance = currentActualBalance; 
-            if (balance <= 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-repay); padding:40px 0;">🎉 現在の借入残高はありません</td></tr>`;
-                document.getElementById('sim-total-interest').innerText = `¥0`; document.getElementById('sim-finish-date').innerText = `--`;
+            tbody.innerHTML = '';
+
+            const spotRepay = Math.max(0, Number(document.getElementById('spot-repay')?.value) || 0);
+            const effectiveStartBalance = Math.max(0, currentActualBalance - spotRepay);
+
+            document.getElementById('sim-start-balance').innerText = `¥${effectiveStartBalance.toLocaleString()}`;
+            const spotNoteEl = document.getElementById('sim-spot-note');
+            if (spotNoteEl) {
+                spotNoteEl.innerText = spotRepay > 0
+                    ? `現在残高 ¥${currentActualBalance.toLocaleString()} − 臨時 ¥${spotRepay.toLocaleString()}`
+                    : 'スポット臨時返済なし';
+            }
+
+            if (effectiveStartBalance <= 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--accent-repay); padding:40px 0;">🎉 ${spotRepay > 0 ? 'スポット臨時返済により即時完済となります！' : '現在の借入残高はありません'}</td></tr>`;
+                document.getElementById('sim-total-interest').innerText = `¥0`;
+                document.getElementById('sim-finish-date').innerText = spotRepay > 0 ? '即時完済' : '--';
                 if (loanChartInstance) loanChartInstance.destroy();
                 return;
             }
-            const bonusSummer = Number(document.getElementById('bonus-summer').value) || 0, bonusWinter = Number(document.getElementById('bonus-winter').value) || 0;
+
+            const baseline = computeBaselineSummary(currentActualBalance);
+            const bonusSummer = Number(document.getElementById('bonus-summer').value) || 0;
+            const bonusWinter = Number(document.getElementById('bonus-winter').value) || 0;
+
+            let balance = effectiveStartBalance;
             let count = 1, totalInterest = 0, lastRepayAmount = DEFAULT_REPAYMENT;
             const now = new Date(); let currentYear = now.getFullYear(), currentMonth = now.getMonth();
             if (now > getNextBusinessDay(new Date(currentYear, currentMonth, 8))) currentMonth += 1;
 
-            let chartLabels = [], chartPrincipalData = [], chartInterestData = [];
+            let chartLabels = [], chartPrincipalData = [], chartInterestData = [], chartBalanceData = [];
 
             while (balance > 0 && count <= 240) {
                 let exactRepayDate = getNextBusinessDay(new Date(currentYear, currentMonth + (count - 1), 8));
@@ -412,11 +933,11 @@
                 let bonusAdd = (exactMonth === 7) ? bonusSummer : (exactMonth === 12) ? bonusWinter : 0;
                 const monthlyInterest = Math.floor(balance * (ANNUAL_INTEREST_RATE / 12));
                 totalInterest += monthlyInterest;
-                
+
                 if (monthlyRepayments[monthKey] !== undefined) lastRepayAmount = monthlyRepayments[monthKey];
                 else monthlyRepayments[monthKey] = lastRepayAmount;
                 let currentRepay = lastRepayAmount, beforeBalance = balance, nextBalance = beforeBalance + monthlyInterest - currentRepay, isFinalRow = false;
-                
+
                 if (nextBalance <= 0) { currentRepay = beforeBalance + monthlyInterest; nextBalance = 0; isFinalRow = true; }
                 let principalPay = isFinalRow ? beforeBalance : (currentRepay - monthlyInterest), monthTotalPrincipal = principalPay;
 
@@ -428,9 +949,13 @@
                 tbody.insertAdjacentHTML('beforeend', `<tr class="${isFinalRow ? '完済' : ''}"><td><strong>第 ${count} 回</strong><br><span style="color:var(--text-sub); font-size:11px;">${dateDisplay}</span></td><td class="amount-col">¥${beforeBalance.toLocaleString()}</td><td class="amount-col" style="color: var(--accent-revo);">+¥${monthlyInterest.toLocaleString()}</td><td style="text-align: center;">${selectHtml}</td><td class="amount-col" style="color: ${isFinalRow ? 'var(--accent-repay)' : 'var(--text-main)'};">${isFinalRow ? '<i class="fa-solid fa-circle-check"></i> 完済' : '¥' + nextBalance.toLocaleString()}</td></tr>`);
                 balance = nextBalance;
 
-                if (isFinalRow) { 
-                    chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`); chartPrincipalData.push(monthTotalPrincipal); chartInterestData.push(monthlyInterest);
-                    document.getElementById('sim-finish-date').innerText = `${exactRepayDate.getFullYear()}年${exactMonth}月`; break; 
+                if (isFinalRow) {
+                    chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`);
+                    chartPrincipalData.push(monthTotalPrincipal);
+                    chartInterestData.push(monthlyInterest);
+                    chartBalanceData.push(0);
+                    document.getElementById('sim-finish-date').innerText = `${exactRepayDate.getFullYear()}年${exactMonth}月 (${count}回)`;
+                    break;
                 }
 
                 if (bonusAdd > 0 && balance > 0) {
@@ -440,39 +965,130 @@
                     tbody.insertAdjacentHTML('beforeend', `<tr class="${isBonusFinal ? '完済' : ''}" style="background: rgba(56, 189, 248, 0.05);"><td><strong style="color: var(--accent-credit);">★ ボーナス返済</strong><br><span style="color:var(--text-sub); font-size:11px;">${dateDisplay} (同日)</span></td><td class="amount-col">¥${beforeBonusBalance.toLocaleString()}</td><td class="amount-col" style="color: var(--text-sub);">-</td><td style="text-align: center;"><span class="badge badge-finish" style="background: var(--accent-credit); color: #fff; font-size:12px;">¥${bonusRepay.toLocaleString()}</span></td><td class="amount-col" style="color: ${isBonusFinal ? 'var(--accent-repay)' : 'var(--text-main)'};">${isBonusFinal ? '<i class="fa-solid fa-circle-check"></i> 完済' : '¥' + nextBonusBalance.toLocaleString()}</td></tr>`);
                     balance = nextBonusBalance;
                     if (isBonusFinal) {
-                        chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`); chartPrincipalData.push(monthTotalPrincipal); chartInterestData.push(monthlyInterest);
-                        document.getElementById('sim-finish-date').innerText = `${exactRepayDate.getFullYear()}年${exactMonth}月`; break;
+                        chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`);
+                        chartPrincipalData.push(monthTotalPrincipal);
+                        chartInterestData.push(monthlyInterest);
+                        chartBalanceData.push(0);
+                        document.getElementById('sim-finish-date').innerText = `${exactRepayDate.getFullYear()}年${exactMonth}月 (${count}回)`;
+                        break;
                     }
                 }
-                chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`); chartPrincipalData.push(monthTotalPrincipal); chartInterestData.push(monthlyInterest);
+                chartLabels.push(`${exactRepayDate.getFullYear()}年${exactMonth}月`);
+                chartPrincipalData.push(monthTotalPrincipal);
+                chartInterestData.push(monthlyInterest);
+                chartBalanceData.push(balance);
                 count++;
             }
-            
+
             document.getElementById('sim-total-interest').innerText = `¥${totalInterest.toLocaleString()}`;
-            
-            // グラフ描画（テーマカラー追従）
+            updateNextRepayCardUI();
+
+            const monthsDiff = baseline.months - count;
+            const interestDiff = baseline.totalInterest - totalInterest;
+            const monthsDiffEl = document.getElementById('sim-months-diff');
+            const intDiffEl = document.getElementById('sim-interest-diff');
+
+            if (monthsDiffEl) {
+                if (monthsDiff > 0) {
+                    monthsDiffEl.className = 'diff-badge diff-good';
+                    monthsDiffEl.innerText = `標準より ${monthsDiff}ヶ月 短縮！`;
+                } else if (monthsDiff < 0) {
+                    monthsDiffEl.className = 'diff-badge diff-warn';
+                    monthsDiffEl.innerText = `標準より ${Math.abs(monthsDiff)}ヶ月 延長`;
+                } else {
+                    monthsDiffEl.className = 'diff-badge diff-neutral';
+                    monthsDiffEl.innerText = '標準プランと同期間';
+                }
+            }
+            if (intDiffEl) {
+                if (interestDiff > 0) {
+                    intDiffEl.className = 'diff-badge diff-good';
+                    intDiffEl.innerText = `標準より ¥${interestDiff.toLocaleString()} お得！`;
+                } else if (interestDiff < 0) {
+                    intDiffEl.className = 'diff-badge diff-warn';
+                    intDiffEl.innerText = `標準より +¥${Math.abs(interestDiff).toLocaleString()} 増`;
+                } else {
+                    intDiffEl.className = 'diff-badge diff-neutral';
+                    intDiffEl.innerText = '標準プランと同額';
+                }
+            }
+
             const isLightMode = document.body.classList.contains('theme-light') || document.body.classList.contains('theme-neumorphism');
             const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
             const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
 
             if (loanChartInstance) loanChartInstance.destroy();
             loanChartInstance = new Chart(document.getElementById('loanChart').getContext('2d'), {
-                type: 'bar',
                 data: {
                     labels: chartLabels,
                     datasets: [
-                        { label: '元金返済分', data: chartPrincipalData, backgroundColor: '#38bdf8', borderRadius: 4 },
-                        { label: '利息', data: chartInterestData, backgroundColor: '#f43f5e', borderRadius: 4 }
+                        {
+                            type: 'line',
+                            label: '返済後残高',
+                            data: chartBalanceData,
+                            borderColor: '#4ade80',
+                            backgroundColor: 'rgba(74, 222, 128, 0.15)',
+                            borderWidth: 2.5,
+                            pointRadius: 2,
+                            tension: 0.25,
+                            yAxisID: 'y1',
+                            order: 0
+                        },
+                        {
+                            type: 'bar',
+                            label: '元金返済分',
+                            data: chartPrincipalData,
+                            backgroundColor: '#38bdf8',
+                            borderRadius: 4,
+                            yAxisID: 'y',
+                            order: 1
+                        },
+                        {
+                            type: 'bar',
+                            label: '利息',
+                            data: chartInterestData,
+                            backgroundColor: '#f43f5e',
+                            borderRadius: 4,
+                            yAxisID: 'y',
+                            order: 1
+                        }
                     ]
                 },
                 options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: chartTextColor } }, tooltip: { mode: 'index', intersect: false, callbacks: { label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toLocaleString()}` } } },
-                    scales: { x: { stacked: true, ticks: { color: chartTextColor }, grid: { color: chartGridColor } }, y: { stacked: true, ticks: { color: chartTextColor, callback: v => '¥'+v.toLocaleString() }, grid: { color: chartGridColor } } }
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: chartTextColor } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toLocaleString()}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, ticks: { color: chartTextColor }, grid: { color: chartGridColor } },
+                        y: {
+                            stacked: true,
+                            position: 'left',
+                            title: { display: true, text: '月間返済額', color: chartTextColor, font: { size: 11 } },
+                            ticks: { color: chartTextColor, callback: v => '¥' + v.toLocaleString() },
+                            grid: { color: chartGridColor }
+                        },
+                        y1: {
+                            position: 'right',
+                            min: 0,
+                            title: { display: true, text: '残高推移', color: '#4ade80', font: { size: 11 } },
+                            ticks: { color: '#4ade80', callback: v => '¥' + Math.round(v / 10000) + '万' },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
                 }
             });
+
             document.querySelectorAll('.repay-select').forEach(select => {
                 select.addEventListener('change', (e) => {
+                    document.querySelectorAll('#sim-preset-group .preset-btn').forEach(b => b.classList.remove('active-preset'));
                     const mKey = e.target.dataset.month; monthlyRepayments[mKey] = Number(e.target.value);
                     const [cYear, cMonth] = mKey.split('/').map(Number);
                     Object.keys(monthlyRepayments).forEach(key => {
@@ -485,17 +1101,30 @@
         }
 
         document.getElementById('submit-history-btn').addEventListener('click', (e) => {
-            const btn = e.target;
+            const btn = e.currentTarget;
             const dateEl = document.getElementById('repay-date'), amountEl = document.getElementById('repay-amount'), typeEl = document.getElementById('repay-type');
-            if (!amountEl || amountEl.value === "") { alert('金額を入力してください'); return; }
+            if (!amountEl || amountEl.value === "") { showToast('金額を入力してください'); return; }
             btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 送信中...`;
             fetch(MAIN_GAS_URL, { method: 'POST', body: JSON.stringify({ action: "loan", date: dateEl.value, amount: amountEl.value, type: typeEl.value }) })
             .then(res => res.json())
-            .then(result => { 
-                if (result.status === 'success') { alert('反映しました！'); localStorage.removeItem('loanDataCache'); location.reload(); } 
-                else { alert('エラー: ' + result.message); btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-plus"></i> 履歴へ反映する`; }
+            .then(result => {
+                if (result.status === 'success') {
+                    showToast('履歴に反映しました！');
+                    amountEl.value = '';
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-plus"></i> 履歴へ反映する`;
+                    fetchLoanData(true);
+                } else {
+                    showToast('エラー: ' + result.message);
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-plus"></i> 履歴へ反映する`;
+                }
             })
-            .catch(err => { alert('通信エラー: ' + err.message); btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-plus"></i> 履歴へ反映する`; });
+            .catch(err => {
+                showToast('通信エラー: ' + err.message);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-plus"></i> 履歴へ反映する`;
+            });
         });
     </script>
 </body>
