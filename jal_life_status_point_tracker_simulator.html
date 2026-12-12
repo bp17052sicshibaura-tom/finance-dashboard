@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Finance Dashboard | JAL LSP管理・予測</title>
-    <!-- Google Fonts & Font Awesome 6.4.0 (installment.html と共通) -->
+    <title>Finance Dashboard | JAL LSP & マイル管理・予測</title>
+    <!-- Google Fonts & Font Awesome 6.4.0 -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tailwind CSS -->
@@ -35,7 +35,7 @@
     </script>
     <style>
         /* ==========================================
-           installment.html と完全共通の CSS変数 & 5テーマ定義
+           5テーマ共通 CSS変数定義
         =========================================== */
         :root { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-sub: #94a3b8; --accent-credit: #38bdf8; --border-color: #334155; --sidebar-width: 260px; --grid-gap: 24px; --accent-loan: #fb923c; --accent-repay: #4ade80; --accent-bonus: #c084fc; --accent-modify: #a78bfa; --accent-revo: #f43f5e; --shadow-custom: 0 4px 12px rgba(0,0,0,0.3); --card-shadow: 0 20px 40px rgba(0,0,0,0.4); }
         body.theme-light { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-sub: #64748b; --accent-credit: #0284c7; --border-color: #e2e8f0; --accent-loan: #ea580c; --shadow-custom: 0 4px 6px rgba(0,0,0,0.05); --card-shadow: 0 10px 25px rgba(0,0,0,0.1); }
@@ -50,7 +50,7 @@
         body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; overflow-x: hidden; margin: 0; padding: 0; padding-bottom: env(safe-area-inset-bottom); transition: background 0.3s, color 0.3s; }
 
         /* ==========================================
-           installment.html と完全同一のハンバーガー & サイドバー
+           サイドバー & ハンバーガーメニュー
         =========================================== */
         .menu-toggle { position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: var(--shadow-custom); transition: all 0.2s; }
         .sidebar { position: fixed; top: 0; left: calc(-1 * var(--sidebar-width)); width: var(--sidebar-width); height: 100vh; background: var(--bg-card); border-right: 1px solid var(--border-color); z-index: 1000; padding: 80px 16px 20px 16px; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
@@ -65,7 +65,7 @@
         .main-wrapper { flex: 1; width: 100%; padding: 40px 20px 40px 20px; margin-left: 0; transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; min-height: 100vh; }
         @media (min-width: 1024px) { body.sidebar-open .main-wrapper { margin-left: var(--sidebar-width); } .sidebar-overlay { display: none !important; } }
         .container { max-width: 1200px; width: 100%; margin: 0 auto; padding-top: 40px; flex: 1; }
-        header.page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        header.page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
         header.page-header h1 { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 0; color: var(--text-main); }
         header.page-header h1 span { color: var(--text-sub); font-size: 14px; display: block; margin-top: 6px; font-weight: 400; }
         .select-custom { padding: 8px 12px; font-weight: 600; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 6px; outline: none; cursor: pointer; transition: all 0.3s; font-size: 13px; }
@@ -83,161 +83,65 @@
         }
 
         /* ==========================================
-           JAL LSP Tracker テーマ連動スタイル
+           グラデーション & テーマ連動コンポーネント
         =========================================== */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 3px; }
 
-        .jal-gradient {
-            background: linear-gradient(135deg, #c00000 0%, #8b0000 100%);
-        }
-        body.theme-luxury .jal-gradient {
-            background: linear-gradient(135deg, #c00000 0%, #7f1d1d 100%);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-        }
+        .jal-gradient { background: linear-gradient(135deg, #c00000 0%, #8b0000 100%); }
+        body.theme-luxury .jal-gradient { background: linear-gradient(135deg, #c00000 0%, #7f1d1d 100%); border: 1px solid rgba(212, 175, 55, 0.35); }
+        .mile-gradient { background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); }
+        body.theme-luxury .mile-gradient { background: linear-gradient(135deg, #b45309 0%, #78350f 100%); border: 1px solid rgba(212, 175, 55, 0.45); }
 
-        .theme-card,
-        .modal-panel {
-            background-color: var(--bg-card) !important;
-            border-color: var(--border-color) !important;
-            box-shadow: var(--shadow-custom);
-        }
-        body.theme-neumorphism .theme-card,
-        body.theme-neumorphism .modal-panel {
-            border-color: transparent !important;
-        }
+        .theme-card, .modal-panel { background-color: var(--bg-card) !important; border-color: var(--border-color) !important; box-shadow: var(--shadow-custom); }
+        body.theme-neumorphism .theme-card, body.theme-neumorphism .modal-panel { border-color: transparent !important; }
 
-        /* 内部サーフェス (bg-slate-50 / bg-slate-100) */
-        .bg-slate-50,
-        .bg-slate-100 {
-            background-color: var(--bg-main) !important;
-        }
-        body.theme-glass .bg-slate-50,
-        body.theme-glass .bg-slate-100 {
-            background-color: rgba(15, 23, 42, 0.45) !important;
-        }
-        body.theme-neumorphism .bg-slate-50,
-        body.theme-neumorphism .bg-slate-100 {
-            background-color: #e0e5ec !important;
-            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
-            border-color: transparent !important;
-        }
+        .bg-slate-50, .bg-slate-100 { background-color: var(--bg-main) !important; }
+        body.theme-glass .bg-slate-50, body.theme-glass .bg-slate-100 { background-color: rgba(15, 23, 42, 0.45) !important; }
+        body.theme-neumorphism .bg-slate-50, body.theme-neumorphism .bg-slate-100 { background-color: #e0e5ec !important; box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important; border-color: transparent !important; }
 
-        .hover\:bg-slate-50:hover,
-        .hover\:bg-slate-100:hover,
-        .hover\:bg-slate-200:hover {
-            background-color: rgba(150, 150, 150, 0.12) !important;
-        }
+        .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-200:hover { background-color: rgba(150, 150, 150, 0.12) !important; }
 
-        /* テキストカラー連動 */
-        .text-slate-900,
-        .text-slate-800 {
-            color: var(--text-main) !important;
-        }
-        .text-slate-700,
-        .text-slate-600,
-        .text-slate-500,
-        .text-slate-400 {
-            color: var(--text-sub) !important;
-        }
-        .text-jal-red,
-        .text-jal-darkred {
-            color: var(--accent-revo) !important;
-        }
-        body.theme-light .text-jal-red,
-        body.theme-light .text-jal-darkred,
-        body.theme-neumorphism .text-jal-red,
-        body.theme-neumorphism .text-jal-darkred {
-            color: #c00000 !important;
-        }
+        .text-slate-900, .text-slate-800 { color: var(--text-main) !important; }
+        .text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400 { color: var(--text-sub) !important; }
+        .text-jal-red, .text-jal-darkred { color: var(--accent-revo) !important; }
+        body.theme-light .text-jal-red, body.theme-light .text-jal-darkred, body.theme-neumorphism .text-jal-red, body.theme-neumorphism .text-jal-darkred { color: #c00000 !important; }
+        .text-mile-accent { color: var(--accent-credit) !important; }
 
-        /* ボーダーカラー連動 */
-        .border-slate-300,
-        .border-slate-200,
-        .border-slate-100,
-        .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-            border-color: var(--border-color) !important;
-        }
+        .border-slate-300, .border-slate-200, .border-slate-100, .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-color) !important; }
 
-        /* 赤アクセント背景ボックス */
-        .bg-red-50\/80,
-        .bg-red-50\/30,
-        .bg-red-50 {
-            background-color: rgba(244, 63, 94, 0.12) !important;
-        }
-        body.theme-light .bg-red-50\/80,
-        body.theme-light .bg-red-50\/30,
-        body.theme-light .bg-red-50 {
-            background-color: #fef2f2 !important;
-        }
-        body.theme-neumorphism .bg-red-50\/80,
-        body.theme-neumorphism .bg-red-50\/30,
-        body.theme-neumorphism .bg-red-50 {
-            background-color: #e0e5ec !important;
-            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
-        }
-        .border-red-200 {
-            border-color: rgba(244, 63, 94, 0.35) !important;
-        }
-        body.theme-neumorphism .border-red-200 {
-            border-color: transparent !important;
-        }
+        .bg-red-50\/80, .bg-red-50\/30, .bg-red-50 { background-color: rgba(244, 63, 94, 0.12) !important; }
+        body.theme-light .bg-red-50\/80, body.theme-light .bg-red-50\/30, body.theme-light .bg-red-50 { background-color: #fef2f2 !important; }
+        body.theme-neumorphism .bg-red-50\/80, body.theme-neumorphism .bg-red-50\/30, body.theme-neumorphism .bg-red-50 { background-color: #e0e5ec !important; box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important; }
+        .border-red-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
+        body.theme-neumorphism .border-red-200 { border-color: transparent !important; }
 
-        /* 装飾バブル */
-        .decorative-circle {
-            background-color: rgba(244, 63, 94, 0.12) !important;
-        }
-        body.theme-neumorphism .decorative-circle {
-            display: none !important;
-        }
+        .bg-sky-50\/80, .bg-sky-50\/30, .bg-sky-50 { background-color: rgba(56, 189, 248, 0.12) !important; }
+        body.theme-light .bg-sky-50\/80, body.theme-light .bg-sky-50\/30, body.theme-light .bg-sky-50 { background-color: #f0f9ff !important; }
+        body.theme-neumorphism .bg-sky-50\/80, body.theme-neumorphism .bg-sky-50\/30, body.theme-neumorphism .bg-sky-50 { background-color: #e0e5ec !important; box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important; }
+        .border-sky-200 { border-color: rgba(56, 189, 248, 0.35) !important; }
 
-        /* フォーム要素連動 */
-        input[type="text"],
-        input[type="number"],
-        input[type="date"],
-        input[type="url"],
-        select:not(.select-custom) {
-            background-color: var(--bg-main) !important;
-            color: var(--text-main) !important;
-            border-color: var(--border-color) !important;
-        }
-        body.theme-glass input[type="text"],
-        body.theme-glass input[type="number"],
-        body.theme-glass input[type="date"],
-        body.theme-glass input[type="url"],
-        body.theme-glass select:not(.select-custom) {
-            background-color: rgba(15, 23, 42, 0.55) !important;
-        }
-        body.theme-neumorphism input[type="text"],
-        body.theme-neumorphism input[type="number"],
-        body.theme-neumorphism input[type="date"],
-        body.theme-neumorphism input[type="url"],
-        body.theme-neumorphism select:not(.select-custom) {
-            background-color: #e0e5ec !important;
-            box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important;
-            border-color: transparent !important;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.65);
-        }
-        body.theme-light input[type="date"]::-webkit-calendar-picker-indicator,
-        body.theme-neumorphism input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: none;
-        }
+        .decorative-circle { background-color: rgba(244, 63, 94, 0.12) !important; transition: background-color 0.3s; }
+        .decorative-circle.mile-mode { background-color: rgba(56, 189, 248, 0.12) !important; }
+        body.theme-neumorphism .decorative-circle { display: none !important; }
 
-        thead.sticky-thead {
-            background-color: var(--bg-card) !important;
-            border-bottom: 1px solid var(--border-color) !important;
-        }
+        input[type="text"], input[type="number"], input[type="date"], input[type="url"], select:not(.select-custom) { background-color: var(--bg-main) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
+        body.theme-glass input[type="text"], body.theme-glass input[type="number"], body.theme-glass input[type="date"], body.theme-glass input[type="url"], body.theme-glass select:not(.select-custom) { background-color: rgba(15, 23, 42, 0.55) !important; }
+        body.theme-neumorphism input[type="text"], body.theme-neumorphism input[type="number"], body.theme-neumorphism input[type="date"], body.theme-neumorphism input[type="url"], body.theme-neumorphism select:not(.select-custom) { background-color: #e0e5ec !important; box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff !important; border-color: transparent !important; }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.65); }
+        body.theme-light input[type="date"]::-webkit-calendar-picker-indicator, body.theme-neumorphism input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
+
+        thead.sticky-thead { background-color: var(--bg-card) !important; border-bottom: 1px solid var(--border-color) !important; }
     </style>
 </head>
 <body class="sidebar-open">
 
-    <!-- installment.html と完全同一のオーバーレイ & ハンバーガーボタン & サイドバー -->
+    <!-- サイドバーオーバーレイ & ハンバーガーボタン -->
     <div id="sidebar-overlay" class="sidebar-overlay"></div>
-    <button class="menu-toggle" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+    <button class="menu-toggle" id="menu-btn" aria-label="メニュー開閉"><i class="fa-solid fa-bars"></i></button>
 
+    <!-- サイドバーナビゲーション -->
     <div class="sidebar" id="sidebar">
         <ul class="nav-list">
             <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie" style="color: var(--accent-credit);"></i>実績管理ダッシュボード</a>
@@ -245,26 +149,25 @@
             <a href="credit-card.html" class="nav-item"><i class="fa-solid fa-credit-card" style="color: var(--accent-credit);"></i>メインクレカ</a>
             <a href="credit-card-2.html" class="nav-item"><i class="fa-brands fa-cc-visa" style="color: var(--accent-credit);"></i>サブクレカ(リボ)</a>
             <a href="installment.html" class="nav-item"><i class="fa-solid fa-layer-group" style="color: var(--accent-bonus);"></i>分割・ボーナス管理</a>
-            <a href="jal_life_status_point_tracker_simulator.html" class="nav-item active"><i class="fa-solid fa-plane" style="color: var(--accent-revo);"></i>JAL LSP管理・予測</a>
+            <a href="jal_life_status_point_tracker_simulator.html" class="nav-item active"><i class="fa-solid fa-plane" style="color: var(--accent-revo);"></i>JAL LSP &amp; マイル管理</a>
         </ul>
-        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.1</div>
+        <div style="font-size: 11px; color: var(--text-sub); text-align: center;">Finance Dashboard v5.2</div>
     </div>
 
-    <!-- Toast Notifications Container -->
+    <!-- トースト通知コンテナ -->
     <div id="toastContainer" class="fixed top-5 right-4 z-[3000] flex flex-col space-y-2 pointer-events-none"></div>
 
     <!-- メインコンテンツラッパー -->
     <div class="main-wrapper">
         <div class="container space-y-6">
 
-            <!-- installment.html と共通スタイルのページヘッダー + アクションボタン -->
+            <!-- ページヘッダー -->
             <header class="page-header">
                 <div>
-                    <h1>JAL LSP Tracker &amp; Simulator <span>JAL Life Status Point 積算管理 &amp; 将来到達予測シミュレーター (JGC 1,500目標)</span></h1>
+                    <h1 id="pageMainTitle">JAL LSP Tracker &amp; Simulator <span>JAL Life Status Point 積算管理 &amp; 将来到達予測シミュレーター (JGC 1,500目標)</span></h1>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <!-- テーマスイッチャー -->
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
                         <select id="theme-selector" class="select-custom">
@@ -289,24 +192,38 @@
                         <i data-lucide="settings-2" class="w-4 h-4 text-slate-500"></i>
                         <span>定例マスタ設定</span>
                     </button>
-                    <button type="button" onclick="window.openBatchRoutineModal()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm transition cursor-pointer">
+                    <button type="button" id="batchRegisterHeaderBtn" onclick="window.openBatchRoutineModal()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm transition cursor-pointer">
                         <i data-lucide="zap" class="w-4 h-4"></i>
-                        <span>定例ポイント一括登録</span>
+                        <span id="batchRegisterBtnLabel">定例ポイント一括登録</span>
                     </button>
                 </div>
             </header>
 
-            <!-- Section 1: Dashboard KPIs & Status Tier -->
+            <!-- モード切り替えタブ (LSP vs JALマイル) -->
+            <div class="theme-card p-1.5 rounded-2xl border grid grid-cols-2 gap-2">
+                <button type="button" id="tabBtnLsp" onclick="window.switchTrackerMode('lsp')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer jal-gradient text-white shadow-sm">
+                    <i class="fa-solid fa-award"></i>
+                    <span>JAL Life Status Point (LSP)</span>
+                    <span id="tabLspSummaryBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] bg-black/25 text-white font-bold">0 LSP</span>
+                </button>
+                <button type="button" id="tabBtnMile" onclick="window.switchTrackerMode('mile')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-plane-departure"></i>
+                    <span>JALマイル (Mileage)</span>
+                    <span id="tabMileSummaryBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] bg-slate-200/70 text-slate-700 font-bold">0 マイル</span>
+                </button>
+            </div>
+
+            <!-- Section 1: ダッシュボード KPI & グレード／特典航空券マイルストーン -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Left: Progress Toward 1,500 LSP (lg:col-span-8) -->
+                <!-- 左側: 目標達成プログレス & ペース指標 (lg:col-span-8) -->
                 <div class="lg:col-span-8 theme-card rounded-2xl p-6 border flex flex-col justify-between relative overflow-hidden">
-                    <div class="decorative-circle absolute -right-16 -top-16 w-52 h-52 rounded-full opacity-60 pointer-events-none"></div>
+                    <div id="kpiDecorativeCircle" class="decorative-circle absolute -right-16 -top-16 w-52 h-52 rounded-full opacity-60 pointer-events-none"></div>
 
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div class="flex items-center space-x-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Current Total LSP</span>
+                                <span id="kpiOverlineLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">Current Total LSP</span>
                                 <span id="tierBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
                                     JMB 会員
                                 </span>
@@ -314,21 +231,30 @@
                             <span id="lastUpdatedDate" class="text-xs text-slate-400">最終記録: なし</span>
                         </div>
 
-                        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
-                            <div class="flex items-baseline">
-                                <span id="currentPointsDisplay" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">0</span>
-                                <span class="text-lg font-bold text-slate-500 ml-1.5">LSP</span>
+                        <div class="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+                            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                                <div class="flex items-baseline">
+                                    <span id="currentPointsDisplay" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">0</span>
+                                    <span id="currentUnitDisplay" class="text-lg font-bold text-slate-500 ml-1.5">LSP</span>
+                                </div>
+                                <div class="text-sm text-slate-500">
+                                    / <span id="targetGoalLabelText">JGC入会目標</span> <strong id="targetGoalValueDisplay" class="text-slate-800">1,500</strong> <span id="targetGoalUnitDisplay">LSP</span>
+                                </div>
                             </div>
-                            <div class="text-sm text-slate-500">
-                                / JGC入会目標 <strong class="text-slate-800">1,500</strong> LSP
+
+                            <!-- JALマイル目標値変更コントロール (マイルモードのみ表示) -->
+                            <div id="mileTargetEditBox" class="hidden flex items-center space-x-1.5 text-xs">
+                                <span class="text-slate-500 font-semibold">目標設定:</span>
+                                <input type="number" id="mileGoalInput" min="1000" step="1000" class="w-28 px-2.5 py-1 border rounded-lg text-xs font-bold">
+                                <button type="button" onclick="window.updateMileTarget()" class="px-2.5 py-1 rounded-lg mile-gradient text-white font-bold cursor-pointer hover:opacity-90">変更</button>
                             </div>
                         </div>
 
-                        <!-- Progress Bar -->
+                        <!-- プログレスバー -->
                         <div class="space-y-2 mb-5">
                             <div class="flex justify-between text-xs font-semibold text-slate-600">
-                                <span>1,500 LSP 達成率: <span id="progressPercentageText" class="text-jal-red font-extrabold">0.0%</span></span>
-                                <span>到達まで残り: <strong id="remainingPointsText" class="text-slate-900 text-sm">1,500</strong> LSP</span>
+                                <span><span id="progressGoalPrefix">1,500 LSP</span> 達成率: <span id="progressPercentageText" class="text-jal-red font-extrabold">0.0%</span></span>
+                                <span>到達まで残り: <strong id="remainingPointsText" class="text-slate-900 text-sm">1,500</strong> <span id="remainingUnitDisplay">LSP</span></span>
                             </div>
                             <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
                                 <div id="progressBar" class="jal-gradient h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -336,22 +262,22 @@
                         </div>
                     </div>
 
-                    <!-- Key Pace Metrics -->
+                    <!-- ペース・到達予測サマリー -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-100">
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
                             <div class="text-xs text-slate-500 font-medium">選択中の予測ペース</div>
                             <div class="text-lg font-extrabold text-slate-900 mt-0.5">
-                                <span id="recentAvgPace">0.0</span> <span class="text-xs font-normal text-slate-500">LSP / 月</span>
+                                <span id="recentAvgPace">0.0</span> <span id="paceUnitText1" class="text-xs font-normal text-slate-500">LSP / 月</span>
                             </div>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                            <div class="text-xs text-slate-500 font-medium">有効な定例ポイント合計</div>
+                            <div id="routineMetricLabel" class="text-xs text-slate-500 font-medium">有効な定例ポイント合計</div>
                             <div class="text-lg font-extrabold text-slate-900 mt-0.5">
-                                <span id="routineMonthlyPace">0</span> <span class="text-xs font-normal text-slate-500">LSP / 月</span>
+                                <span id="routineMonthlyPace">0</span> <span id="paceUnitText2" class="text-xs font-normal text-slate-500">LSP / 月</span>
                             </div>
                         </div>
-                        <div class="p-3 bg-red-50/80 border border-red-200 rounded-xl">
-                            <div class="text-xs text-jal-darkred font-bold">1,500 LSP 到達予測時期</div>
+                        <div id="targetPredictionCard" class="p-3 bg-red-50/80 border border-red-200 rounded-xl">
+                            <div id="targetPredictionTitle" class="text-xs text-jal-darkred font-bold">1,500 LSP 到達予測時期</div>
                             <div class="text-base font-black text-jal-red mt-0.5" id="predictedTargetDate">
                                 --
                             </div>
@@ -359,9 +285,10 @@
                     </div>
                 </div>
 
-                <!-- Right: JAL Life Status Milestones (lg:col-span-4) -->
+                <!-- 右側: グレード基準 / 特典航空券マイル目安パネル (lg:col-span-4) -->
                 <div class="lg:col-span-4 theme-card rounded-2xl p-6 border flex flex-col justify-between">
-                    <div>
+                    <!-- LSP グレード基準 -->
+                    <div id="lspMilestonesPanel">
                         <div class="flex items-center justify-between mb-4">
                             <h2 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
                                 <i data-lucide="award" class="w-4 h-4 text-jal-red"></i>
@@ -371,8 +298,7 @@
                         </div>
 
                         <div class="space-y-2.5">
-                            <!-- 250 LSP: JMB Elite -->
-                            <div id="tierEliteCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                                 <div class="flex items-center space-x-2.5">
                                     <div class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold">E</div>
                                     <div>
@@ -383,8 +309,7 @@
                                 <span id="eliteBadgeStatus" class="font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">未達成</span>
                             </div>
 
-                            <!-- 1500 LSP: JGC Three Star -->
-                            <div id="tierJgcCard" class="p-3 rounded-xl border border-red-200 bg-red-50/30 flex items-center justify-between text-xs">
+                            <div class="p-3 rounded-xl border border-red-200 bg-red-50/30 flex items-center justify-between text-xs">
                                 <div class="flex items-center space-x-2.5">
                                     <div class="w-7 h-7 rounded-full bg-red-50 text-jal-red flex items-center justify-center font-bold">★3</div>
                                     <div>
@@ -395,8 +320,7 @@
                                 <span id="jgcBadgeStatus" class="font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red">目標</span>
                             </div>
 
-                            <!-- 3000 LSP: Four Star -->
-                            <div id="tier4StarCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                                 <div class="flex items-center space-x-2.5">
                                     <div class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold">★4</div>
                                     <div>
@@ -407,8 +331,7 @@
                                 <span id="star4BadgeStatus" class="font-medium text-slate-400">3,000 LSP</span>
                             </div>
 
-                            <!-- 6000 LSP: Five Star -->
-                            <div id="tier5StarCard" class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                            <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
                                 <div class="flex items-center space-x-2.5">
                                     <div class="w-7 h-7 rounded-full bg-slate-900 text-amber-400 border border-amber-400/40 flex items-center justify-center font-bold">★5</div>
                                     <div>
@@ -421,27 +344,61 @@
                         </div>
                     </div>
 
+                    <!-- JALマイル 特典航空券目安 (マイルモードのみ表示) -->
+                    <div id="mileMilestonesPanel" class="hidden">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h2 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
+                                <i data-lucide="plane" class="w-4 h-4 text-mile-accent"></i>
+                                <span>特典航空券マイル目安</span>
+                            </h2>
+                            <div class="flex items-center space-x-1">
+                                <button type="button" id="toggleAwardEditBtn" onclick="window.toggleAwardEditMode()" class="px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer transition">
+                                    ✏️ 編集
+                                </button>
+                                <button type="button" onclick="window.resetMileBenchmarks()" title="2025年6月改定後の最新基準に戻す" class="px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-500 cursor-pointer transition">
+                                    基準リセット
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-2.5 pb-1.5 border-b border-slate-100">
+                            <span>2025年6月改定後の基本マイル基準（往復）</span>
+                            <span>※PLUS変動あり</span>
+                        </div>
+
+                        <div class="space-y-2 max-h-[260px] overflow-y-auto pr-0.5" id="mileBenchmarkList"></div>
+
+                        <!-- 手動追加フォーム (編集モード時に表示) -->
+                        <form id="addAwardBenchmarkForm" onsubmit="window.handleAddAwardBenchmark(event)" class="hidden mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs">
+                            <div class="text-[11px] font-bold text-slate-700">＋ 特典航空券・目標マイルを追加</div>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="newAwardTitle" placeholder="路線・クラス (例: 沖縄往復)" required class="flex-1 min-w-0 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                                <input type="number" id="newAwardMiles" placeholder="必要マイル" min="100" step="100" required class="w-24 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none">
+                                <button type="submit" class="px-2.5 py-1.5 rounded-lg mile-gradient text-white font-bold text-xs shrink-0 cursor-pointer hover:opacity-90">追加</button>
+                            </div>
+                        </form>
+                    </div>
+
                     <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                        <span>まずはテストデータで試す場合 👉</span>
-                        <button type="button" onclick="window.loadSampleData()" class="text-jal-red hover:underline font-bold cursor-pointer">
+                        <span>初期データを再投入する場合 👉</span>
+                        <button type="button" id="sampleDataBtn" onclick="window.loadSampleData()" class="text-jal-red hover:underline font-bold cursor-pointer">
                             サンプルデータを投入
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Section 2: 1,500 LSP Future Prediction Graph -->
+            <!-- Section 2: 将来到達予測グラフ (Chart.js) -->
             <div class="theme-card rounded-2xl p-6 border">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center space-x-2">
-                            <i data-lucide="trending-up" class="w-5 h-5 text-jal-red"></i>
-                            <span>過去の積算実績に基づく 1,500 LSP 到達予測グラフ</span>
+                            <i data-lucide="trending-up" id="chartSectionIcon" class="w-5 h-5 text-jal-red"></i>
+                            <span id="chartSectionTitle">過去の積算実績に基づく 1,500 LSP 到達予測グラフ</span>
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">積算履歴から月間獲得ペースを自動算出し、1,500 LSP到達までの将来予測曲線をプロットします</p>
+                        <p id="chartSectionSubtitle" class="text-xs text-slate-500 mt-0.5">積算履歴から月間獲得ペースを自動算出し、1,500 LSP到達までの将来予測曲線をプロットします</p>
                     </div>
 
-                    <!-- Simulation Mode Switcher Buttons -->
                     <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
                         <button type="button" id="paceMode3mBtn" onclick="window.setPaceMode('3m')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                             直近3ヶ月実績 (<span id="btnPace3mVal">0</span>/月)
@@ -458,36 +415,34 @@
                     </div>
                 </div>
 
-                <!-- Active Simulation Status Bar -->
                 <div class="bg-slate-50 rounded-xl p-3.5 my-3 flex flex-wrap items-center justify-between gap-3 text-xs border border-slate-200/70">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-md theme-card border border-slate-200 text-slate-700 font-bold">
-                            適用中の予測ペース: <strong id="activePaceRateText" class="text-jal-red ml-1 text-sm font-black">0.0</strong> <span class="text-slate-500 ml-1">LSP / 月</span>
+                            適用中の予測ペース: <strong id="activePaceRateText" class="text-jal-red ml-1 text-sm font-black">0.0</strong> <span id="activePaceUnitText" class="text-slate-500 ml-1">LSP / 月</span>
                         </span>
                         <span id="activePaceDescription" class="text-slate-600 font-medium"></span>
                     </div>
-                    <div class="flex items-center space-x-2 theme-card px-3 py-1.5 rounded-lg border border-red-200">
-                        <i data-lucide="calendar-check" class="w-4 h-4 text-jal-red"></i>
-                        <span class="text-slate-600 font-medium">1,500 LSP 到達予測:</span>
+                    <div id="chartGoalTagContainer" class="flex items-center space-x-2 theme-card px-3 py-1.5 rounded-lg border border-red-200">
+                        <i data-lucide="calendar-check" id="chartGoalIcon" class="w-4 h-4 text-jal-red"></i>
+                        <span id="chartGoalTagPrefix" class="text-slate-600 font-medium">1,500 LSP 到達予測:</span>
                         <strong id="chartGoalDateTag" class="text-jal-red font-black text-sm">--</strong>
                     </div>
                 </div>
 
-                <!-- Chart Canvas -->
                 <div class="relative w-full h-[320px] sm:h-[380px] mt-2">
                     <canvas id="predictionChart"></canvas>
                 </div>
             </div>
 
-            <!-- Section 3: Add Point Form & History Table -->
+            <!-- Section 3: 手入力追加フォーム & 積算履歴テーブル -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                <!-- Left: Manual Record Form (lg:col-span-4) -->
+                <!-- 左側: 積算履歴追加フォーム (lg:col-span-4) -->
                 <div class="lg:col-span-4 theme-card rounded-2xl p-6 border h-fit space-y-5">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
-                            <i data-lucide="plus-circle" class="w-5 h-5 text-jal-red"></i>
-                            <span>ポイント積算履歴を追加</span>
+                            <i data-lucide="plus-circle" id="formHeaderIcon" class="w-5 h-5 text-jal-red"></i>
+                            <span id="formHeaderTitle">ポイント積算履歴を追加</span>
                         </h3>
                     </div>
 
@@ -500,7 +455,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="font-bold text-slate-700" for="inputCategory">カテゴリ</label>
-                                <button type="button" onclick="window.openModal('categoryMasterModal')" class="text-[11px] text-jal-red hover:underline font-semibold cursor-pointer">
+                                <button type="button" id="formEditCatBtn" onclick="window.openModal('categoryMasterModal')" class="text-[11px] text-jal-red hover:underline font-semibold cursor-pointer">
                                     ＋カテゴリ編集
                                 </button>
                             </div>
@@ -509,7 +464,7 @@
                         </div>
 
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1" for="inputPoints">獲得LSP (ポイント数)</label>
+                            <label id="inputPointsLabel" class="block font-bold text-slate-700 mb-1" for="inputPoints">獲得LSP (ポイント数)</label>
                             <input type="number" id="inputPoints" min="0.5" step="0.5" placeholder="例: 5" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
                         </div>
 
@@ -518,16 +473,16 @@
                             <input type="text" id="inputMemo" placeholder="例: 羽田-新千歳 搭乗分 / 10月決済分" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm focus:outline-none">
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-4 rounded-xl jal-gradient text-white font-bold text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer">
+                        <button type="submit" id="submitRecordBtn" class="w-full py-3 px-4 rounded-xl jal-gradient text-white font-bold text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                             <span>履歴に追加する</span>
                         </button>
                     </form>
 
-                    <!-- Carryover / Initial Balance Quick Box -->
+                    <!-- 初期残高一括登録ボックス -->
                     <div class="pt-4 border-t border-slate-100 space-y-2">
-                        <div class="text-xs font-bold text-slate-700">過去の獲得済み累計LSPを一括登録</div>
-                        <p class="text-[11px] text-slate-500">アプリ利用開始前の保有LSPがある場合はこちらから1クリックで登録できます。</p>
+                        <div id="initialBalanceTitle" class="text-xs font-bold text-slate-700">過去の獲得済み累計LSPを一括登録</div>
+                        <p id="initialBalanceDesc" class="text-[11px] text-slate-500">アプリ利用開始前の保有LSPがある場合はこちらから1クリックで登録できます。</p>
                         <div class="flex space-x-2">
                             <input type="number" id="initialBalanceInput" min="1" step="1" placeholder="例: 450" class="flex-1 px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none">
                             <button type="button" onclick="window.handleSaveInitialBalance()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition cursor-pointer shrink-0 border border-slate-600">
@@ -537,14 +492,13 @@
                     </div>
                 </div>
 
-                <!-- Right: Points History Table (lg:col-span-8) -->
+                <!-- 右側: 積算履歴テーブル (lg:col-span-8) -->
                 <div class="lg:col-span-8 theme-card rounded-2xl p-6 border flex flex-col justify-between">
                     <div>
-                        <!-- Table Header & Export Tools -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                             <div class="flex items-center space-x-2">
-                                <i data-lucide="list-ordered" class="w-5 h-5 text-jal-red"></i>
-                                <h3 class="text-base font-bold text-slate-900">ポイント積算履歴一覧</h3>
+                                <i data-lucide="list-ordered" id="tableHeaderIcon" class="w-5 h-5 text-jal-red"></i>
+                                <h3 id="tableHeaderTitle" class="text-base font-bold text-slate-900">ポイント積算履歴一覧</h3>
                                 <span id="recordCountBadge" class="text-xs bg-slate-100 text-slate-700 font-bold px-2.5 py-0.5 rounded-full">0件</span>
                             </div>
 
@@ -568,7 +522,6 @@
                             </div>
                         </div>
 
-                        <!-- Search & Category Filter -->
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4">
                             <div class="relative flex-1">
                                 <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
@@ -579,7 +532,6 @@
                             </select>
                         </div>
 
-                        <!-- History Table -->
                         <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[460px] overflow-y-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead class="sticky-thead text-slate-600 font-bold sticky top-0 z-10">
@@ -587,8 +539,8 @@
                                         <th class="py-3 px-3">日付</th>
                                         <th class="py-3 px-3">カテゴリ</th>
                                         <th class="py-3 px-3">内容・メモ</th>
-                                        <th class="py-3 px-3 text-right">獲得LSP</th>
-                                        <th class="py-3 px-3 text-right">累計LSP</th>
+                                        <th id="thEarnedLabel" class="py-3 px-3 text-right">獲得LSP</th>
+                                        <th id="thCumulativeLabel" class="py-3 px-3 text-right">累計LSP</th>
                                         <th class="py-3 px-2 text-center w-12">削除</th>
                                     </tr>
                                 </thead>
@@ -597,18 +549,17 @@
                             </table>
                         </div>
 
-                        <!-- Empty State -->
                         <div id="emptyTableState" class="hidden py-12 text-center">
                             <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
                                 <i data-lucide="inbox" class="w-6 h-6"></i>
                             </div>
                             <p class="text-slate-700 font-bold text-sm">表示できる積算履歴がありません</p>
-                            <p class="text-slate-400 text-xs mt-1">左のフォームから追加するか、「定例ポイント一括登録」をお試しください</p>
+                            <p class="text-slate-400 text-xs mt-1">左のフォームから追加するか、「定例一括登録」をお試しください</p>
                         </div>
                     </div>
 
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                        <span>※ 新しい順に表示しています（累計LSPは日付順に自動計算）</span>
+                        <span id="tableFooterNote">※ 新しい順に表示しています（累計LSPは日付順に自動計算）</span>
                         <span>表示中: <strong id="visibleRecordCount" class="text-slate-800">0</strong> 件</span>
                     </div>
                 </div>
@@ -618,20 +569,20 @@
     </div>
 
     <!-- ==========================================
-         MODALS (サイドバーより前面 z-[2000] + テーマ対応)
+         MODALS
     =========================================== -->
 
-    <!-- Modal 1: Quick Routine Batch Registration Modal -->
+    <!-- Modal 1: 定例一括登録モーダル -->
     <div id="batchRoutineModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-md w-full p-6 border space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-full bg-red-50 text-jal-red flex items-center justify-center">
+                    <div id="batchModalIconBox" class="w-8 h-8 rounded-full bg-red-50 text-jal-red flex items-center justify-center">
                         <i data-lucide="zap" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">定例ポイント一括登録</h3>
-                        <p class="text-xs text-slate-500">毎月の定例獲得ポイントをまとめて履歴に追加します</p>
+                        <h3 id="batchModalTitle" class="text-base font-bold text-slate-900">定例ポイント一括登録</h3>
+                        <p id="batchModalSubtitle" class="text-xs text-slate-500">毎月の定例獲得ポイントをまとめて履歴に追加します</p>
                     </div>
                 </div>
                 <button type="button" onclick="window.closeModal('batchRoutineModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
@@ -656,8 +607,8 @@
                     </div>
                 </div>
 
-                <div class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center justify-between">
-                    <span class="text-slate-700 font-bold">一括追加される合計LSP:</span>
+                <div id="batchTotalBox" class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center justify-between">
+                    <span id="batchTotalLabel" class="text-slate-700 font-bold">一括追加される合計LSP:</span>
                     <span id="batchTotalPreview" class="text-jal-red font-black text-base">+0 LSP</span>
                 </div>
             </div>
@@ -666,14 +617,14 @@
                 <button type="button" onclick="window.closeModal('batchRoutineModal')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">
                     キャンセル
                 </button>
-                <button type="button" onclick="window.executeBatchRoutine()" class="px-4 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm cursor-pointer">
+                <button type="button" id="executeBatchBtn" onclick="window.executeBatchRoutine()" class="px-4 py-2 rounded-lg text-xs font-bold text-white jal-gradient hover:opacity-95 shadow-sm cursor-pointer">
                     選択項目を一括登録する
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal 2: Routine Master Settings Modal -->
+    <!-- Modal 2: 定例マスタ設定モーダル -->
     <div id="masterRoutineModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -682,8 +633,8 @@
                         <i data-lucide="settings-2" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">定例ポイントマスタ設定</h3>
-                        <p class="text-xs text-slate-500">毎月決まって獲得するポイント項目を登録・ON/OFF管理します</p>
+                        <h3 id="routineMasterTitle" class="text-base font-bold text-slate-900">定例ポイントマスタ設定</h3>
+                        <p class="text-xs text-slate-500">毎月決まって獲得する項目を登録・ON/OFF管理します</p>
                     </div>
                 </div>
                 <button type="button" onclick="window.closeModal('masterRoutineModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
@@ -711,8 +662,8 @@
                         </select>
                     </div>
                     <div class="sm:col-span-3 flex space-x-1">
-                        <input type="number" id="newRoutinePoints" placeholder="LSP" min="0.5" step="0.5" required class="w-full px-2 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
-                        <button type="submit" class="px-3 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
+                        <input type="number" id="newRoutinePoints" placeholder="数値" min="0.5" step="0.5" required class="w-full px-2 py-2 border border-slate-300 rounded-lg text-slate-800 focus:outline-none">
+                        <button type="submit" id="addRoutineSubmitBtn" class="px-3 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
                             追加
                         </button>
                     </div>
@@ -727,7 +678,7 @@
         </div>
     </div>
 
-    <!-- Modal 3: Category Master Management Modal -->
+    <!-- Modal 3: カテゴリ管理モーダル -->
     <div id="categoryMasterModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -736,7 +687,7 @@
                         <i data-lucide="tags" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">カテゴリ管理・メンテナンス</h3>
+                        <h3 id="categoryMasterTitle" class="text-base font-bold text-slate-900">カテゴリ管理・メンテナンス</h3>
                         <p class="text-xs text-slate-500">カテゴリ名の変更・カラー変更・新規追加・削除が行えます</p>
                     </div>
                 </div>
@@ -767,7 +718,7 @@
                             <option value="purple">紫 (定例/キャンペーン)</option>
                             <option value="slate">グレー (その他)</option>
                         </select>
-                        <button type="submit" class="px-4 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
+                        <button type="submit" id="addCategorySubmitBtn" class="px-4 py-2 jal-gradient text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer">
                             追加
                         </button>
                     </div>
@@ -782,7 +733,7 @@
         </div>
     </div>
 
-    <!-- Modal 4: Edit Category Name & Color Modal -->
+    <!-- Modal 4: カテゴリ編集モーダル -->
     <div id="renameCategoryModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-sm w-full p-5 border space-y-4">
             <h3 class="text-sm font-bold text-slate-900">カテゴリの編集</h3>
@@ -810,7 +761,7 @@
         </div>
     </div>
 
-    <!-- Modal 5: GAS (Google Spreadsheet) Settings Modal -->
+    <!-- Modal 5: GAS連携設定モーダル -->
     <div id="gasSettingsModal" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-lg w-full p-6 border space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -820,7 +771,7 @@
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-slate-900">Googleスプレッドシート (GAS) 連携設定</h3>
-                        <p class="text-xs text-slate-500">未設定でもブラウザ内ストレージで自動保存されます</p>
+                        <p class="text-xs text-slate-500">LSPとJALマイルの両シートを同時に自動同期します</p>
                     </div>
                 </div>
                 <button type="button" onclick="window.closeModal('gasSettingsModal')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
@@ -835,8 +786,8 @@
                 </div>
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-600 space-y-1 leading-relaxed">
                     <div class="font-bold text-slate-800">スプレッドシート連携の動作</div>
-                    <p>・URLを登録すると、履歴の追加・一括登録・削除・マスタ変更時に自動でGASへPOST送信します。</p>
-                    <p>・「スプシから最新データ読込」を押すと、シートのデータをアプリへ同期します。</p>
+                    <p>・LSPモードは `records` / `categories` / `recurring` シートと同期します。</p>
+                    <p>・JALマイルモードは既存の `mile` シートおよび `categories` / `recurring` シートと直接同期します。</p>
                 </div>
             </div>
 
@@ -853,7 +804,7 @@
         </div>
     </div>
 
-    <!-- Modal 6: Custom Confirmation Dialog -->
+    <!-- Modal 6: カスタム確認ダイアログ -->
     <div id="confirmDialog" class="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
         <div class="modal-panel rounded-2xl max-w-sm w-full p-5 border text-center space-y-3">
             <div class="w-10 h-10 bg-red-50 text-jal-red rounded-full flex items-center justify-center mx-auto">
@@ -872,7 +823,7 @@
          APPLICATION SCRIPT (100% Self-Contained)
     =========================================== -->
     <script>
-        /* --- 1. installment.html と完全同一のテーマ切り替えロジック --- */
+        /* --- 1. テーマ切り替え --- */
         const themeSelector = document.getElementById('theme-selector');
         const applyTheme = (themeName) => {
             const themes = ['theme-light', 'theme-luxury', 'theme-glass', 'theme-neumorphism'];
@@ -883,28 +834,38 @@
             if (typeof updateChart === 'function' && predictionChartInstance) updateChart();
         };
         if (themeSelector) themeSelector.addEventListener('change', (e) => applyTheme(e.target.value));
+        window.addEventListener('storage', (e) => { if (e.key === 'selectedTheme' && e.newValue) applyTheme(e.newValue); });
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'selectedTheme' && e.newValue) {
-                applyTheme(e.newValue);
-            }
-        });
-
-        /* --- 2. installment.html と完全同一のハンバーガーメニュー開閉ロジック --- */
+        /* --- 2. サイドバー開閉 --- */
         const menuBtn = document.getElementById('menu-btn'), sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
         if (window.innerWidth < 1024) document.body.classList.remove('sidebar-open');
         else if (document.body.classList.contains('sidebar-open')) sidebar.classList.add('open');
         menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); document.body.classList.toggle('sidebar-open'); if (window.innerWidth < 1024) overlay.classList.toggle('show'); });
         overlay.addEventListener('click', () => { sidebar.classList.remove('open'); document.body.classList.remove('sidebar-open'); overlay.classList.remove('show'); });
 
-        /* --- 3. JAL LSP Tracker データ＆シミュレーション機能 --- */
-        const STORAGE_KEY_RECORDS = 'jal_lsp_records_v2';
-        const STORAGE_KEY_ROUTINES = 'jal_lsp_routines_v2';
-        const STORAGE_KEY_CATEGORIES = 'jal_lsp_categories_v2';
-        const STORAGE_KEY_PACE_MODE = 'jal_lsp_pace_mode_v2';
+        /* --- 3. ストレージキー & スプレッドシート実データ準拠の初期マスタ --- */
         const STORAGE_KEY_GAS_URL = 'jal_lsp_gas_url_v2';
+        const STORAGE_KEY_ACTIVE_TAB = 'jal_tracker_active_tab_v1';
+        const STORAGE_KEY_MILE_GOAL = 'jal_mile_target_goal_v1';
+        const STORAGE_KEY_MILE_BENCHMARKS = 'jal_mile_award_benchmarks_v2';
 
-        const DEFAULT_CATEGORIES = [
+        const STORE_KEYS = {
+            lsp: {
+                records: 'jal_lsp_records_v2',
+                routines: 'jal_lsp_routines_v2',
+                categories: 'jal_lsp_categories_v2',
+                paceMode: 'jal_lsp_pace_mode_v2'
+            },
+            mile: {
+                records: 'jal_mile_records_v1',
+                routines: 'jal_mile_routines_v1',
+                categories: 'jal_mile_categories_v1',
+                paceMode: 'jal_mile_pace_mode_v1'
+            }
+        };
+
+        // LSP 初期カテゴリ（スプレッドシート categories シート準拠）
+        const DEFAULT_CATEGORIES_LSP = [
             { id: 'cat-1', name: '国内線搭乗', color: 'red' },
             { id: 'cat-2', name: '国際線搭乗', color: 'red' },
             { id: 'cat-3', name: 'JALカード', color: 'blue' },
@@ -912,35 +873,140 @@
             { id: 'cat-5', name: 'JALでんき', color: 'emerald' },
             { id: 'cat-6', name: 'JALふるさと納税', color: 'emerald' },
             { id: 'cat-7', name: '定例一括', color: 'purple' },
-            { id: 'cat-8', name: 'その他', color: 'slate' }
+            { id: 'cat-8', name: 'その他', color: 'slate' },
+            { id: 'cat-1772094462520', name: 'JAL Wellness & Travel', color: 'emerald' },
+            { id: 'cat-1772094473291', name: 'JALモバイル', color: 'emerald' },
+            { id: 'cat-1772094481655', name: 'JALでkariteco', color: 'emerald' }
         ];
 
-        const DEFAULT_ROUTINES = [
-            { id: 'r1', name: 'JALカード (月次決済分)', category: 'JALカード', points: 10, enabled: true },
-            { id: 'r2', name: 'JAL Pay (日常決済分)', category: 'JAL Pay', points: 3, enabled: true },
-            { id: 'r3', name: 'JALでんき (毎月の電気代)', category: 'JALでんき', points: 1, enabled: true }
+        // LSP 初期定例マスタ（スプレッドシート recurring シート準拠）
+        const DEFAULT_ROUTINES_LSP = [
+            { id: 'r3', name: 'JALでんき (毎月の電気代)', category: 'JALでんき', points: 1, enabled: true },
+            { id: 'r-1772094511200', name: 'JALでkariteco', category: 'JALでkariteco', points: 1, enabled: true },
+            { id: 'r-1772094520878', name: 'JALモバイル', category: 'JALモバイル', points: 1, enabled: true }
         ];
 
-        const SAMPLE_RECORDS = [
-            { id: 'rec-s1', date: '2026-05-15', category: 'その他', memo: '過去累計LSP持ち越し分', points: 320 },
-            { id: 'rec-s2', date: '2026-06-20', category: '国内線搭乗', memo: '羽田-新千歳 往復 (2区間)', points: 10 },
-            { id: 'rec-s3', date: '2026-06-25', category: 'JALカード', memo: '6月決済分', points: 10 },
-            { id: 'rec-s4', date: '2026-07-25', category: 'JALカード', memo: '7月決済分', points: 15 },
-            { id: 'rec-s5', date: '2026-08-12', category: '国内線搭乗', memo: '羽田-那覇 往復 (2区間)', points: 10 },
-            { id: 'rec-s6', date: '2026-08-25', category: '定例一括', memo: '8月定例獲得分', points: 14 },
-            { id: 'rec-s7', date: '2026-09-25', category: '定例一括', memo: '9月定例獲得分', points: 14 },
-            { id: 'rec-s8', date: '2026-10-18', category: '国際線搭乗', memo: '羽田-バンコク 往復', points: 25 },
-            { id: 'rec-s9', date: '2026-10-25', category: '定例一括', memo: '10月定例獲得分', points: 14 }
+        // LSP 初期積算履歴（スプレッドシート records シート準拠: 合計 383 LSP）
+        const SAMPLE_RECORDS_LSP = [
+            { id: 'rec-init-1772094435362', date: '2025-11-15', category: 'その他', memo: '繰り越し', points: 255 },
+            { id: 'rec-1772094568989', date: '2026-01-31', category: 'JALカード', memo: 'JALカード', points: 10 },
+            { id: 'rec-1772094643106', date: '2026-02-26', category: 'JAL Wellness & Travel', memo: 'JAL Wellness & Travel', points: 1 },
+            { id: 'rec-1772094722854', date: '2026-02-26', category: 'JAL Pay', memo: 'JAL Pay', points: 1 },
+            { id: 'rec-1772094741297', date: '2026-02-26', category: 'JALふるさと納税', memo: 'JALふるさと納税', points: 1 },
+            { id: 'rec-1772094754987', date: '2026-02-26', category: 'JALでんき', memo: 'JALでんき', points: 1 },
+            { id: 'rec-1772094769262', date: '2026-02-26', category: 'JALでkariteco', memo: 'JALでkariteco', points: 3 },
+            { id: 'rec-1772094781523', date: '2026-02-26', category: 'JALモバイル', memo: 'JALモバイル', points: 1 },
+            { id: 'rec-1772094793700', date: '2026-02-26', category: 'JALカード', memo: 'JALカード', points: 45 },
+            { id: 'rec-1772094827252', date: '2026-02-26', category: '国内線搭乗', memo: '羽田-那覇', points: 10 },
+            { id: 'rec-1772094836988', date: '2026-02-26', category: '国際線搭乗', memo: '羽田-ロンドン', points: 10 },
+            { id: 'rec-1772710339356', date: '2026-03-05', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1772710360442', date: '2026-03-05', category: 'JALモバイル', memo: 'JALモバイル', points: 1 },
+            { id: 'rec-1773134077416', date: '2026-03-10', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1773995432639', date: '2026-03-20', category: 'JALでkariteco', memo: 'JALでkariteco', points: 1 },
+            { id: 'rec-1774689401395', date: '2026-03-28', category: 'JALでんき', memo: 'JALでんき', points: 1 },
+            { id: 'rec-1775397848520', date: '2026-04-05', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1776152931538', date: '2026-04-14', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1776340147657', date: '2026-04-16', category: 'JALでkariteco', memo: 'JALでkariteco', points: 1 },
+            { id: 'rec-1776565651346', date: '2026-04-19', category: 'JALモバイル', memo: 'JALモバイル', points: 1 },
+            { id: 'rec-1778234263653', date: '2026-05-08', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1779156262697', date: '2026-05-19', category: 'JALでkariteco', memo: 'JALでkariteco', points: 1 },
+            { id: 'rec-1780572496210', date: '2026-06-04', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1780997331850', date: '2026-06-09', category: 'JALモバイル', memo: 'JALモバイル', points: 1 },
+            { id: 'rec-1781174082644', date: '2026-06-11', category: 'JALカード', memo: 'JALカード', points: 5 },
+            { id: 'rec-1781523592023', date: '2026-06-15', category: 'JALでkariteco', memo: 'JALでkariteco', points: 1 },
+            { id: 'rec-1786363858468', date: '2026-08-10', category: 'JALカード', memo: 'JALカード', points: 1 },
+            { id: 'rec-1797028191550', date: '2026-12-11', category: 'JALカード', memo: 'JALカード', points: 1 }
         ];
 
-        let records = [];
-        let routineItems = [];
-        let categories = [];
-        let paceMode = '6m';
+        // JALマイル 初期カテゴリ（スプレッドシート mile_categories シート準拠）
+        const DEFAULT_CATEGORIES_MILE = [
+            { id: 'mcat-1', name: '国内線搭乗', color: 'red' },
+            { id: 'mcat-2', name: '国際線搭乗', color: 'red' },
+            { id: 'mcat-3', name: 'JALカード', color: 'blue' },
+            { id: 'mcat-4', name: 'JAL Pay', color: 'amber' },
+            { id: 'mcat-5', name: 'JAL Wellness & Travel', color: 'emerald' },
+            { id: 'mcat-6', name: 'JALモバイル', color: 'emerald' },
+            { id: 'mcat-7', name: 'JALでkariteco', color: 'emerald' },
+            { id: 'mcat-8', name: 'JALでんき', color: 'emerald' },
+            { id: 'mcat-9', name: 'JALふるさと納税', color: 'emerald' },
+            { id: 'mcat-10', name: '提携・ポイント移行', color: 'purple' },
+            { id: 'mcat-11', name: 'キャンペーン', color: 'purple' },
+            { id: 'mcat-12', name: '定例一括', color: 'purple' },
+            { id: 'mcat-13', name: '繰り越し', color: 'slate' },
+            { id: 'mcat-14', name: 'その他', color: 'slate' }
+        ];
+
+        // JALマイル 初期定例マスタ（スプレッドシート mile_recurring シート準拠）
+        const DEFAULT_ROUTINES_MILE = [
+            { id: 'mr-1', name: 'JALモバイル (ahamo)', category: 'JALモバイル', points: 125, enabled: true },
+            { id: 'mr-2', name: 'JALでkariteco', category: 'JALでkariteco', points: 100, enabled: true },
+            { id: 'mr-3', name: 'JALでんき', category: 'JALでんき', points: 100, enabled: true }
+        ];
+
+        // JALマイル 初期積算履歴（スプレッドシート mile_records シート準拠: 合計 61,351マイル）
+        const SAMPLE_RECORDS_MILE = [
+            { id: 'mrec-1', date: '2026-09-01', category: '繰り越し', memo: '繰り越し残高', points: 49075 },
+            { id: 'mrec-2', date: '2026-09-04', category: 'JALカード', memo: 'ＪＡＬカードＳｕｉｃａ／ＶＩＥＷ', points: 912 },
+            { id: 'mrec-3', date: '2026-09-10', category: 'JALカード', memo: 'ＪＡＬカード／ＭａｓｔｅｒＣａｒｄ', points: 363 },
+            { id: 'mrec-4', date: '2026-09-15', category: 'JALでkariteco', memo: 'ＪＡＬでｋａｒｉｔｅｃｏ ご利用分', points: 100 },
+            { id: 'mrec-5', date: '2026-09-21', category: 'JAL Wellness & Travel', memo: '9月分歩数・チェックイン合計', points: 42 },
+            { id: 'mrec-6', date: '2026-09-30', category: 'JALモバイル', memo: 'ＪＡＬモバイルａｈａｍｏご利用マイル', points: 125 },
+            { id: 'mrec-7', date: '2026-10-05', category: 'JALカード', memo: 'ＪＡＬカードＳｕｉｃａ／ＶＩＥＷ', points: 2429 },
+            { id: 'mrec-8', date: '2026-10-12', category: '提携・ポイント移行', memo: '東京モノレール×ＪＡＬ タッチマイル', points: 40 },
+            { id: 'mrec-9', date: '2026-10-13', category: 'JALカード', memo: 'ＪＡＬカード／ＭａｓｔｅｒＣａｒｄ', points: 80 },
+            { id: 'mrec-10', date: '2026-10-15', category: 'JALでkariteco', memo: 'ＪＡＬでｋａｒｉｔｅｃｏ ご利用分', points: 100 },
+            { id: 'mrec-11', date: '2026-10-26', category: 'キャンペーン', memo: 'ＪＡＬカード会員ご紹介プログラム', points: 200 },
+            { id: 'mrec-12', date: '2026-10-28', category: 'JAL Wellness & Travel', memo: '10月分歩数・調整マイル合計', points: 246 },
+            { id: 'mrec-13', date: '2026-10-31', category: 'JALモバイル', memo: 'ＪＡＬモバイルａｈａｍｏご利用マイル', points: 125 },
+            { id: 'mrec-14', date: '2026-11-02', category: '提携・ポイント移行', memo: 'タイムズポイント移行分', points: 900 },
+            { id: 'mrec-15', date: '2026-11-04', category: 'JALカード', memo: 'ＪＡＬカードＳｕｉｃａ／ＶＩＥＷ', points: 2564 },
+            { id: 'mrec-16', date: '2026-11-10', category: 'JALカード', memo: 'ＪＡＬカード／ＭａｓｔｅｒＣａｒｄ', points: 41 },
+            { id: 'mrec-17', date: '2026-11-15', category: '提携・ポイント移行', memo: 'ビックカメラ ショッピングマイル', points: 142 },
+            { id: 'mrec-18', date: '2026-11-27', category: 'JAL Wellness & Travel', memo: '11月分歩数・チェックイン合計', points: 50 },
+            { id: 'mrec-19', date: '2026-12-04', category: 'JALカード', memo: 'ＪＡＬカードＳｕｉｃａ／ＶＩＥＷ', points: 2004 },
+            { id: 'mrec-20', date: '2026-12-10', category: 'JALカード', memo: 'ＪＡＬカード／ＭａｓｔｅｒＣａｒｄ', points: 1779 },
+            { id: 'mrec-21', date: '2026-12-12', category: 'JAL Wellness & Travel', memo: '12月分歩数マイル', points: 19 }
+        ];
+
+        // 特典航空券マイル目安リスト（2025年6月10日改定後の最新JAL基本マイル往復基準）
+        const DEFAULT_MILE_BENCHMARKS = [
+            { id: 'aw-1', title: 'どこかにマイル（国内線往復）', subtitle: '行き先おまかせ往復特典', miles: 7000, badge: '国内おまかせ' },
+            { id: 'aw-2', title: '韓国・ソウル（エコノミー往復）', subtitle: '東京・大阪 ⇔ ソウル (基本)', miles: 15000, badge: '韓国' },
+            { id: 'aw-3', title: '国内線 普通席（往復）', subtitle: '東京 ⇔ 札幌・福岡・沖縄 (基本)', miles: 17000, badge: '国内往復' },
+            { id: 'aw-4', title: '台北・香港（エコノミー往復）', subtitle: '東京 ⇔ 台北・香港・上海 (基本)', miles: 22000, badge: '東アジア' },
+            { id: 'aw-5', title: '東南アジア（エコノミー往復）', subtitle: '東京 ⇔ バンコク・シンガポール (基本)', miles: 27000, badge: '東南アジア' },
+            { id: 'aw-6', title: 'ハワイ・ホノルル（エコノミー往復）', subtitle: '東京 ⇔ ホノルル (基本)', miles: 40000, badge: 'ハワイY' },
+            { id: 'aw-7', title: '北米・欧州（エコノミー往復）', subtitle: '東京 ⇔ NY・ロンドン・パリ (基本)', miles: 54000, badge: '欧米Y' },
+            { id: 'aw-8', title: 'ハワイ・ホノルル（ビジネス往復）', subtitle: '東京 ⇔ ホノルル (基本)', miles: 86000, badge: 'ハワイC' },
+            { id: 'aw-9', title: '北米・欧州（ビジネス往復）', subtitle: '東京 ⇔ NY・ロンドン・パリ (基本)', miles: 110000, badge: '欧米C' }
+        ];
+
+        /* --- 4. アプリケーション状態管理 (LSP / Mile 独立保持) --- */
+        let activeTab = 'lsp';
+        let mileGoal = 86000;
+        let mileBenchmarks = [];
+        let isEditingAwards = false;
         let gasWebAppUrl = '';
         let predictionChartInstance = null;
         let editingCategoryId = null;
         let confirmCallback = null;
+
+        const state = {
+            lsp: { records: [], routineItems: [], categories: [], paceMode: '6m' },
+            mile: { records: [], routineItems: [], categories: [], paceMode: '3m' }
+        };
+
+        function currentStore() {
+            return state[activeTab];
+        }
+
+        function getUnit() {
+            return activeTab === 'lsp' ? 'LSP' : 'マイル';
+        }
+
+        function getTargetGoal() {
+            return activeTab === 'lsp' ? 1500 : mileGoal;
+        }
 
         function escapeHtml(str) {
             return String(str || '')
@@ -960,7 +1026,6 @@
         window.showToast = function(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             if (!container) return;
-
             const toast = document.createElement('div');
             let bgClass = 'bg-slate-900 text-white';
             if (type === 'success') bgClass = 'bg-emerald-600 text-white';
@@ -973,9 +1038,7 @@
 
             setTimeout(() => {
                 toast.style.opacity = '0';
-                setTimeout(() => {
-                    if (toast.parentNode) toast.parentNode.removeChild(toast);
-                }, 300);
+                setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 300);
             }, 2800);
         };
 
@@ -984,9 +1047,7 @@
             if (!el) return;
             if (modalId === 'categoryMasterModal') renderCategoryList();
             if (modalId === 'masterRoutineModal') renderRoutineMasterList();
-            if (modalId === 'gasSettingsModal') {
-                document.getElementById('gasWebAppUrlInput').value = gasWebAppUrl || '';
-            }
+            if (modalId === 'gasSettingsModal') document.getElementById('gasWebAppUrlInput').value = gasWebAppUrl || '';
             el.classList.remove('hidden');
         };
 
@@ -1018,37 +1079,160 @@
 
         function initData() {
             try {
-                const sCat = localStorage.getItem(STORAGE_KEY_CATEGORIES);
-                categories = sCat ? JSON.parse(sCat) : [...DEFAULT_CATEGORIES];
-                if (!Array.isArray(categories) || categories.length === 0) categories = [...DEFAULT_CATEGORIES];
+                // LSP Load
+                const lCat = localStorage.getItem(STORE_KEYS.lsp.categories);
+                state.lsp.categories = lCat ? JSON.parse(lCat) : [...DEFAULT_CATEGORIES_LSP];
+                if (!Array.isArray(state.lsp.categories) || state.lsp.categories.length === 0) state.lsp.categories = [...DEFAULT_CATEGORIES_LSP];
 
-                const sRec = localStorage.getItem(STORAGE_KEY_RECORDS);
-                records = sRec ? JSON.parse(sRec) : [...SAMPLE_RECORDS];
-                if (!Array.isArray(records)) records = [...SAMPLE_RECORDS];
+                const lRec = localStorage.getItem(STORE_KEYS.lsp.records);
+                state.lsp.records = lRec ? JSON.parse(lRec) : [...SAMPLE_RECORDS_LSP];
+                if (!Array.isArray(state.lsp.records)) state.lsp.records = [...SAMPLE_RECORDS_LSP];
 
-                const sRout = localStorage.getItem(STORAGE_KEY_ROUTINES);
-                routineItems = sRout ? JSON.parse(sRout) : [...DEFAULT_ROUTINES];
-                if (!Array.isArray(routineItems)) routineItems = [...DEFAULT_ROUTINES];
+                const lRout = localStorage.getItem(STORE_KEYS.lsp.routines);
+                state.lsp.routineItems = lRout ? JSON.parse(lRout) : [...DEFAULT_ROUTINES_LSP];
+                if (!Array.isArray(state.lsp.routineItems)) state.lsp.routineItems = [...DEFAULT_ROUTINES_LSP];
 
-                const sMode = localStorage.getItem(STORAGE_KEY_PACE_MODE);
-                if (sMode && ['3m', '6m', 'all', 'routine_plus'].includes(sMode)) {
-                    paceMode = sMode;
+                const lMode = localStorage.getItem(STORE_KEYS.lsp.paceMode);
+                if (lMode && ['3m', '6m', 'all', 'routine_plus'].includes(lMode)) state.lsp.paceMode = lMode;
+
+                // Mile Load
+                const mCat = localStorage.getItem(STORE_KEYS.mile.categories);
+                state.mile.categories = mCat ? JSON.parse(mCat) : [...DEFAULT_CATEGORIES_MILE];
+                if (!Array.isArray(state.mile.categories) || state.mile.categories.length === 0) state.mile.categories = [...DEFAULT_CATEGORIES_MILE];
+
+                const mRec = localStorage.getItem(STORE_KEYS.mile.records);
+                state.mile.records = mRec ? JSON.parse(mRec) : [...SAMPLE_RECORDS_MILE];
+                if (!Array.isArray(state.mile.records)) state.mile.records = [...SAMPLE_RECORDS_MILE];
+
+                const mRout = localStorage.getItem(STORE_KEYS.mile.routines);
+                state.mile.routineItems = mRout ? JSON.parse(mRout) : [...DEFAULT_ROUTINES_MILE];
+                if (!Array.isArray(state.mile.routineItems)) state.mile.routineItems = [...DEFAULT_ROUTINES_MILE];
+
+                const mMode = localStorage.getItem(STORE_KEYS.mile.paceMode);
+                if (mMode && ['3m', '6m', 'all', 'routine_plus'].includes(mMode)) state.mile.paceMode = mMode;
+
+                const sGoal = localStorage.getItem(STORAGE_KEY_MILE_GOAL);
+                if (sGoal && Number(sGoal) > 0) mileGoal = Number(sGoal);
+
+                const sBench = localStorage.getItem(STORAGE_KEY_MILE_BENCHMARKS);
+                if (sBench) {
+                    const parsedBench = JSON.parse(sBench);
+                    mileBenchmarks = Array.isArray(parsedBench) && parsedBench.length > 0
+                        ? parsedBench
+                        : DEFAULT_MILE_BENCHMARKS.map(b => ({ ...b }));
+                } else {
+                    mileBenchmarks = DEFAULT_MILE_BENCHMARKS.map(b => ({ ...b }));
                 }
+
+                const sTab = localStorage.getItem(STORAGE_KEY_ACTIVE_TAB);
+                if (sTab === 'lsp' || sTab === 'mile') activeTab = sTab;
 
                 const sGas = localStorage.getItem(STORAGE_KEY_GAS_URL);
                 if (sGas) gasWebAppUrl = sGas;
             } catch (e) {
                 console.error('Data load error:', e);
-                categories = [...DEFAULT_CATEGORIES];
-                records = [...SAMPLE_RECORDS];
-                routineItems = [...DEFAULT_ROUTINES];
             }
         }
 
+        function saveMileBenchmarks() {
+            localStorage.setItem(STORAGE_KEY_MILE_BENCHMARKS, JSON.stringify(mileBenchmarks));
+        }
+
+        window.toggleAwardEditMode = function() {
+            isEditingAwards = !isEditingAwards;
+            const btn = document.getElementById('toggleAwardEditBtn');
+            const addForm = document.getElementById('addAwardBenchmarkForm');
+            if (btn) {
+                btn.textContent = isEditingAwards ? '✓ 完了' : '✏️ 編集';
+                btn.className = isEditingAwards
+                    ? 'px-2.5 py-1 rounded-md mile-gradient text-white text-[11px] font-bold cursor-pointer transition'
+                    : 'px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer transition';
+            }
+            if (addForm) {
+                addForm.classList.toggle('hidden', !isEditingAwards);
+            }
+            updateDashboard();
+        };
+
+        window.updateAwardBenchmarkItem = function(id, field, rawVal) {
+            const item = mileBenchmarks.find(b => b.id === id);
+            if (!item) return;
+            if (field === 'title') {
+                const trimmed = String(rawVal || '').trim();
+                if (trimmed) item.title = trimmed;
+            } else if (field === 'miles') {
+                const num = parseInt(rawVal, 10);
+                if (!isNaN(num) && num >= 100) item.miles = num;
+            }
+            saveMileBenchmarks();
+            updateDashboard();
+        };
+
+        window.handleAddAwardBenchmark = function(e) {
+            e.preventDefault();
+            const titleEl = document.getElementById('newAwardTitle');
+            const milesEl = document.getElementById('newAwardMiles');
+            const title = titleEl.value.trim();
+            const miles = parseInt(milesEl.value, 10);
+            if (!title || isNaN(miles) || miles < 100) {
+                window.showToast('路線名と100以上の必要マイル数を入力してください', 'error');
+                return;
+            }
+            mileBenchmarks.push({
+                id: 'aw-' + Date.now(),
+                title,
+                subtitle: 'カスタム登録目標',
+                miles,
+                badge: 'カスタム'
+            });
+            mileBenchmarks.sort((a, b) => a.miles - b.miles);
+            saveMileBenchmarks();
+            titleEl.value = '';
+            milesEl.value = '';
+            updateDashboard();
+            window.showToast(`「${title} (${miles.toLocaleString()}マイル)」を追加しました`, 'success');
+        };
+
+        window.deleteAwardBenchmark = function(id) {
+            if (mileBenchmarks.length <= 1) {
+                window.showToast('最低1件は残す必要があります', 'error');
+                return;
+            }
+            mileBenchmarks = mileBenchmarks.filter(b => b.id !== id);
+            saveMileBenchmarks();
+            updateDashboard();
+            window.showToast('特典航空券項目を削除しました', 'info');
+        };
+
+        window.applyAwardAsTarget = function(miles, title) {
+            mileGoal = Number(miles);
+            localStorage.setItem(STORAGE_KEY_MILE_GOAL, String(mileGoal));
+            const goalInput = document.getElementById('mileGoalInput');
+            if (goalInput) goalInput.value = mileGoal;
+            window.switchTrackerMode('mile');
+            window.showToast(`目標を「${title} (${mileGoal.toLocaleString()}マイル)」にセットしました`, 'success');
+        };
+
+        window.resetMileBenchmarks = function() {
+            window.showCustomConfirm(
+                '特典航空券基準のリセット',
+                '特典航空券の必要マイル一覧を2025年6月改定後のJAL最新基本マイル基準（往復）に戻しますか？',
+                () => {
+                    mileBenchmarks = DEFAULT_MILE_BENCHMARKS.map(b => ({ ...b }));
+                    saveMileBenchmarks();
+                    updateDashboard();
+                    window.showToast('最新のJAL特典航空券マイル基準にリセットしました', 'success');
+                }
+            );
+        };
+
         function saveAllAndRefresh() {
-            localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categories));
-            localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
-            localStorage.setItem(STORAGE_KEY_ROUTINES, JSON.stringify(routineItems));
+            ['lsp', 'mile'].forEach(mode => {
+                localStorage.setItem(STORE_KEYS[mode].categories, JSON.stringify(state[mode].categories));
+                localStorage.setItem(STORE_KEYS[mode].records, JSON.stringify(state[mode].records));
+                localStorage.setItem(STORE_KEYS[mode].routines, JSON.stringify(state[mode].routineItems));
+            });
+            updateTabBadges();
             refreshCategorySelectDropdowns();
             renderCategoryList();
             renderRoutineMasterList();
@@ -1057,27 +1241,170 @@
             updateChart();
         }
 
+        function updateTabBadges() {
+            const lspSum = Math.round(state.lsp.records.reduce((a, r) => a + (Number(r.points) || 0), 0) * 10) / 10;
+            const mileSum = Math.round(state.mile.records.reduce((a, r) => a + (Number(r.points) || 0), 0) * 10) / 10;
+            document.getElementById('tabLspSummaryBadge').textContent = `${lspSum.toLocaleString()} LSP`;
+            document.getElementById('tabMileSummaryBadge').textContent = `${mileSum.toLocaleString()} マイル`;
+        }
+
+        /* --- 5. LSP / JALマイル タブ切り替え --- */
+        window.switchTrackerMode = function(mode) {
+            if (mode !== 'lsp' && mode !== 'mile') return;
+            activeTab = mode;
+            localStorage.setItem(STORAGE_KEY_ACTIVE_TAB, mode);
+
+            const isLsp = mode === 'lsp';
+            const unit = getUnit();
+            const target = getTargetGoal();
+            const gradClass = isLsp ? 'jal-gradient' : 'mile-gradient';
+            const accentTextClass = isLsp ? 'text-jal-red' : 'text-mile-accent';
+
+            // Tab Button Styling
+            const tabLsp = document.getElementById('tabBtnLsp');
+            const tabMile = document.getElementById('tabBtnMile');
+            if (isLsp) {
+                tabLsp.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer jal-gradient text-white shadow-sm';
+                tabMile.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer text-slate-600 hover:bg-slate-100';
+            } else {
+                tabLsp.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer text-slate-600 hover:bg-slate-100';
+                tabMile.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center space-x-2 transition cursor-pointer mile-gradient text-white shadow-sm';
+            }
+
+            // Header & Labels
+            document.getElementById('pageMainTitle').innerHTML = isLsp
+                ? 'JAL LSP Tracker &amp; Simulator <span>JAL Life Status Point 積算管理 &amp; 将来到達予測シミュレーター (JGC 1,500目標)</span>'
+                : 'JAL Mileage Tracker &amp; Simulator <span>JALマイル 積算管理 &amp; 特典航空券目標 到達予測シミュレーター</span>';
+
+            document.getElementById('batchRegisterBtnLabel').textContent = isLsp ? '定例ポイント一括登録' : '定例マイル一括登録';
+            document.getElementById('kpiOverlineLabel').textContent = isLsp ? 'Current Total LSP' : 'Current Total Miles';
+            document.getElementById('currentUnitDisplay').textContent = unit;
+            document.getElementById('targetGoalLabelText').textContent = isLsp ? 'JGC入会目標' : '目標マイル';
+            document.getElementById('targetGoalUnitDisplay').textContent = unit;
+            document.getElementById('remainingUnitDisplay').textContent = unit;
+            document.getElementById('paceUnitText1').textContent = `${unit} / 月`;
+            document.getElementById('paceUnitText2').textContent = `${unit} / 月`;
+            document.getElementById('routineMetricLabel').textContent = isLsp ? '有効な定例ポイント合計' : '有効な定例マイル合計';
+
+            // Decorative Circle & Gradients
+            document.getElementById('kpiDecorativeCircle').className = isLsp
+                ? 'decorative-circle absolute -right-16 -top-16 w-52 h-52 rounded-full opacity-60 pointer-events-none'
+                : 'decorative-circle mile-mode absolute -right-16 -top-16 w-52 h-52 rounded-full opacity-60 pointer-events-none';
+
+            document.getElementById('batchRegisterHeaderBtn').className = `flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white ${gradClass} hover:opacity-95 shadow-sm transition cursor-pointer`;
+            document.getElementById('progressBar').className = `${gradClass} h-full rounded-full transition-all duration-500 ease-out`;
+            document.getElementById('submitRecordBtn').className = `w-full py-3 px-4 rounded-xl ${gradClass} text-white font-bold text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer`;
+            document.getElementById('executeBatchBtn').className = `px-4 py-2 rounded-lg text-xs font-bold text-white ${gradClass} hover:opacity-95 shadow-sm cursor-pointer`;
+            document.getElementById('addRoutineSubmitBtn').className = `px-3 py-2 ${gradClass} text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer`;
+            document.getElementById('addCategorySubmitBtn').className = `px-4 py-2 ${gradClass} text-white font-bold rounded-lg hover:opacity-90 transition shrink-0 cursor-pointer`;
+
+            const targetCard = document.getElementById('targetPredictionCard');
+            const targetTitle = document.getElementById('targetPredictionTitle');
+            const targetDateEl = document.getElementById('predictedTargetDate');
+            if (isLsp) {
+                targetCard.className = 'p-3 bg-red-50/80 border border-red-200 rounded-xl';
+                targetTitle.className = 'text-xs text-jal-darkred font-bold';
+                targetDateEl.className = 'text-base font-black text-jal-red mt-0.5';
+            } else {
+                targetCard.className = 'p-3 bg-sky-50/80 border border-sky-200 rounded-xl';
+                targetTitle.className = 'text-xs text-mile-accent font-bold';
+                targetDateEl.className = 'text-base font-black text-mile-accent mt-0.5';
+            }
+
+            // Right Milestones Panel & Mile Target Box
+            document.getElementById('lspMilestonesPanel').classList.toggle('hidden', !isLsp);
+            document.getElementById('mileMilestonesPanel').classList.toggle('hidden', isLsp);
+            document.getElementById('mileTargetEditBox').classList.toggle('hidden', isLsp);
+            if (!isLsp) {
+                document.getElementById('mileGoalInput').value = mileGoal;
+            }
+            document.getElementById('sampleDataBtn').className = `${accentTextClass} hover:underline font-bold cursor-pointer`;
+
+            // Chart & Form & Table Labels
+            document.getElementById('chartSectionIcon').className = `w-5 h-5 ${accentTextClass}`;
+            document.getElementById('chartSectionTitle').textContent = `過去の積算実績に基づく ${target.toLocaleString()} ${unit} 到達予測グラフ`;
+            document.getElementById('chartSectionSubtitle').textContent = `積算履歴から月間獲得ペースを自動算出し、${target.toLocaleString()} ${unit}到達までの将来予測曲線をプロットします`;
+            document.getElementById('activePaceUnitText').textContent = `${unit} / 月`;
+            document.getElementById('chartGoalTagContainer').className = `flex items-center space-x-2 theme-card px-3 py-1.5 rounded-lg border ${isLsp ? 'border-red-200' : 'border-sky-200'}`;
+            document.getElementById('chartGoalIcon').className = `w-4 h-4 ${accentTextClass}`;
+            document.getElementById('chartGoalTagPrefix').textContent = `${target.toLocaleString()} ${unit} 到達予測:`;
+
+            document.getElementById('formHeaderIcon').className = `w-5 h-5 ${accentTextClass}`;
+            document.getElementById('formHeaderTitle').textContent = isLsp ? 'ポイント積算履歴を追加' : 'マイル積算履歴を追加';
+            document.getElementById('formEditCatBtn').className = `text-[11px] ${accentTextClass} hover:underline font-semibold cursor-pointer`;
+            document.getElementById('inputPointsLabel').textContent = isLsp ? '獲得LSP (ポイント数)' : '獲得マイル数';
+            document.getElementById('inputPoints').placeholder = isLsp ? '例: 5' : '例: 1200';
+            document.getElementById('inputMemo').placeholder = isLsp ? '例: 羽田-新千歳 搭乗分 / 10月決済分' : '例: JALカードSuica決済分 / 羽田-那覇 搭乗';
+
+            document.getElementById('initialBalanceTitle').textContent = isLsp ? '過去の獲得済み累計LSPを一括登録' : '過去の保有済み繰り越しマイルを一括登録';
+            document.getElementById('initialBalanceDesc').textContent = isLsp ? 'アプリ利用開始前の保有LSPがある場合はこちらから1クリックで登録できます。' : '現在の口座残高（繰り越しマイル）を初期値として登録できます。';
+            document.getElementById('initialBalanceInput').placeholder = isLsp ? '例: 450' : '例: 49075';
+
+            document.getElementById('tableHeaderIcon').className = `w-5 h-5 ${accentTextClass}`;
+            document.getElementById('tableHeaderTitle').textContent = isLsp ? 'ポイント積算履歴一覧' : 'マイル積算履歴一覧';
+            document.getElementById('thEarnedLabel').textContent = `獲得${unit}`;
+            document.getElementById('thCumulativeLabel').textContent = `累計${unit}`;
+            document.getElementById('tableFooterNote').textContent = `※ 新しい順に表示しています（累計${unit}は日付順に自動計算）`;
+
+            document.getElementById('batchModalIconBox').className = isLsp
+                ? 'w-8 h-8 rounded-full bg-red-50 text-jal-red flex items-center justify-center'
+                : 'w-8 h-8 rounded-full bg-sky-50 text-mile-accent flex items-center justify-center';
+            document.getElementById('batchModalTitle').textContent = isLsp ? '定例ポイント一括登録' : '定例マイル一括登録';
+            document.getElementById('batchModalSubtitle').textContent = isLsp ? '毎月の定例獲得ポイントをまとめて履歴に追加します' : '毎月の定例獲得マイルをまとめて履歴に追加します';
+            document.getElementById('batchTotalBox').className = isLsp
+                ? 'bg-red-50 p-3 rounded-xl border border-red-200 flex items-center justify-between'
+                : 'bg-sky-50 p-3 rounded-xl border border-sky-200 flex items-center justify-between';
+            document.getElementById('batchTotalLabel').textContent = `一括追加される合計${unit}:`;
+            document.getElementById('batchTotalPreview').className = `${accentTextClass} font-black text-base`;
+            document.getElementById('routineMasterTitle').textContent = isLsp ? '定例ポイントマスタ設定' : '定例マイルマスタ設定';
+            document.getElementById('categoryMasterTitle').textContent = isLsp ? 'カテゴリ管理・メンテナンス (LSP)' : 'カテゴリ管理・メンテナンス (マイル)';
+
+            document.getElementById('filterCategory').value = 'ALL';
+            document.getElementById('filterKeyword').value = '';
+
+            refreshCategorySelectDropdowns();
+            window.setPaceMode(currentStore().paceMode);
+            window.renderTable();
+            refreshIcons();
+        };
+
+        window.updateMileTarget = function() {
+            const val = parseInt(document.getElementById('mileGoalInput').value, 10);
+            if (isNaN(val) || val < 1000) {
+                window.showToast('1,000以上の目標マイル数を入力してください', 'error');
+                return;
+            }
+            mileGoal = val;
+            localStorage.setItem(STORAGE_KEY_MILE_GOAL, String(mileGoal));
+            window.switchTrackerMode('mile');
+            window.showToast(`目標マイルを ${mileGoal.toLocaleString()} マイルに設定しました`, 'success');
+        };
+
         window.loadSampleData = function() {
+            const isLsp = activeTab === 'lsp';
+            const samples = isLsp ? SAMPLE_RECORDS_LSP : SAMPLE_RECORDS_MILE;
+            const unit = getUnit();
             window.showCustomConfirm(
                 'サンプルデータの投入',
-                'テスト用の積算履歴データ（9件・合計432 LSP）を読み込みますか？（現在の履歴に追加されます）',
+                `スプレッドシート基準の${isLsp ? 'LSP' : 'JALマイル'}初期履歴データ（${samples.length}件）を読み込みますか？`,
                 () => {
-                    const existingIds = new Set(records.map(r => r.id));
-                    SAMPLE_RECORDS.forEach(sr => {
+                    const st = currentStore();
+                    const existingIds = new Set(st.records.map(r => r.id));
+                    samples.forEach(sr => {
                         if (!existingIds.has(sr.id)) {
-                            records.push({ ...sr });
+                            st.records.push({ ...sr });
                         } else {
-                            records.push({ ...sr, id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) });
+                            st.records.push({ ...sr, id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) });
                         }
                     });
                     saveAllAndRefresh();
-                    window.showToast('サンプルデータを投入しました！', 'success');
+                    window.showToast(`${unit}の初期データを投入しました！`, 'success');
                 }
             );
         };
 
         function getCategoryColorClass(catName) {
-            const cat = categories.find(c => c.name === catName);
+            const cat = currentStore().categories.find(c => c.name === catName);
             const color = cat ? cat.color : 'slate';
             switch (color) {
                 case 'red': return 'bg-red-500/15 text-red-400 border border-red-500/30';
@@ -1090,6 +1417,7 @@
         }
 
         function refreshCategorySelectDropdowns() {
+            const cats = currentStore().categories;
             const inputCategory = document.getElementById('inputCategory');
             const newRoutineCategory = document.getElementById('newRoutineCategory');
             const filterCategory = document.getElementById('filterCategory');
@@ -1098,26 +1426,27 @@
             const prevInput = inputCategory.value;
             const prevFilter = filterCategory.value;
 
-            const optionsHtml = categories.map(cat =>
+            const optionsHtml = cats.map(cat =>
                 `<option value="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</option>`
             ).join('');
 
             inputCategory.innerHTML = optionsHtml;
-            if (categories.some(c => c.name === prevInput)) inputCategory.value = prevInput;
+            if (cats.some(c => c.name === prevInput)) inputCategory.value = prevInput;
 
             newRoutineCategory.innerHTML = optionsHtml;
 
             filterCategory.innerHTML = `<option value="ALL">すべてのカテゴリ</option>` + optionsHtml;
-            filterCategory.value = categories.some(c => c.name === prevFilter) ? prevFilter : 'ALL';
+            filterCategory.value = cats.some(c => c.name === prevFilter) ? prevFilter : 'ALL';
         }
 
         function renderCategoryList() {
+            const cats = currentStore().categories;
             const container = document.getElementById('categoryItemList');
             const badge = document.getElementById('categoryCountBadge');
             if (!container || !badge) return;
 
-            badge.textContent = `${categories.length}件`;
-            container.innerHTML = categories.map(cat => {
+            badge.textContent = `${cats.length}件`;
+            container.innerHTML = cats.map(cat => {
                 const badgeClass = getCategoryColorClass(cat.name);
                 return `
                     <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
@@ -1140,26 +1469,27 @@
 
         window.handleAddCategorySubmit = function(e) {
             e.preventDefault();
+            const st = currentStore();
             const nameInput = document.getElementById('newCategoryName');
             const colorSelect = document.getElementById('newCategoryColor');
             const name = nameInput.value.trim();
             const color = colorSelect.value;
 
             if (!name) return;
-            if (categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+            if (st.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
                 window.showToast('同じ名前のカテゴリが既に存在します', 'error');
                 return;
             }
 
-            categories.push({ id: 'cat-' + Date.now(), name, color });
+            st.categories.push({ id: (activeTab === 'mile' ? 'mcat-' : 'cat-') + Date.now(), name, color });
             nameInput.value = '';
             saveAllAndRefresh();
-            sendToGAS({ action: 'sync_categories', categories });
+            sendToGAS({ action: 'sync_categories', mode: activeTab, categories: st.categories });
             window.showToast(`カテゴリ「${name}」を追加しました`, 'success');
         };
 
         window.openCategoryEdit = function(id) {
-            const cat = categories.find(c => c.id === id);
+            const cat = currentStore().categories.find(c => c.id === id);
             if (!cat) return;
             editingCategoryId = id;
             document.getElementById('renameCategoryInput').value = cat.name;
@@ -1169,7 +1499,8 @@
 
         window.saveCategoryEdit = function() {
             if (!editingCategoryId) return;
-            const cat = categories.find(c => c.id === editingCategoryId);
+            const st = currentStore();
+            const cat = st.categories.find(c => c.id === editingCategoryId);
             const newName = document.getElementById('renameCategoryInput').value.trim();
             const newColor = document.getElementById('renameCategoryColor').value;
 
@@ -1177,8 +1508,8 @@
             const oldName = cat.name;
 
             if (oldName !== newName) {
-                records.forEach(r => { if (r.category === oldName) r.category = newName; });
-                routineItems.forEach(rt => { if (rt.category === oldName) rt.category = newName; });
+                st.records.forEach(r => { if (r.category === oldName) r.category = newName; });
+                st.routineItems.forEach(rt => { if (rt.category === oldName) rt.category = newName; });
                 cat.name = newName;
             }
             cat.color = newColor;
@@ -1186,14 +1517,15 @@
             editingCategoryId = null;
             window.closeModal('renameCategoryModal');
             saveAllAndRefresh();
-            sendToGAS({ action: 'sync_categories', categories });
+            sendToGAS({ action: 'sync_categories', mode: activeTab, categories: st.categories });
             window.showToast('カテゴリを更新しました', 'success');
         };
 
         window.deleteCategory = function(id) {
-            const cat = categories.find(c => c.id === id);
+            const st = currentStore();
+            const cat = st.categories.find(c => c.id === id);
             if (!cat) return;
-            if (categories.length <= 1) {
+            if (st.categories.length <= 1) {
                 window.showToast('カテゴリは最低1件必要です', 'error');
                 return;
             }
@@ -1202,34 +1534,34 @@
                 'カテゴリの削除',
                 `カテゴリ「${cat.name}」を削除しますか？（使用中の履歴データは「その他」へ引き継がれます）`,
                 () => {
-                    categories = categories.filter(c => c.id !== id);
-                    if (!categories.some(c => c.name === 'その他')) {
-                        categories.push({ id: 'cat-fallback', name: 'その他', color: 'slate' });
+                    st.categories = st.categories.filter(c => c.id !== id);
+                    if (!st.categories.some(c => c.name === 'その他')) {
+                        st.categories.push({ id: 'cat-fallback-' + Date.now(), name: 'その他', color: 'slate' });
                     }
-                    records.forEach(r => { if (r.category === cat.name) r.category = 'その他'; });
-                    routineItems.forEach(rt => { if (rt.category === cat.name) rt.category = 'その他'; });
+                    st.records.forEach(r => { if (r.category === cat.name) r.category = 'その他'; });
+                    st.routineItems.forEach(rt => { if (rt.category === cat.name) rt.category = 'その他'; });
 
                     saveAllAndRefresh();
-                    sendToGAS({ action: 'sync_categories', categories });
+                    sendToGAS({ action: 'sync_categories', mode: activeTab, categories: st.categories });
                     window.showToast(`カテゴリ「${cat.name}」を削除しました`, 'info');
                 }
             );
         };
 
         function getTotalPoints() {
-            const sum = records.reduce((acc, r) => acc + (Number(r.points) || 0), 0);
+            const sum = currentStore().records.reduce((acc, r) => acc + (Number(r.points) || 0), 0);
             return Math.round(sum * 10) / 10;
         }
 
         function getRoutineMonthlyTotal() {
-            const sum = routineItems
+            const sum = currentStore().routineItems
                 .filter(i => i.enabled !== false)
                 .reduce((acc, item) => acc + (Number(item.points) || 0), 0);
             return Math.round(sum * 10) / 10;
         }
 
         function calculateCumulativePoints() {
-            const sorted = [...records].sort((a, b) => {
+            const sorted = [...currentStore().records].sort((a, b) => {
                 const diff = new Date(a.date) - new Date(b.date);
                 if (diff !== 0) return diff;
                 return String(a.id).localeCompare(String(b.id));
@@ -1248,10 +1580,10 @@
 
         function getMonthlyAggregatedRecords() {
             const monthlyMap = new Map();
-            const sorted = [...records].sort((a, b) => new Date(a.date) - new Date(b.date));
+            const sorted = [...currentStore().records].sort((a, b) => new Date(a.date) - new Date(b.date));
             sorted.forEach(rec => {
                 if (!rec.date) return;
-                if (rec.memo && (rec.memo.includes('持ち越し') || rec.memo.includes('開始時残高'))) return;
+                if (rec.category === '繰り越し' || (rec.memo && (rec.memo.includes('持ち越し') || rec.memo.includes('開始時残高') || rec.memo.includes('繰り越し')))) return;
                 const ym = String(rec.date).substring(0, 7);
                 monthlyMap.set(ym, (monthlyMap.get(ym) || 0) + (Number(rec.points) || 0));
             });
@@ -1271,7 +1603,7 @@
             const months = Array.from(monthlyMap.keys()).sort();
             const values = months.map(m => monthlyMap.get(m));
             const routineSum = getRoutineMonthlyTotal();
-            const fallback = routineSum > 0 ? routineSum : 10;
+            const fallback = routineSum > 0 ? routineSum : (activeTab === 'lsp' ? 10 : 1000);
 
             if (values.length === 0) {
                 return { pace3m: fallback, pace6m: fallback, paceAll: fallback };
@@ -1296,7 +1628,8 @@
         function getEffectiveMonthlyPace() {
             const paces = calculateHistoricalPaces();
             const routineSum = getRoutineMonthlyTotal();
-            switch (paceMode) {
+            const mode = currentStore().paceMode;
+            switch (mode) {
                 case '3m': return paces.pace3m;
                 case '6m': return paces.pace6m;
                 case 'all': return paces.paceAll;
@@ -1306,25 +1639,26 @@
         }
 
         function getPaceDescription() {
-            switch (paceMode) {
+            switch (currentStore().paceMode) {
                 case '3m': return '（直近3ヶ月の積算実績平均から算出）';
                 case '6m': return '（直近6ヶ月の積算実績平均から算出）';
                 case 'all': return '（全期間の積算実績平均から算出）';
-                case 'routine_plus': return '（直近6ヶ月実績平均 ＋ 定例マスタ合計で算出）';
+                case 'routine_plus': return '（実績平均 ＋ 定例マスタ合計で算出）';
                 default: return '';
             }
         }
 
-        function predictCompletionDate(targetLSP = 1500) {
+        function predictCompletionDate(targetGoal) {
             const currentTotal = getTotalPoints();
-            if (currentTotal >= targetLSP) {
-                return { reached: true, dateText: '1,500 LSP 達成済み！ 🎉' };
+            const unit = getUnit();
+            if (currentTotal >= targetGoal) {
+                return { reached: true, dateText: `${targetGoal.toLocaleString()} ${unit} 達成済み！ 🎉` };
             }
             const pace = getEffectiveMonthlyPace();
             if (pace <= 0) {
                 return { reached: false, dateText: '履歴または定例を追加してください' };
             }
-            const remaining = targetLSP - currentTotal;
+            const remaining = targetGoal - currentTotal;
             const monthsNeeded = Math.ceil(remaining / pace);
             const now = new Date();
             const targetDate = new Date(now.getFullYear(), now.getMonth() + monthsNeeded, 1);
@@ -1342,8 +1676,8 @@
         }
 
         window.setPaceMode = function(mode) {
-            paceMode = mode;
-            localStorage.setItem(STORAGE_KEY_PACE_MODE, mode);
+            currentStore().paceMode = mode;
+            localStorage.setItem(STORE_KEYS[activeTab].paceMode, mode);
 
             const btnIds = {
                 '3m': 'paceMode3mBtn',
@@ -1351,12 +1685,13 @@
                 'all': 'paceModeAllBtn',
                 'routine_plus': 'paceModeRoutinePlusBtn'
             };
+            const gradClass = activeTab === 'lsp' ? 'jal-gradient' : 'mile-gradient';
 
             Object.entries(btnIds).forEach(([key, id]) => {
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 if (key === mode) {
-                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-white jal-gradient shadow-xs transition cursor-pointer';
+                    btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold text-white ${gradClass} shadow-xs transition cursor-pointer`;
                 } else {
                     btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer';
                 }
@@ -1368,75 +1703,155 @@
 
         function updateDashboard() {
             const total = getTotalPoints();
-            const TARGET = 1500;
-            const remaining = Math.max(0, Math.round((TARGET - total) * 10) / 10);
-            const progress = Math.min(100, (total / TARGET) * 100);
+            const target = getTargetGoal();
+            const unit = getUnit();
+            const isLsp = activeTab === 'lsp';
+            const remaining = Math.max(0, Math.round((target - total) * 10) / 10);
+            const progress = Math.min(100, (total / target) * 100);
 
             document.getElementById('currentPointsDisplay').textContent = total.toLocaleString();
+            document.getElementById('targetGoalValueDisplay').textContent = target.toLocaleString();
+            document.getElementById('progressGoalPrefix').textContent = `${target.toLocaleString()} ${unit}`;
             document.getElementById('remainingPointsText').textContent = remaining.toLocaleString();
             document.getElementById('progressPercentageText').textContent = progress.toFixed(1) + '%';
+            document.getElementById('progressPercentageText').className = isLsp ? 'text-jal-red font-extrabold' : 'text-mile-accent font-extrabold';
             document.getElementById('progressBar').style.width = `${progress}%`;
 
             const routineSum = getRoutineMonthlyTotal();
-            document.getElementById('routineMonthlyPace').textContent = routineSum;
+            document.getElementById('routineMonthlyPace').textContent = routineSum.toLocaleString();
 
             const paces = calculateHistoricalPaces();
-            document.getElementById('btnPace3mVal').textContent = paces.pace3m;
-            document.getElementById('btnPace6mVal').textContent = paces.pace6m;
-            document.getElementById('btnPaceAllVal').textContent = paces.paceAll;
-            document.getElementById('btnPaceRoutinePlusVal').textContent = Math.round((paces.pace6m + routineSum) * 10) / 10;
+            document.getElementById('btnPace3mVal').textContent = paces.pace3m.toLocaleString();
+            document.getElementById('btnPace6mVal').textContent = paces.pace6m.toLocaleString();
+            document.getElementById('btnPaceAllVal').textContent = paces.paceAll.toLocaleString();
+            document.getElementById('btnPaceRoutinePlusVal').textContent = (Math.round((paces.pace6m + routineSum) * 10) / 10).toLocaleString();
 
             const effectivePace = getEffectiveMonthlyPace();
-            document.getElementById('recentAvgPace').textContent = effectivePace;
-            document.getElementById('activePaceRateText').textContent = effectivePace;
+            document.getElementById('recentAvgPace').textContent = effectivePace.toLocaleString();
+            document.getElementById('activePaceRateText').textContent = effectivePace.toLocaleString();
+            document.getElementById('activePaceRateText').className = isLsp ? 'text-jal-red ml-1 text-sm font-black' : 'text-mile-accent ml-1 text-sm font-black';
             document.getElementById('activePaceDescription').textContent = getPaceDescription();
 
-            const prediction = predictCompletionDate(TARGET);
+            const prediction = predictCompletionDate(target);
+            document.getElementById('targetPredictionTitle').textContent = `${target.toLocaleString()} ${unit} 到達予測時期`;
             document.getElementById('predictedTargetDate').textContent = prediction.dateText;
             document.getElementById('chartGoalDateTag').textContent = prediction.dateText;
+            document.getElementById('chartGoalDateTag').className = isLsp ? 'text-jal-red font-black text-sm' : 'text-mile-accent font-black text-sm';
 
             const tierBadge = document.getElementById('tierBadge');
-            const eliteStatus = document.getElementById('eliteBadgeStatus');
-            const jgcStatus = document.getElementById('jgcBadgeStatus');
 
-            if (total >= 250) {
-                eliteStatus.textContent = total >= 500 ? 'Elite Plus 達成' : 'Elite 達成';
-                eliteStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+            if (isLsp) {
+                const eliteStatus = document.getElementById('eliteBadgeStatus');
+                const jgcStatus = document.getElementById('jgcBadgeStatus');
+
+                if (total >= 250) {
+                    eliteStatus.textContent = total >= 500 ? 'Elite Plus 達成' : 'Elite 達成';
+                    eliteStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+                } else {
+                    eliteStatus.textContent = `あと ${Math.ceil(250 - total)} LSP`;
+                    eliteStatus.className = 'font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-500';
+                }
+
+                if (total >= 6000) {
+                    tierBadge.textContent = '★5 JGC Five Star';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-amber-400 border border-amber-400/50';
+                } else if (total >= 3000) {
+                    tierBadge.textContent = '★4 JGC Four Star';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-400/40';
+                } else if (total >= 1500) {
+                    tierBadge.textContent = '★3 JGC Three Star';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-jal-red border border-red-400/40';
+                    jgcStatus.textContent = '達成済 🎉';
+                    jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+                } else if (total >= 500) {
+                    tierBadge.textContent = '★2 JMB Elite Plus';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-400/40';
+                    jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                    jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+                } else if (total >= 250) {
+                    tierBadge.textContent = '★1 JMB Elite';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-400/40';
+                    jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                    jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+                } else {
+                    tierBadge.textContent = 'JMB 会員';
+                    tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
+                    jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
+                    jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
+                }
             } else {
-                eliteStatus.textContent = `あと ${Math.ceil(250 - total)} LSP`;
-                eliteStatus.className = 'font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-500';
+                tierBadge.textContent = total >= target ? '目標マイル達成済 🎉' : '特典航空券 積算中';
+                tierBadge.className = total >= target
+                    ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-400/40'
+                    : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-mile-accent border border-sky-400/40';
+
+                const benchContainer = document.getElementById('mileBenchmarkList');
+                if (benchContainer) {
+                    const pace = getEffectiveMonthlyPace();
+                    benchContainer.innerHTML = mileBenchmarks.map(b => {
+                        const reached = total >= b.miles;
+                        const diff = Math.max(0, b.miles - total);
+                        const surplus = Math.max(0, Math.round(total - b.miles));
+                        const isCurrentGoal = Number(mileGoal) === Number(b.miles);
+
+                        if (isEditingAwards) {
+                            return `
+                                <div class="p-2.5 rounded-xl border border-sky-300/60 bg-slate-50 space-y-1.5 text-xs">
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="text" value="${escapeHtml(b.title)}" onchange="window.updateAwardBenchmarkItem('${b.id}', 'title', this.value)" class="flex-1 min-w-0 px-2 py-1 border border-slate-300 rounded text-xs font-bold">
+                                        <button type="button" onclick="window.deleteAwardBenchmark('${b.id}')" title="削除" class="p-1 text-slate-400 hover:text-red-500 cursor-pointer">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center space-x-1">
+                                            <span class="text-[11px] text-slate-500">必要:</span>
+                                            <input type="number" min="100" step="100" value="${b.miles}" onchange="window.updateAwardBenchmarkItem('${b.id}', 'miles', this.value)" class="w-24 px-2 py-0.5 border border-slate-300 rounded text-xs font-extrabold text-right">
+                                            <span class="text-[11px] text-slate-500">マイル</span>
+                                        </div>
+                                        <button type="button" onclick="window.applyAwardAsTarget(${b.miles}, '${escapeHtml(b.title)}')" class="px-2 py-0.5 rounded bg-sky-500/15 text-mile-accent font-bold text-[10px] hover:bg-sky-500/25 cursor-pointer">
+                                            目標にセット
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        let etaHint = '';
+                        if (!reached && pace > 0) {
+                            const months = Math.ceil(diff / pace);
+                            etaHint = ` (約${months}ヶ月)`;
+                        }
+
+                        const statusHtml = reached
+                            ? `<span class="font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 whitespace-nowrap">交換可能 (+${surplus.toLocaleString()})</span>`
+                            : `<span class="font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-500 whitespace-nowrap">あと ${diff.toLocaleString()}${etaHint}</span>`;
+
+                        return `
+                            <div class="p-2.5 rounded-xl border ${isCurrentGoal ? 'border-sky-400 bg-sky-50/40' : (reached ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-slate-200')} flex items-center justify-between gap-2 text-xs">
+                                <div class="flex items-center space-x-2 min-w-0">
+                                    <div class="px-1.5 py-0.5 rounded bg-sky-500/15 text-mile-accent font-bold text-[10px] shrink-0">${escapeHtml(b.badge)}</div>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-slate-800 truncate" title="${escapeHtml(b.title)}">${escapeHtml(b.title)}</div>
+                                        <div class="text-[11px] text-slate-500 flex items-center space-x-2">
+                                            <span class="font-semibold">${b.miles.toLocaleString()} マイル</span>
+                                            <button type="button" onclick="window.applyAwardAsTarget(${b.miles}, '${escapeHtml(b.title)}')" class="text-[10px] text-mile-accent hover:underline font-bold cursor-pointer">
+                                                ${isCurrentGoal ? '★目標設定中' : '目標にセット'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                ${statusHtml}
+                            </div>
+                        `;
+                    }).join('');
+                    refreshIcons();
+                }
             }
 
-            if (total >= 6000) {
-                tierBadge.textContent = '★5 JGC Five Star';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-amber-400 border border-amber-400/50';
-            } else if (total >= 3000) {
-                tierBadge.textContent = '★4 JGC Four Star';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-400/40';
-            } else if (total >= 1500) {
-                tierBadge.textContent = '★3 JGC Three Star';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-jal-red border border-red-400/40';
-                jgcStatus.textContent = '達成済 🎉';
-                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
-            } else if (total >= 500) {
-                tierBadge.textContent = '★2 JMB Elite Plus';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-400/40';
-                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
-                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
-            } else if (total >= 250) {
-                tierBadge.textContent = '★1 JMB Elite';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-400/40';
-                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
-                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
-            } else {
-                tierBadge.textContent = 'JMB 会員';
-                tierBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
-                jgcStatus.textContent = `あと ${remaining.toLocaleString()} LSP`;
-                jgcStatus.className = 'font-bold px-2 py-0.5 rounded bg-red-50 text-jal-red';
-            }
-
-            if (records.length > 0) {
-                const sorted = [...records].sort((a, b) => new Date(b.date) - new Date(a.date));
+            const recs = currentStore().records;
+            if (recs.length > 0) {
+                const sorted = [...recs].sort((a, b) => new Date(b.date) - new Date(a.date));
                 document.getElementById('lastUpdatedDate').textContent = `最終記録日: ${sorted[0].date}`;
             } else {
                 document.getElementById('lastUpdatedDate').textContent = '履歴なし';
@@ -1448,20 +1863,29 @@
             if (!canvas || typeof Chart === 'undefined') return;
             const ctx = canvas.getContext('2d');
 
+            const isLsp = activeTab === 'lsp';
+            const unit = getUnit();
+            const targetGoal = getTargetGoal();
             const isLightMode = document.body.classList.contains('theme-light') || document.body.classList.contains('theme-neumorphism');
             const isLuxury = document.body.classList.contains('theme-luxury');
             const chartTextColor = isLightMode ? '#64748b' : '#94a3b8';
             const chartGridColor = isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
-            const actualLineColor = isLightMode ? '#c00000' : '#f43f5e';
-            const actualFillColor = isLightMode ? 'rgba(192, 0, 0, 0.10)' : 'rgba(244, 63, 94, 0.15)';
-            const forecastLineColor = isLightMode ? '#ef4444' : '#fb923c';
+
+            const actualLineColor = isLsp
+                ? (isLightMode ? '#c00000' : '#f43f5e')
+                : (isLightMode ? '#0284c7' : '#38bdf8');
+            const actualFillColor = isLsp
+                ? (isLightMode ? 'rgba(192, 0, 0, 0.10)' : 'rgba(244, 63, 94, 0.15)')
+                : (isLightMode ? 'rgba(2, 132, 199, 0.10)' : 'rgba(56, 189, 248, 0.15)');
+            const forecastLineColor = isLsp
+                ? (isLightMode ? '#ef4444' : '#fb923c')
+                : (isLightMode ? '#2563eb' : '#818cf8');
             const targetLineColor = isLuxury ? '#d4af37' : (isLightMode ? '#d97706' : '#fbbf24');
 
-            const TARGET_LSP = 1500;
             const currentTotal = getTotalPoints();
             const monthlyPace = getEffectiveMonthlyPace();
 
-            const sortedRecords = [...records].sort((a, b) => new Date(a.date) - new Date(b.date));
+            const sortedRecords = [...currentStore().records].sort((a, b) => new Date(a.date) - new Date(b.date));
             const monthlyCumMap = new Map();
             let runningSum = 0;
 
@@ -1512,13 +1936,13 @@
                 actualData.push(null);
                 forecastData.push(Math.round(currentAccum * 10) / 10);
 
-                if (currentAccum >= TARGET_LSP + monthlyPace * 2 && i >= 6) {
+                if (currentAccum >= targetGoal + monthlyPace * 2 && i >= 6) {
                     break;
                 }
             }
 
             for (let i = 0; i < labels.length; i++) {
-                targetLineData.push(TARGET_LSP);
+                targetLineData.push(targetGoal);
             }
 
             if (predictionChartInstance) {
@@ -1531,7 +1955,7 @@
                     labels,
                     datasets: [
                         {
-                            label: '実績累計 LSP',
+                            label: `実績累計 ${unit}`,
                             data: actualData,
                             borderColor: actualLineColor,
                             backgroundColor: actualFillColor,
@@ -1542,7 +1966,7 @@
                             tension: 0.2
                         },
                         {
-                            label: `将来予測 (${monthlyPace} LSP/月ペース)`,
+                            label: `将来予測 (${monthlyPace.toLocaleString()} ${unit}/月ペース)`,
                             data: forecastData,
                             borderColor: forecastLineColor,
                             borderWidth: 2.5,
@@ -1553,7 +1977,7 @@
                             tension: 0.1
                         },
                         {
-                            label: 'JGC基準 (1,500 LSP)',
+                            label: isLsp ? 'JGC基準 (1,500 LSP)' : `目標 (${targetGoal.toLocaleString()} マイル)`,
                             data: targetLineData,
                             borderColor: targetLineColor,
                             borderWidth: 2,
@@ -1580,7 +2004,7 @@
                             callbacks: {
                                 label: function(context) {
                                     if (context.parsed.y !== null) {
-                                        return `${context.dataset.label}: ${context.parsed.y.toLocaleString()} LSP`;
+                                        return `${context.dataset.label}: ${context.parsed.y.toLocaleString()} ${unit}`;
                                     }
                                     return null;
                                 }
@@ -1594,10 +2018,10 @@
                         },
                         y: {
                             beginAtZero: true,
-                            suggestedMax: 1650,
+                            suggestedMax: Math.round(targetGoal * 1.1),
                             ticks: {
                                 color: chartTextColor,
-                                callback: val => `${val} LSP`
+                                callback: val => `${Number(val).toLocaleString()} ${unit}`
                             },
                             grid: { color: chartGridColor }
                         }
@@ -1611,6 +2035,8 @@
             const emptyState = document.getElementById('emptyTableState');
             if (!tbody || !emptyState) return;
 
+            const isLsp = activeTab === 'lsp';
+            const earnedColorClass = isLsp ? 'text-jal-red' : 'text-mile-accent';
             const keyword = (document.getElementById('filterKeyword')?.value || '').toLowerCase().trim();
             const catFilter = document.getElementById('filterCategory')?.value || 'ALL';
 
@@ -1624,7 +2050,7 @@
                 return matchKw && matchCat;
             });
 
-            document.getElementById('recordCountBadge').textContent = `${records.length}件`;
+            document.getElementById('recordCountBadge').textContent = `${currentStore().records.length}件`;
             document.getElementById('visibleRecordCount').textContent = filtered.length;
 
             if (filtered.length === 0) {
@@ -1645,7 +2071,7 @@
                             </span>
                         </td>
                         <td class="py-3 px-3 text-slate-800 font-medium">${escapeHtml(item.memo || '-')}</td>
-                        <td class="py-3 px-3 text-right font-extrabold text-jal-red whitespace-nowrap">+${Number(item.points).toLocaleString()}</td>
+                        <td class="py-3 px-3 text-right font-extrabold ${earnedColorClass} whitespace-nowrap">+${Number(item.points).toLocaleString()}</td>
                         <td class="py-3 px-3 text-right font-mono font-bold text-slate-700 whitespace-nowrap">${Number(item.cumulative).toLocaleString()}</td>
                         <td class="py-3 px-2 text-center whitespace-nowrap">
                             <button type="button" onclick="window.deleteRecord('${item.id}')" title="この履歴を削除" class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer">
@@ -1660,56 +2086,59 @@
 
         window.handleAddRecordSubmit = function(e) {
             e.preventDefault();
+            const unit = getUnit();
             const date = document.getElementById('inputDate').value;
             const category = document.getElementById('inputCategory').value || 'その他';
             const points = parseFloat(document.getElementById('inputPoints').value);
             const memo = document.getElementById('inputMemo').value.trim();
 
             if (!date || isNaN(points) || points <= 0) {
-                window.showToast('日付と正しい獲得LSPを入力してください', 'error');
+                window.showToast(`日付と正しい獲得${unit}を入力してください`, 'error');
                 return;
             }
 
             const newRec = {
-                id: 'rec-' + Date.now(),
+                id: (activeTab === 'mile' ? 'mrec-' : 'rec-') + Date.now(),
                 date,
                 category,
                 memo,
                 points
             };
 
-            records.push(newRec);
+            currentStore().records.push(newRec);
             document.getElementById('filterCategory').value = 'ALL';
             document.getElementById('filterKeyword').value = '';
 
             saveAllAndRefresh();
             sendToGAS({
                 action: 'add_record',
+                mode: activeTab,
                 record: { id: newRec.id, date: newRec.date, category: newRec.category, points: newRec.points, note: newRec.memo }
             });
 
             document.getElementById('inputPoints').value = '';
             document.getElementById('inputMemo').value = '';
-            window.showToast(`履歴に追加しました (+${points} LSP)`, 'success');
+            window.showToast(`履歴に追加しました (+${points.toLocaleString()} ${unit})`, 'success');
         };
 
         window.handleSaveInitialBalance = function() {
+            const unit = getUnit();
             const input = document.getElementById('initialBalanceInput');
             const val = parseFloat(input.value);
             if (isNaN(val) || val <= 0) {
-                window.showToast('正の初期LSP数を入力してください', 'error');
+                window.showToast(`正の初期${unit}数を入力してください`, 'error');
                 return;
             }
 
             const initRec = {
-                id: 'rec-init-' + Date.now(),
+                id: (activeTab === 'mile' ? 'mrec-init-' : 'rec-init-') + Date.now(),
                 date: new Date().toISOString().split('T')[0],
-                category: 'その他',
-                memo: '過去累計LSP持ち越し分',
+                category: activeTab === 'mile' && currentStore().categories.some(c => c.name === '繰り越し') ? '繰り越し' : 'その他',
+                memo: activeTab === 'mile' ? '繰り越し残高' : '過去累計LSP持ち越し分',
                 points: val
             };
 
-            records.push(initRec);
+            currentStore().records.push(initRec);
             document.getElementById('filterCategory').value = 'ALL';
             document.getElementById('filterKeyword').value = '';
             input.value = '';
@@ -1717,64 +2146,70 @@
             saveAllAndRefresh();
             sendToGAS({
                 action: 'add_record',
+                mode: activeTab,
                 record: { id: initRec.id, date: initRec.date, category: initRec.category, points: initRec.points, note: initRec.memo }
             });
-            window.showToast(`初期保有LSP (+${val} LSP) を登録しました！`, 'success');
+            window.showToast(`初期保有 (+${val.toLocaleString()} ${unit}) を登録しました！`, 'success');
         };
 
         window.deleteRecord = function(id) {
-            const target = records.find(r => r.id === id);
+            const unit = getUnit();
+            const target = currentStore().records.find(r => r.id === id);
             if (!target) return;
             window.showCustomConfirm(
                 '積算履歴の削除',
-                `${target.date}「${target.category} (+${target.points} LSP)」の記録を削除しますか？`,
+                `${target.date}「${target.category} (+${Number(target.points).toLocaleString()} ${unit})」の記録を削除しますか？`,
                 () => {
-                    records = records.filter(r => r.id !== id);
+                    currentStore().records = currentStore().records.filter(r => r.id !== id);
                     saveAllAndRefresh();
-                    sendToGAS({ action: 'delete_record', id });
+                    sendToGAS({ action: 'delete_record', mode: activeTab, id });
                     window.showToast('履歴を削除しました', 'info');
                 }
             );
         };
 
         window.handleClearAllRecords = function() {
-            if (records.length === 0) {
+            const st = currentStore();
+            if (st.records.length === 0) {
                 window.showToast('削除する履歴がありません', 'info');
                 return;
             }
             window.showCustomConfirm(
                 '全履歴のリセット',
-                '登録されているすべてのポイント積算履歴を消去しますか？',
+                `現在表示中のタブ（${activeTab === 'lsp' ? 'LSP' : 'JALマイル'}）の積算履歴をすべて消去しますか？`,
                 () => {
-                    records = [];
+                    st.records = [];
                     saveAllAndRefresh();
-                    window.showToast('すべての積算履歴をリセットしました', 'info');
+                    window.showToast('積算履歴をリセットしました', 'info');
                 }
             );
         };
 
         function renderRoutineMasterList() {
+            const items = currentStore().routineItems;
+            const unit = getUnit();
+            const accentClass = activeTab === 'lsp' ? 'text-jal-red' : 'text-mile-accent';
             const container = document.getElementById('routineMasterList');
             const countEl = document.getElementById('routineItemsCount');
             if (!container || !countEl) return;
 
-            countEl.textContent = `${routineItems.length}項目`;
-            if (routineItems.length === 0) {
+            countEl.textContent = `${items.length}項目`;
+            if (items.length === 0) {
                 container.innerHTML = '<div class="text-xs text-slate-400 p-4 text-center">定例項目がありません。下から追加してください。</div>';
                 return;
             }
 
-            container.innerHTML = routineItems.map(item => `
+            container.innerHTML = items.map(item => `
                 <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
                     <label class="flex items-center space-x-2.5 cursor-pointer flex-1">
-                        <input type="checkbox" ${item.enabled !== false ? 'checked' : ''} onchange="window.toggleRoutineEnable('${item.id}')" class="w-4 h-4 rounded accent-jal-red cursor-pointer">
+                        <input type="checkbox" ${item.enabled !== false ? 'checked' : ''} onchange="window.toggleRoutineEnable('${item.id}')" class="w-4 h-4 rounded cursor-pointer">
                         <div>
                             <div class="font-bold text-slate-800">${escapeHtml(item.name)}</div>
                             <div class="text-[11px] text-slate-500">${escapeHtml(item.category)}</div>
                         </div>
                     </label>
                     <div class="flex items-center space-x-2">
-                        <span class="font-black text-jal-red bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">+${item.points} LSP</span>
+                        <span class="font-black ${accentClass} bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">+${Number(item.points).toLocaleString()} ${unit}</span>
                         <button type="button" onclick="window.deleteRoutineMasterItem('${item.id}')" class="p-1.5 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 cursor-pointer">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
@@ -1785,23 +2220,26 @@
         }
 
         window.toggleRoutineEnable = function(id) {
-            const item = routineItems.find(r => r.id === id);
+            const st = currentStore();
+            const item = st.routineItems.find(r => r.id === id);
             if (item) {
                 item.enabled = !item.enabled;
                 saveAllAndRefresh();
-                sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+                sendToGAS({ action: 'sync_recurring', mode: activeTab, recurring: st.routineItems });
             }
         };
 
         window.deleteRoutineMasterItem = function(id) {
-            routineItems = routineItems.filter(r => r.id !== id);
+            const st = currentStore();
+            st.routineItems = st.routineItems.filter(r => r.id !== id);
             saveAllAndRefresh();
-            sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+            sendToGAS({ action: 'sync_recurring', mode: activeTab, recurring: st.routineItems });
             window.showToast('定例項目を削除しました', 'info');
         };
 
         window.handleAddRoutineMasterSubmit = function(e) {
             e.preventDefault();
+            const st = currentStore();
             const nameInput = document.getElementById('newRoutineName');
             const catSelect = document.getElementById('newRoutineCategory');
             const ptsInput = document.getElementById('newRoutinePoints');
@@ -1812,8 +2250,8 @@
 
             if (!name || isNaN(points) || points <= 0) return;
 
-            routineItems.push({
-                id: 'r-' + Date.now(),
+            st.routineItems.push({
+                id: (activeTab === 'mile' ? 'mr-' : 'r-') + Date.now(),
                 name,
                 category,
                 points,
@@ -1823,32 +2261,34 @@
             nameInput.value = '';
             ptsInput.value = '';
             saveAllAndRefresh();
-            sendToGAS({ action: 'sync_recurring', recurring: routineItems });
+            sendToGAS({ action: 'sync_recurring', mode: activeTab, recurring: st.routineItems });
             window.showToast(`定例項目「${name}」を追加しました`, 'success');
         };
 
         window.openBatchRoutineModal = function() {
+            const unit = getUnit();
+            const accentClass = activeTab === 'lsp' ? 'text-jal-red' : 'text-mile-accent';
             const modal = document.getElementById('batchRoutineModal');
             const dateInput = document.getElementById('batchDateInput');
             const listContainer = document.getElementById('batchItemsCheckboxList');
 
             dateInput.value = new Date().toISOString().split('T')[0];
-            const enabledItems = routineItems.filter(r => r.enabled !== false);
+            const enabledItems = currentStore().routineItems.filter(r => r.enabled !== false);
 
             if (enabledItems.length === 0) {
                 listContainer.innerHTML = '<p class="text-xs text-slate-400 p-3 text-center">有効な定例項目がありません。「定例マスタを編集」から追加してください。</p>';
-                document.getElementById('batchTotalPreview').textContent = '+0 LSP';
+                document.getElementById('batchTotalPreview').textContent = `+0 ${unit}`;
             } else {
                 listContainer.innerHTML = enabledItems.map(item => `
                     <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-100 border border-slate-200 cursor-pointer hover:bg-slate-200">
                         <div class="flex items-center space-x-2.5">
-                            <input type="checkbox" value="${item.id}" checked onchange="window.calcBatchPreview()" class="batch-checkbox w-4 h-4 rounded accent-jal-red cursor-pointer">
+                            <input type="checkbox" value="${item.id}" checked onchange="window.calcBatchPreview()" class="batch-checkbox w-4 h-4 rounded cursor-pointer">
                             <div>
                                 <div class="font-bold text-slate-800">${escapeHtml(item.name)}</div>
                                 <div class="text-[10px] text-slate-400">${escapeHtml(item.category)}</div>
                             </div>
                         </div>
-                        <span class="font-extrabold text-jal-red">+${item.points} LSP</span>
+                        <span class="font-extrabold ${accentClass}">+${Number(item.points).toLocaleString()} ${unit}</span>
                     </label>
                 `).join('');
                 window.calcBatchPreview();
@@ -1858,16 +2298,20 @@
         };
 
         window.calcBatchPreview = function() {
+            const unit = getUnit();
+            const items = currentStore().routineItems;
             const checked = document.querySelectorAll('.batch-checkbox:checked');
             let sum = 0;
             checked.forEach(cb => {
-                const found = routineItems.find(r => r.id === cb.value);
+                const found = items.find(r => r.id === cb.value);
                 if (found) sum += Number(found.points) || 0;
             });
-            document.getElementById('batchTotalPreview').textContent = `+${Math.round(sum * 10) / 10} LSP`;
+            document.getElementById('batchTotalPreview').textContent = `+${(Math.round(sum * 10) / 10).toLocaleString()} ${unit}`;
         };
 
         window.executeBatchRoutine = function() {
+            const unit = getUnit();
+            const st = currentStore();
             const dateVal = document.getElementById('batchDateInput').value;
             if (!dateVal) {
                 window.showToast('計上する日付を選択してください', 'error');
@@ -1882,10 +2326,10 @@
 
             const newEntries = [];
             checked.forEach(cb => {
-                const item = routineItems.find(r => r.id === cb.value);
+                const item = st.routineItems.find(r => r.id === cb.value);
                 if (item) {
                     newEntries.push({
-                        id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        id: (activeTab === 'mile' ? 'mrec-' : 'rec-') + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                         date: dateVal,
                         category: item.category || '定例一括',
                         memo: `[定例一括] ${item.name}`,
@@ -1894,7 +2338,7 @@
                 }
             });
 
-            records.push(...newEntries);
+            st.records.push(...newEntries);
             document.getElementById('filterCategory').value = 'ALL';
             document.getElementById('filterKeyword').value = '';
 
@@ -1903,6 +2347,7 @@
 
             sendToGAS({
                 action: 'bulk_add_records',
+                mode: activeTab,
                 records: newEntries.map(r => ({
                     id: r.id,
                     date: r.date,
@@ -1913,16 +2358,17 @@
             });
 
             const totalPts = newEntries.reduce((a, b) => a + b.points, 0);
-            window.showToast(`${newEntries.length}件 (合計 +${totalPts} LSP) を一括登録しました！`, 'success');
+            window.showToast(`${newEntries.length}件 (合計 +${totalPts.toLocaleString()} ${unit}) を一括登録しました！`, 'success');
         };
 
         window.copySpreadsheetTsv = function() {
-            if (records.length === 0) {
+            const unit = getUnit();
+            if (currentStore().records.length === 0) {
                 window.showToast('コピーする履歴データがありません', 'error');
                 return;
             }
             const sorted = calculateCumulativePoints();
-            const headers = ['日付', 'カテゴリ', '内容・メモ', '獲得LSP', '累計LSP'];
+            const headers = ['日付', 'カテゴリ', '内容・メモ', `獲得${unit}`, `累計${unit}`];
             const rows = sorted.map(r => [
                 r.date,
                 r.category,
@@ -1948,12 +2394,13 @@
         };
 
         window.exportCsv = function() {
-            if (records.length === 0) {
+            const unit = getUnit();
+            if (currentStore().records.length === 0) {
                 window.showToast('出力する履歴データがありません', 'error');
                 return;
             }
             const sorted = calculateCumulativePoints();
-            const headers = '日付,カテゴリ,内容,獲得LSP,累計LSP';
+            const headers = `日付,カテゴリ,内容,獲得${unit},累計${unit}`;
             const rows = sorted.map(r => {
                 const safeMemo = `"${String(r.memo || '').replace(/"/g, '""')}"`;
                 return `${r.date},${r.category},${safeMemo},${r.points},${r.cumulative}`;
@@ -1962,7 +2409,8 @@
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `JAL_LSP_History_${new Date().toISOString().slice(0, 10)}.csv`;
+            const prefix = activeTab === 'lsp' ? 'JAL_LSP_History' : 'JAL_Mileage_History';
+            link.download = `${prefix}_${new Date().toISOString().slice(0, 10)}.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1994,7 +2442,7 @@
                         }
                     }
                     if (imported.length > 0) {
-                        records.push(...imported);
+                        currentStore().records.push(...imported);
                         saveAllAndRefresh();
                         window.showToast(`${imported.length}件の履歴をCSVから読み込みました！`, 'success');
                     }
@@ -2006,6 +2454,7 @@
             reader.readAsText(file, 'utf-8');
         };
 
+        /* --- 6. GAS 双方向連携 (LSP & JALマイル対応) --- */
         function updateGasStatusIndicator() {
             const dot = document.getElementById('gasStatusDot');
             if (!dot) return;
@@ -2059,15 +2508,18 @@
             try {
                 const res = await fetch(gasWebAppUrl);
                 const data = await res.json();
-                if (Array.isArray(data.categories) && data.categories.length > 0) {
-                    categories = data.categories.map((c, i) => ({
+
+                // LSP データ同期 (data.lsp またはトップレベル後方互換)
+                const lspSrc = data.lsp || data;
+                if (Array.isArray(lspSrc.categories) && lspSrc.categories.length > 0) {
+                    state.lsp.categories = lspSrc.categories.map((c, i) => ({
                         id: c.id || `cat-g-${i}`,
                         name: String(c.name || 'その他'),
                         color: c.color || 'slate'
                     }));
                 }
-                if (Array.isArray(data.recurring) && data.recurring.length > 0) {
-                    routineItems = data.recurring.map((r, i) => ({
+                if (Array.isArray(lspSrc.recurring) && lspSrc.recurring.length > 0) {
+                    state.lsp.routineItems = lspSrc.recurring.map((r, i) => ({
                         id: r.id || `r-g-${i}`,
                         name: String(r.name || '定例項目'),
                         category: String(r.category || '定例一括'),
@@ -2075,8 +2527,8 @@
                         enabled: r.enabled !== false && r.enabled !== 'FALSE'
                     }));
                 }
-                if (Array.isArray(data.records)) {
-                    records = data.records.map((r, i) => ({
+                if (Array.isArray(lspSrc.records)) {
+                    state.lsp.records = lspSrc.records.map((r, i) => ({
                         id: r.id || `rec-g-${i}`,
                         date: r.date ? String(r.date).substring(0, 10) : new Date().toISOString().split('T')[0],
                         category: String(r.category || 'その他'),
@@ -2084,23 +2536,55 @@
                         points: Number(r.points) || 0
                     }));
                 }
+
+                // JALマイル データ同期 (data.mile オブジェクトまたは旧フラット形式に対応)
+                const mileCats = (data.mile && data.mile.categories) || data.mile_categories;
+                const mileRecs = (data.mile && data.mile.records) || data.mile_records;
+                const mileRout = (data.mile && data.mile.recurring) || data.mile_recurring;
+
+                if (Array.isArray(mileCats) && mileCats.length > 0) {
+                    state.mile.categories = mileCats.map((c, i) => ({
+                        id: c.id || `mcat-g-${i}`,
+                        name: String(c.name || 'その他'),
+                        color: c.color || 'slate'
+                    }));
+                }
+                if (Array.isArray(mileRout) && mileRout.length > 0) {
+                    state.mile.routineItems = mileRout.map((r, i) => ({
+                        id: r.id || `mr-g-${i}`,
+                        name: String(r.name || '定例項目'),
+                        category: String(r.category || '定例一括'),
+                        points: Number(r.points) || 100,
+                        enabled: r.enabled !== false && r.enabled !== 'FALSE'
+                    }));
+                }
+                if (Array.isArray(mileRecs)) {
+                    state.mile.records = mileRecs.map((r, i) => ({
+                        id: r.id || `mrec-g-${i}`,
+                        date: r.date ? String(r.date).substring(0, 10) : new Date().toISOString().split('T')[0],
+                        category: String(r.category || 'その他'),
+                        memo: String(r.note !== undefined ? r.note : (r.memo || '')),
+                        points: Number(r.points) || 0
+                    }));
+                }
+
                 saveAllAndRefresh();
                 window.closeModal('gasSettingsModal');
-                window.showToast('スプレッドシートから最新データを同期しました！', 'success');
+                window.showToast('スプレッドシートからLSP＆マイルの最新データを同期しました！', 'success');
             } catch (err) {
                 window.showToast('読込に失敗しました。GAS URLと公開権限(全員)を確認してください', 'error');
             }
         };
 
+        /* --- 7. 初期化実行 --- */
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('selectedTheme');
             if (savedTheme) applyTheme(savedTheme);
             initData();
             document.getElementById('inputDate').value = new Date().toISOString().split('T')[0];
             updateGasStatusIndicator();
-            refreshCategorySelectDropdowns();
-            window.setPaceMode(paceMode);
-            saveAllAndRefresh();
+            updateTabBadges();
+            window.switchTrackerMode(activeTab);
             refreshIcons();
         });
     </script>
