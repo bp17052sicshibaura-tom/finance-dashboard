@@ -39,7 +39,6 @@
         header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; }
         h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 0;}
         h1 span { color: var(--text-sub); font-size: 14px; display: block; margin-top: 6px; font-weight: 400; letter-spacing: 0; }
-        #debug-log { background: #000; color: #0f0; font-family: monospace; padding: 12px; margin-bottom: 24px; border-radius: 8px; font-size: 12px; overflow-x: auto; max-height: 250px; overflow-y: auto; border: 1px solid #333; line-height: 1.5; }
         .glass-panel { background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-color); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease; }
         .glass-panel:hover { transform: translateY(-4px); box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3); }
         .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--grid-gap); margin-bottom: 40px; }
@@ -113,7 +112,6 @@
             <header>
                 <div>
                     <h1>Asset & Debt Overview <br><span style="margin-top:4px;">財務・ライフスタイル ダッシュボード</span></h1>
-                    <span id="debug-sheet-name" style="color: var(--accent-loan); font-size: 13px; font-weight: bold; display: block; margin-top: 8px;">🔍 データ通信状況: 確認中...</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <i class="fa-solid fa-palette" style="color: var(--text-sub);"></i>
@@ -126,9 +124,6 @@
                     </select>
                 </div>
             </header>
-
-            <!-- デバッグ用ログ表示エリア -->
-            <div id="debug-log">==== ダッシュボード デバッグログ開始 ====</div>
 
             <div class="summary-grid">
                 <div class="summary-card glass-panel credit">
@@ -288,12 +283,6 @@
         menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); document.body.classList.toggle('sidebar-open'); if (window.innerWidth < 1024) overlay.classList.toggle('show'); });
         overlay.addEventListener('click', () => { sidebar.classList.remove('open'); document.body.classList.remove('sidebar-open'); overlay.classList.remove('show'); });
 
-        function logDebug(msg) {
-            const el = document.getElementById('debug-log');
-            if (el) { const time = new Date().toLocaleTimeString('ja-JP'); el.innerHTML += `<br>[${time}] ${msg}`; el.scrollTop = el.scrollHeight; }
-            console.log(msg);
-        }
-
         function renderDashboardUI(data) {
             const { loanBalance, mainNextPayment, mainUnconfirmed, subNextPayment, subUnconfirmed } = data;
             document.getElementById('dash-loan-total').innerText = `¥${loanBalance.toLocaleString()}`;
@@ -350,13 +339,8 @@
             const savedTheme = localStorage.getItem('selectedTheme');
             if (savedTheme) applyTheme(savedTheme);
 
-            logDebug("キャッシュを強制クリアしました (テスト用)。");
-            localStorage.removeItem('dashboardSummaryData');
-
-            const safeFetch = (url, name) => {
-                logDebug(`[${name}] Fetch開始: ${url.substring(0, 100)}...`);
+            const safeFetch = (url) => {
                 return fetch(url).then(res => {
-                    logDebug(`[${name}] レスポンス受信: ${res.status} ${res.statusText}`);
                     if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
                     return res.text();
                 }).then(text => {
@@ -369,14 +353,11 @@
             };
 
             Promise.all([
-                safeFetch(`${MAIN_GAS_URL}?type=loan`, 'ローン'),
-                safeFetch(`${MAIN_GAS_URL}?listSheet=${encodeURIComponent("クレカ明細一覧")}&splitSheet=${encodeURIComponent("クレカ分割DB")}`, 'メインクレカ'),
-                safeFetch(`${SUB_GAS_URL}?listSheet=${encodeURIComponent(SUB_SHEET_LIST)}&splitSheet=${encodeURIComponent(SUB_SHEET_SPLIT)}`, 'サブクレカ')
+                safeFetch(`${MAIN_GAS_URL}?type=loan`),
+                safeFetch(`${MAIN_GAS_URL}?listSheet=${encodeURIComponent("クレカ明細一覧")}&splitSheet=${encodeURIComponent("クレカ分割DB")}`),
+                safeFetch(`${SUB_GAS_URL}?listSheet=${encodeURIComponent(SUB_SHEET_LIST)}&splitSheet=${encodeURIComponent(SUB_SHEET_SPLIT)}`)
             ])
             .then(([loanData, mainCreditData, subCreditData]) => {
-                logDebug("全データのFetchが完了しました。計算処理を開始します。");
-                document.getElementById('debug-sheet-name').innerText = "🔍 データ通信完了（ログを確認してください）";
-
                 let loanBalance = loanData.length > 0 ? Number(loanData[0]?.balance || 0) : 0;
                 const now = new Date(), currentBaseDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
                 let mainNextPayment = 0, mainUnconfirmed = 0; 
@@ -419,7 +400,6 @@
                 const summaryData = { loanBalance, mainNextPayment, mainUnconfirmed, subNextPayment, subUnconfirmed };
                 localStorage.setItem('dashboardSummaryData', JSON.stringify(summaryData));
                 renderDashboardUI(summaryData);
-                logDebug("画面の描画処理が正常に完了しました。");
             }).catch(err => console.error("データ統合エラー:", err));
         });
     </script>
